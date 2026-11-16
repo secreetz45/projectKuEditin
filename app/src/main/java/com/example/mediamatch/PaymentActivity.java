@@ -1,10 +1,13 @@
 package com.example.mediamatch;
 
 import android.app.Activity;
+import android.content.ClipData;
+import android.content.ClipboardManager;
 import android.content.Intent;
 import android.graphics.Bitmap;
 import android.graphics.Color;
 import android.os.Bundle;
+import android.os.CountDownTimer;
 import android.view.View;
 import android.widget.ImageView;
 import android.widget.TextView;
@@ -30,8 +33,9 @@ public class PaymentActivity extends androidx.appcompat.app.AppCompatActivity {
     private String service, packageName, packageType, judul, brief, fileName, fileMime, fileUrl, fileLocalUri;
     private long price, deadlineMillis;
 
-    private TextView txtPaymentPackage, txtPaymentEditor, txtPaymentPrice;
+    private TextView txtPaymentTitle, txtPaymentPackage, txtPaymentEditor, txtPaymentPrice, txtPaymentCountdown;
     private ImageView imgPaymentQr;
+    private CountDownTimer countDownTimer;
 
     @Override
     protected void onCreate(Bundle b) {
@@ -70,11 +74,14 @@ public class PaymentActivity extends androidx.appcompat.app.AppCompatActivity {
             btnBack.setOnClickListener(v -> finish());
         }
 
+        txtPaymentTitle = findViewById(R.id.txt_payment_title);
         txtPaymentPackage = findViewById(R.id.txt_payment_package);
         txtPaymentEditor = findViewById(R.id.txt_payment_editor);
         txtPaymentPrice = findViewById(R.id.txt_payment_price);
+        txtPaymentCountdown = findViewById(R.id.txt_payment_countdown);
         imgPaymentQr = findViewById(R.id.img_payment_qr);
 
+        if (txtPaymentTitle != null) txtPaymentTitle.setText(safe(judul, safe(packageName, "Proyek Editing Video")));
         if (txtPaymentPackage != null) txtPaymentPackage.setText(safe(packageName, safe(service, "Paket Jasa")));
         if (txtPaymentEditor != null) txtPaymentEditor.setText("Editor: " + safe(editorName, "Editor Pro"));
         if (txtPaymentPrice != null) txtPaymentPrice.setText(rupiah(price));
@@ -82,6 +89,19 @@ public class PaymentActivity extends androidx.appcompat.app.AppCompatActivity {
         if (imgPaymentQr != null) {
             imgPaymentQr.setImageBitmap(makeQr(String.valueOf(price > 0 ? price : 100000)));
         }
+
+        View btnCopyAmount = findViewById(R.id.btn_copy_amount);
+        if (btnCopyAmount != null) {
+            btnCopyAmount.setOnClickListener(v -> {
+                ClipboardManager cm = (ClipboardManager) getSystemService(CLIPBOARD_SERVICE);
+                if (cm != null) {
+                    cm.setPrimaryClip(ClipData.newPlainText("Nominal KuEditin", String.valueOf(price)));
+                    Toast.makeText(this, "Nominal " + rupiah(price) + " berhasil disalin", Toast.LENGTH_SHORT).show();
+                }
+            });
+        }
+
+        startCountdownTimer();
 
         View btnPaidConfirm = findViewById(R.id.btn_paid_confirm);
         if (btnPaidConfirm != null) {
@@ -181,9 +201,35 @@ public class PaymentActivity extends androidx.appcompat.app.AppCompatActivity {
         return v == null || v.trim().isEmpty() ? f : v;
     }
 
+    private void startCountdownTimer() {
+        if (txtPaymentCountdown == null) return;
+        countDownTimer = new CountDownTimer(900000, 1000) {
+            @Override
+            public void onTick(long millisUntilFinished) {
+                long minutes = (millisUntilFinished / 1000) / 60;
+                long seconds = (millisUntilFinished / 1000) % 60;
+                txtPaymentCountdown.setText(String.format(Locale.getDefault(), "%02d:%02d", minutes, seconds));
+            }
+
+            @Override
+            public void onFinish() {
+                txtPaymentCountdown.setText("00:00");
+            }
+        }.start();
+    }
+
     @Override
     protected void onStart() {
         super.onStart();
         PresenceUtil.online();
+    }
+
+    @Override
+    protected void onDestroy() {
+        super.onDestroy();
+        if (countDownTimer != null) {
+            countDownTimer.cancel();
+            countDownTimer = null;
+        }
     }
 }

@@ -50,14 +50,6 @@ public class EditorOrdersActivity extends AppCompatActivity {
         NavUtil.setupClientNav(this, 1);
         setupTabs();
 
-        View logoM = findViewById(R.id.logoM);
-        if (logoM != null) {
-            logoM.setOnClickListener(v -> ThemeUtil.toggleTheme(this));
-            if (logoM.getParent() instanceof View) {
-                ((View) logoM.getParent()).setOnClickListener(v -> ThemeUtil.toggleTheme(this));
-            }
-        }
-
         loadOrders();
     }
 
@@ -151,8 +143,8 @@ public class EditorOrdersActivity extends AppCompatActivity {
     private View orderCard(OrderItem item) {
         MaterialCardView card = new MaterialCardView(this);
         card.setCardBackgroundColor(getResources().getColor(R.color.cardSurface));
-        card.setRadius(dp(20));
-        card.setCardElevation(dp(3));
+        card.setRadius(dp(16));
+        card.setCardElevation(dp(2));
         card.setStrokeColor(getResources().getColor(R.color.borderLight));
         card.setStrokeWidth(dp(1));
         card.setClickable(true);
@@ -167,42 +159,87 @@ public class EditorOrdersActivity extends AppCompatActivity {
         box.setPadding(dp(18), dp(16), dp(18), dp(16));
         card.addView(box);
 
+        // Category badge + progress header row
+        LinearLayout topBadgeRow = new LinearLayout(this);
+        topBadgeRow.setOrientation(LinearLayout.HORIZONTAL);
+        topBadgeRow.setGravity(Gravity.CENTER_VERTICAL);
+        LinearLayout.LayoutParams topBadgeLp = new LinearLayout.LayoutParams(-1, -2);
+        topBadgeLp.setMargins(0, 0, 0, dp(10));
+        topBadgeRow.setLayoutParams(topBadgeLp);
+
+        CreativeWorkflowHelper.CreativeWorkflow wf = CreativeWorkflowHelper.getWorkflow(item.service);
+        TextView catBadge = new TextView(this);
+        catBadge.setText(wf.categoryBadge);
+        catBadge.setBackgroundResource(wf.badgeBgRes);
+        catBadge.setTextColor(wf.badgeTextColor);
+        catBadge.setTextSize(9);
+        catBadge.setTypeface(null, android.graphics.Typeface.BOLD);
+        catBadge.setPadding(dp(7), dp(3), dp(7), dp(3));
+        topBadgeRow.addView(catBadge);
+
+        TextView rightSummary = new TextView(this);
+        rightSummary.setText(item.progress >= 100
+                ? "PROYEK SELESAI (100%)"
+                : "STATUS: " + item.status.toUpperCase());
+        rightSummary.setTextSize(10);
+        rightSummary.setTypeface(null, android.graphics.Typeface.BOLD);
+        rightSummary.setTextColor(getResources().getColor(R.color.textMuted));
+        rightSummary.setGravity(Gravity.END);
+        topBadgeRow.addView(rightSummary, new LinearLayout.LayoutParams(0, -2, 1f));
+        box.addView(topBadgeRow);
+
         LinearLayout top = new LinearLayout(this);
         top.setOrientation(LinearLayout.HORIZONTAL);
         top.setGravity(Gravity.CENTER_VERTICAL);
         box.addView(top);
 
         CircleImageView avatar = new CircleImageView(this);
-        avatar.setLayoutParams(new LinearLayout.LayoutParams(dp(54), dp(54)));
+        avatar.setLayoutParams(new LinearLayout.LayoutParams(dp(50), dp(50)));
         avatar.setBackgroundResource(R.drawable.circle_soft);
         if (item.clientPhoto != null && !item.clientPhoto.trim().isEmpty()) ImageLoader.load(avatar, item.clientPhoto);
         top.addView(avatar);
 
         LinearLayout info = new LinearLayout(this);
         info.setOrientation(LinearLayout.VERTICAL);
-        LinearLayout.LayoutParams ip = new LinearLayout.LayoutParams(0, -2, 1);
+        LinearLayout.LayoutParams ip = new LinearLayout.LayoutParams(0, -2, 1f);
         ip.setMargins(dp(14), 0, 0, 0);
         top.addView(info, ip);
 
-        TextView title = text(item.clientName, 17, getResources().getColor(R.color.textPrimary), true);
+        TextView title = text(item.clientName, 16, getResources().getColor(R.color.textPrimary), true);
         info.addView(title);
-        TextView service = text(item.service, 14, getResources().getColor(R.color.textMuted), false);
+        TextView service = text(item.service, 13, getResources().getColor(R.color.textMuted), false);
         service.setPadding(0, dp(2), 0, 0);
         info.addView(service);
 
         TextView status = new TextView(this);
         status.setText(item.status + " • " + item.progress + "%");
         status.setTextSize(11);
-        status.setTextColor(getResources().getColor(R.color.textSecondary));
-        status.setBackgroundResource(R.drawable.bg_chip);
+        status.setTypeface(null, android.graphics.Typeface.BOLD);
         status.setPadding(dp(10), dp(4), dp(10), dp(4));
+
+        boolean isNight = (getResources().getConfiguration().uiMode
+                & android.content.res.Configuration.UI_MODE_NIGHT_MASK) == android.content.res.Configuration.UI_MODE_NIGHT_YES;
+        String lowerStatus = item.status.toLowerCase();
+        if (lowerStatus.contains("selesai") || lowerStatus.contains("done")) {
+            status.setTextColor(Color.parseColor(isNight ? "#86EFAC" : "#166534"));
+            status.setBackgroundResource(R.drawable.bg_badge_online);
+        } else if (lowerStatus.contains("batal")) {
+            status.setTextColor(Color.parseColor(isNight ? "#FCA5A5" : "#991B1B"));
+            status.setBackgroundResource(R.drawable.bg_badge_canceled);
+        } else if (lowerStatus.contains("proses") || lowerStatus.contains("review") || lowerStatus.contains("mengerjakan") || lowerStatus.contains("bayar")) {
+            status.setTextColor(Color.parseColor(isNight ? "#FCD34D" : "#92400E"));
+            status.setBackgroundResource(R.drawable.bg_badge_working);
+        } else {
+            status.setTextColor(getResources().getColor(R.color.colorPrimary));
+            status.setBackgroundResource(R.drawable.bg_badge_pending);
+        }
 
         LinearLayout.LayoutParams stLp = new LinearLayout.LayoutParams(-2, -2);
         stLp.setMargins(0, dp(10), 0, dp(10));
         status.setLayoutParams(stLp);
         box.addView(status);
 
-        TextView detailButton = fullButton("Lihat Rincian & Bahan Proyek", v -> openDetail(item.id));
+        TextView detailButton = secondaryButton("Lihat Detail & Bahan Proyek", v -> openDetail(item.id));
         box.addView(detailButton);
 
         if (item.canRespond()) {
@@ -210,8 +247,18 @@ public class EditorOrdersActivity extends AppCompatActivity {
             actions.setOrientation(LinearLayout.HORIZONTAL);
             actions.setGravity(Gravity.CENTER_VERTICAL);
             actions.setPadding(0, dp(10), 0, 0);
-            actions.addView(button("Batalkan Pesanan", v -> updateOrder(item.id, "Batal", 0)));
-            actions.addView(button("Terima Pesanan", v -> updateOrder(item.id, "Sedang berlangsung", 30)));
+
+            TextView btnCancel = dangerButton("Batalkan Pesanan", v -> updateOrder(item.id, "Batal", 0));
+            LinearLayout.LayoutParams cp = new LinearLayout.LayoutParams(0, dp(44), 1f);
+            cp.setMargins(0, 0, dp(8), 0);
+            btnCancel.setLayoutParams(cp);
+
+            TextView btnAccept = primaryButton("Terima Pesanan", v -> updateOrder(item.id, "Sedang berlangsung", 30));
+            LinearLayout.LayoutParams ap = new LinearLayout.LayoutParams(0, dp(44), 1.25f);
+            btnAccept.setLayoutParams(ap);
+
+            actions.addView(btnCancel);
+            actions.addView(btnAccept);
             box.addView(actions);
         }
 
@@ -226,25 +273,41 @@ public class EditorOrdersActivity extends AppCompatActivity {
         TransitionUtil.slideRight(this);
     }
 
-    private TextView fullButton(String label, View.OnClickListener listener) {
-        TextView b = button(label, listener);
-        LinearLayout.LayoutParams p = new LinearLayout.LayoutParams(-1, dp(42));
-        p.setMargins(0, dp(6), 0, 0);
+    private TextView secondaryButton(String label, View.OnClickListener listener) {
+        TextView b = new TextView(this);
+        b.setText(label);
+        b.setTextSize(13);
+        b.setTypeface(null, 1);
+        b.setTextColor(getResources().getColor(R.color.textPrimary));
+        b.setGravity(Gravity.CENTER);
+        b.setBackgroundResource(R.drawable.bg_btn_secondary);
+        LinearLayout.LayoutParams p = new LinearLayout.LayoutParams(-1, dp(44));
+        p.setMargins(0, dp(4), 0, 0);
         b.setLayoutParams(p);
+        b.setOnClickListener(listener);
         return b;
     }
 
-    private TextView button(String label, View.OnClickListener listener) {
+    private TextView dangerButton(String label, View.OnClickListener listener) {
+        TextView b = new TextView(this);
+        b.setText(label);
+        b.setTextSize(13);
+        b.setTypeface(null, 1);
+        b.setTextColor(Color.parseColor("#EF4444"));
+        b.setGravity(Gravity.CENTER);
+        b.setBackgroundResource(R.drawable.bg_btn_danger_soft);
+        b.setOnClickListener(listener);
+        return b;
+    }
+
+    private TextView primaryButton(String label, View.OnClickListener listener) {
         TextView b = new TextView(this);
         b.setText(label);
         b.setTextSize(13);
         b.setTypeface(null, 1);
         b.setTextColor(Color.WHITE);
         b.setGravity(Gravity.CENTER);
-        b.setBackgroundResource(R.drawable.bg_btn);
-        LinearLayout.LayoutParams p = new LinearLayout.LayoutParams(0, dp(40), 1);
-        p.setMargins(0, 0, dp(8), 0);
-        b.setLayoutParams(p);
+        b.setBackgroundResource(R.drawable.bg_btn_primary_modern);
         b.setOnClickListener(listener);
         return b;
     }

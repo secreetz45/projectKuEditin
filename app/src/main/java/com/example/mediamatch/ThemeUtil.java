@@ -26,7 +26,9 @@ public class ThemeUtil {
     }
 
     public static void applyTheme(Context context) {
-        // Safe no-op during activity onCreate to prevent mid-flight recreation abortion
+        if (AppCompatDelegate.getDefaultNightMode() == AppCompatDelegate.MODE_NIGHT_UNSPECIFIED) {
+            initTheme(context);
+        }
     }
 
     public static String getThemeName(Context context) {

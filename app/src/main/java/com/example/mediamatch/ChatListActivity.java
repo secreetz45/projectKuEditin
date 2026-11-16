@@ -45,11 +45,6 @@ public class ChatListActivity extends androidx.appcompat.app.AppCompatActivity {
         NavUtil.setupClientNav(this, 2);
         ChatUnreadUtil.listenUnreadBadge((TextView) findViewById(R.id.nav_chat), true);
 
-        View logoM = findViewById(R.id.logoM);
-        if (logoM != null) {
-            logoM.setOnClickListener(v -> ThemeUtil.toggleTheme(this));
-        }
-
         if (searchChat != null) {
             searchChat.addTextChangedListener(new TextWatcher() {
                 @Override public void beforeTextChanged(CharSequence s, int start, int count, int after) {}

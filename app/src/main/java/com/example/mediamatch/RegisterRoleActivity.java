@@ -27,11 +27,6 @@ public class RegisterRoleActivity extends AppCompatActivity {
             });
         }
 
-        View logoRole = findViewById(R.id.logo_role);
-        if (logoRole != null) {
-            logoRole.setOnClickListener(v -> ThemeUtil.toggleTheme(this));
-        }
-
         View cardClient = findViewById(R.id.card_client);
         if (cardClient != null) {
             cardClient.setOnClickListener(v -> openRegisterClient());

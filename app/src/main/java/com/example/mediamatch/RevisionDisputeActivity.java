@@ -46,10 +46,10 @@ public class RevisionDisputeActivity extends Activity {
     private void updateUI() {
         boolean isRevisi = "Revisi".equals(selectedType);
         chipRevisi.setBackgroundResource(isRevisi ? R.drawable.bg_chip_selected : R.drawable.bg_chip);
-        chipRevisi.setTextColor(Color.parseColor(isRevisi ? "#1A73E8" : "#64748B"));
+        chipRevisi.setTextColor(getResources().getColor(isRevisi ? R.color.colorPrimary : R.color.textMuted));
 
         chipSengketa.setBackgroundResource(!isRevisi ? R.drawable.bg_chip_selected : R.drawable.bg_chip);
-        chipSengketa.setTextColor(Color.parseColor(!isRevisi ? "#1A73E8" : "#64748B"));
+        chipSengketa.setTextColor(getResources().getColor(!isRevisi ? R.color.colorPrimary : R.color.textMuted));
     }
 
     private void submit() {

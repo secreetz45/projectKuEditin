@@ -48,11 +48,6 @@ public class OrderClientActivity extends androidx.appcompat.app.AppCompatActivit
 
         NavUtil.setupClientNav(this, 1);
 
-        View logoM = findViewById(R.id.logoM);
-        if (logoM != null) {
-            logoM.setOnClickListener(v -> ThemeUtil.toggleTheme(this));
-        }
-
         setupTabs();
         setFilter("aktif");
         if (searchOrder != null) {
@@ -85,7 +80,7 @@ public class OrderClientActivity extends androidx.appcompat.app.AppCompatActivit
 
     private void updateTabItem(TextView tab, boolean isActive) {
         if (tab == null) return;
-        tab.setBackgroundResource(isActive ? R.drawable.bg_btn : R.drawable.bg_chip);
+        tab.setBackgroundResource(isActive ? R.drawable.bg_btn_pay_confirm : 0);
         tab.setTextColor(isActive ? Color.WHITE : getResources().getColor(R.color.textMuted));
         tab.setTypeface(null, isActive ? android.graphics.Typeface.BOLD : android.graphics.Typeface.NORMAL);
     }
@@ -177,18 +172,20 @@ public class OrderClientActivity extends androidx.appcompat.app.AppCompatActivit
         status.setTypeface(null, android.graphics.Typeface.BOLD);
         status.setPadding(dp(10), dp(4), dp(10), dp(4));
 
+        boolean isNight = (getResources().getConfiguration().uiMode
+                & android.content.res.Configuration.UI_MODE_NIGHT_MASK) == android.content.res.Configuration.UI_MODE_NIGHT_YES;
         String lowerStatus = item.status.toLowerCase();
         if (lowerStatus.contains("selesai") || lowerStatus.contains("done")) {
-            status.setTextColor(Color.parseColor("#166534"));
+            status.setTextColor(Color.parseColor(isNight ? "#86EFAC" : "#166534"));
             status.setBackgroundResource(R.drawable.bg_badge_online);
         } else if (lowerStatus.contains("batal")) {
-            status.setTextColor(Color.parseColor("#991B1B"));
+            status.setTextColor(Color.parseColor(isNight ? "#FCA5A5" : "#991B1B"));
             status.setBackgroundResource(R.drawable.bg_badge_canceled);
         } else if (lowerStatus.contains("proses") || lowerStatus.contains("review") || lowerStatus.contains("bayar")) {
-            status.setTextColor(Color.parseColor("#92400E"));
+            status.setTextColor(Color.parseColor(isNight ? "#FCD34D" : "#92400E"));
             status.setBackgroundResource(R.drawable.bg_badge_working);
         } else {
-            status.setTextColor(Color.parseColor("#5D63FF"));
+            status.setTextColor(getResources().getColor(R.color.colorPrimary));
             status.setBackgroundResource(R.drawable.bg_badge_pending);
         }
         top.addView(status);
@@ -267,6 +264,6 @@ public class OrderClientActivity extends androidx.appcompat.app.AppCompatActivit
             return o;
         }
         static String safe(String v, String f) { return v == null || v.trim().isEmpty() ? f : v; }
-        static String iconFor(String service) { String s = service == null ? "" : service.toLowerCase(); if (s.contains("video")) return "🎬"; if (s.contains("ui") || s.contains("ux") || s.contains("design")) return "🎨"; if (s.contains("foto")) return "📷"; if (s.contains("motion")) return "✨"; return "Ⓜ"; }
+        static String iconFor(String service) { String s = service == null ? "" : service.toLowerCase(); if (s.contains("video")) return "VID"; if (s.contains("ui") || s.contains("ux") || s.contains("design")) return "UIX"; if (s.contains("foto")) return "FOT"; if (s.contains("motion")) return "MOT"; return "PRO"; }
     }
 }

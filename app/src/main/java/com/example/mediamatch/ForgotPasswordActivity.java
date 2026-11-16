@@ -125,7 +125,7 @@ public class ForgotPasswordActivity extends AppCompatActivity {
         if (cardStep3 != null) cardStep3.setVisibility(step == 3 ? View.VISIBLE : View.GONE);
         if (txtHeaderSub != null) {
             if (step == 2) txtHeaderSub.setText("Kode OTP terkirim ke " + targetEmail);
-            else if (step == 3) txtHeaderSub.setText("Buat kata sandi baru untuk akun kamu");
+            else if (step == 3) txtHeaderSub.setText("Buat kata sandi baru untuk akun Anda");
         }
     }
 

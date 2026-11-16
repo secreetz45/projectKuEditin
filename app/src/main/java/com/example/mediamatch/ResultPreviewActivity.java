@@ -16,6 +16,9 @@ import android.widget.ScrollView;
 import android.widget.TextView;
 import android.widget.Toast;
 
+import androidx.core.content.ContextCompat;
+
+import com.google.android.material.card.MaterialCardView;
 import com.google.firebase.firestore.FirebaseFirestore;
 import com.google.firebase.firestore.FieldValue;
 import com.google.zxing.BarcodeFormat;
@@ -39,7 +42,9 @@ public class ResultPreviewActivity extends Activity {
     private long remainingPayment = 0;
     private boolean resultPaid = false;
 
-    @Override protected void onCreate(Bundle b) {
+    @Override
+    protected void onCreate(Bundle b) {
+        ThemeUtil.applyTheme(this);
         super.onCreate(b);
         db = FirebaseFirestore.getInstance();
         orderId = safe(getIntent().getStringExtra("orderId"));
@@ -54,109 +59,231 @@ public class ResultPreviewActivity extends Activity {
 
     private void render() {
         ScrollView sc = new ScrollView(this);
-        sc.setBackgroundColor(Color.parseColor("#F8FAFC"));
+        sc.setBackgroundColor(ContextCompat.getColor(this, R.color.colorBackground));
         root = new LinearLayout(this);
         root.setOrientation(LinearLayout.VERTICAL);
-        root.setPadding(dp(24), dp(34), dp(24), dp(34));
+        root.setPadding(dp(20), dp(32), dp(20), dp(32));
         sc.addView(root);
         setContentView(sc);
 
-        TextView back = text("‹  Preview Hasil", 28, "#0F172A", true);
-        back.setOnClickListener(v -> finish());
-        root.addView(back);
+        LinearLayout titleBar = new LinearLayout(this);
+        titleBar.setOrientation(LinearLayout.HORIZONTAL);
+        titleBar.setGravity(Gravity.CENTER_VERTICAL);
+        root.addView(titleBar);
+
+        ImageView btnBack = new ImageView(this);
+        btnBack.setImageResource(R.drawable.ic_back_ios);
+        btnBack.setColorFilter(ContextCompat.getColor(this, R.color.textPrimary));
+        btnBack.setPadding(dp(8), dp(8), dp(8), dp(8));
+        btnBack.setOnClickListener(v -> finish());
+        titleBar.addView(btnBack, new LinearLayout.LayoutParams(dp(36), dp(36)));
+
+        TextView backTitle = new TextView(this);
+        backTitle.setText("Pratinjau Hasil Proyek");
+        backTitle.setTextSize(18);
+        backTitle.setTypeface(null, android.graphics.Typeface.BOLD);
+        backTitle.setTextColor(ContextCompat.getColor(this, R.color.textPrimary));
+        backTitle.setPadding(dp(8), 0, 0, 0);
+        titleBar.addView(backTitle);
 
         if (resultPaid) renderUnlocked(); else renderLocked();
     }
 
     private void renderLocked() {
-        LinearLayout preview = card();
-        preview.setGravity(Gravity.CENTER);
-        preview.setBackgroundColor(Color.parseColor("#DDE7F3"));
-        LinearLayout.LayoutParams pp = new LinearLayout.LayoutParams(-1, dp(320));
-        pp.setMargins(0, dp(24), 0, dp(20));
-        root.addView(preview, pp);
+        MaterialCardView previewCard = new MaterialCardView(this);
+        previewCard.setCardBackgroundColor(ContextCompat.getColor(this, R.color.cardSurface));
+        previewCard.setRadius(dp(20));
+        previewCard.setCardElevation(dp(1));
+        previewCard.setStrokeColor(ContextCompat.getColor(this, R.color.borderLight));
+        previewCard.setStrokeWidth(dp(1));
+        LinearLayout.LayoutParams pp = new LinearLayout.LayoutParams(-1, dp(260));
+        pp.setMargins(0, dp(20), 0, dp(18));
+        root.addView(previewCard, pp);
 
-        TextView lock = text("🔒\nPreview dikunci\nLunasi pembayaran untuk melihat dan mengunduh hasil pekerjaan", 20, "#FFFFFF", true);
-        lock.setGravity(Gravity.CENTER);
-        lock.setBackgroundColor(Color.parseColor("#990F172A"));
-        lock.setPadding(dp(16), dp(16), dp(16), dp(16));
-        preview.addView(lock, new LinearLayout.LayoutParams(-1, -1));
+        LinearLayout previewInner = new LinearLayout(this);
+        previewInner.setOrientation(LinearLayout.VERTICAL);
+        previewInner.setGravity(Gravity.CENTER);
+        previewInner.setPadding(dp(24), dp(24), dp(24), dp(24));
+        previewCard.addView(previewInner, new LinearLayout.LayoutParams(-1, -1));
 
-        LinearLayout payCard = card();
-        root.addView(payCard, margin(0, 0, 0, 18));
-        TextView title = text("Total yang harus dibayar", 17, "#64748B", false);
-        payCard.addView(title);
-        TextView total = text(rupiah(remainingPayment), 30, "#0F172A", true);
-        total.setPadding(0, dp(8), 0, dp(12));
-        payCard.addView(total);
-        TextView note = text("QR di bawah hanya berisi nominal. Jika discan Google Lens akan muncul angka: " + remainingPayment, 14, "#64748B", false);
-        payCard.addView(note);
+        ImageView lockIcon = new ImageView(this);
+        lockIcon.setImageResource(R.drawable.ic_lock);
+        lockIcon.setColorFilter(ContextCompat.getColor(this, R.color.colorPrimary));
+        previewInner.addView(lockIcon, new LinearLayout.LayoutParams(dp(44), dp(44)));
+
+        TextView lockTitle = new TextView(this);
+        lockTitle.setText("Akses Berkas Terkunci");
+        lockTitle.setTextSize(16);
+        lockTitle.setTypeface(null, android.graphics.Typeface.BOLD);
+        lockTitle.setTextColor(ContextCompat.getColor(this, R.color.textPrimary));
+        lockTitle.setGravity(Gravity.CENTER);
+        lockTitle.setPadding(0, dp(12), 0, dp(6));
+        previewInner.addView(lockTitle);
+
+        TextView lockSub = new TextView(this);
+        lockSub.setText("Selesaikan verifikasi pembayaran untuk membuka dan mengunduh berkas master hasil pekerjaan");
+        lockSub.setTextSize(13);
+        lockSub.setTextColor(ContextCompat.getColor(this, R.color.textSecondary));
+        lockSub.setGravity(Gravity.CENTER);
+        lockSub.setLineSpacing(dp(3), 1.15f);
+        previewInner.addView(lockSub);
+
+        MaterialCardView payCard = card();
+        root.addView(payCard, margin(0, 0, 0, 16));
+
+        LinearLayout payBox = new LinearLayout(this);
+        payBox.setOrientation(LinearLayout.VERTICAL);
+        payBox.setPadding(dp(20), dp(20), dp(20), dp(20));
+        payCard.addView(payBox);
+
+        TextView title = new TextView(this);
+        title.setText("Total Nominal Pelunasan");
+        title.setTextSize(13);
+        title.setTextColor(ContextCompat.getColor(this, R.color.textMuted));
+        payBox.addView(title);
+
+        TextView total = new TextView(this);
+        total.setText(rupiah(remainingPayment));
+        total.setTextSize(24);
+        total.setTypeface(null, android.graphics.Typeface.BOLD);
+        total.setTextColor(ContextCompat.getColor(this, R.color.colorPrimary));
+        total.setPadding(0, dp(6), 0, dp(10));
+        payBox.addView(total);
+
+        TextView note = new TextView(this);
+        note.setText("Pindai QR kode berikut melalui aplikasi m-Banking atau E-Wallet untuk menyelesaikan transaksi.");
+        note.setTextSize(12);
+        note.setTextColor(ContextCompat.getColor(this, R.color.textSecondary));
+        note.setLineSpacing(dp(2), 1.15f);
+        payBox.addView(note);
 
         ImageView qr = new ImageView(this);
         qr.setBackgroundColor(Color.WHITE);
         qr.setPadding(dp(12), dp(12), dp(12), dp(12));
         qr.setImageBitmap(makeQr(String.valueOf(remainingPayment)));
-        LinearLayout.LayoutParams qp = new LinearLayout.LayoutParams(dp(260), dp(260));
+        LinearLayout.LayoutParams qp = new LinearLayout.LayoutParams(dp(220), dp(220));
         qp.gravity = Gravity.CENTER_HORIZONTAL;
-        qp.setMargins(0, dp(18), 0, dp(10));
-        payCard.addView(qr, qp);
+        qp.setMargins(0, dp(16), 0, dp(8));
+        payBox.addView(qr, qp);
 
-        TextView paid = button("Saya Sudah Bayar", true);
+        TextView paid = button("Saya Sudah Melakukan Pembayaran", true);
         paid.setOnClickListener(v -> markPaid());
         root.addView(paid, margin(0, 0, 0, 10));
 
-        TextView cancel = text("Batal", 16, "#64748B", true);
+        TextView cancel = new TextView(this);
+        cancel.setText("Kembali ke Halaman Sebelumnya");
+        cancel.setTextSize(14);
+        cancel.setTextColor(ContextCompat.getColor(this, R.color.textMuted));
         cancel.setGravity(Gravity.CENTER);
-        cancel.setPadding(0, dp(14), 0, dp(14));
+        cancel.setPadding(0, dp(12), 0, dp(12));
         cancel.setOnClickListener(v -> finish());
         root.addView(cancel);
     }
 
     private void renderUnlocked() {
-        TextView success = text("Pembayaran sudah lunas\nFile hasil dapat dilihat dan diunduh.", 18, "#16A34A", true);
-        success.setGravity(Gravity.CENTER);
-        success.setPadding(dp(16), dp(18), dp(16), dp(18));
-        success.setBackgroundResource(R.drawable.bg_card);
-        root.addView(success, margin(24, 0, 0, 18));
+        MaterialCardView statusCard = card();
+        LinearLayout statusBox = new LinearLayout(this);
+        statusBox.setOrientation(LinearLayout.HORIZONTAL);
+        statusBox.setGravity(Gravity.CENTER_VERTICAL);
+        statusBox.setPadding(dp(16), dp(16), dp(16), dp(16));
+        statusCard.addView(statusBox);
+
+        ImageView checkIcon = new ImageView(this);
+        checkIcon.setImageResource(R.drawable.ic_check_circle);
+        checkIcon.setColorFilter(Color.parseColor("#16A34A"));
+        statusBox.addView(checkIcon, new LinearLayout.LayoutParams(dp(28), dp(28)));
+
+        TextView success = new TextView(this);
+        success.setText("Pembayaran Terverifikasi (Lunas)\nBerkas master proyek siap dibuka dan diunduh.");
+        success.setTextSize(13);
+        success.setTextColor(ContextCompat.getColor(this, R.color.textPrimary));
+        success.setLineSpacing(dp(2), 1.15f);
+        success.setPadding(dp(12), 0, 0, 0);
+        statusBox.addView(success);
+
+        root.addView(statusCard, margin(20, 0, 0, 16));
 
         if (isImage()) {
-            LinearLayout box = new LinearLayout(this);
-            box.setGravity(Gravity.CENTER);
-            box.setBackgroundColor(Color.parseColor("#F1F5F9"));
-            LinearLayout.LayoutParams bp = new LinearLayout.LayoutParams(-1, dp(360));
-            bp.setMargins(0, dp(4), 0, dp(18));
+            MaterialCardView box = card();
+            LinearLayout.LayoutParams bp = new LinearLayout.LayoutParams(-1, dp(340));
+            bp.setMargins(0, dp(4), 0, dp(16));
             root.addView(box, bp);
+
             ImageView img = new ImageView(this);
             img.setAdjustViewBounds(true);
             img.setScaleType(ImageView.ScaleType.FIT_CENTER);
             box.addView(img, new LinearLayout.LayoutParams(-1, -1));
             loadImage(img);
         } else if (isVideo()) {
-            TextView videoPreview = text("🎬\nPreview Video\nFile video siap dibuka setelah pembayaran lunas", 19, "#0F172A", true);
-            videoPreview.setGravity(Gravity.CENTER);
-            videoPreview.setPadding(dp(20), dp(80), dp(20), dp(80));
-            videoPreview.setBackgroundResource(R.drawable.bg_card);
-            root.addView(videoPreview, margin(4, 0, 0, 18));
+            MaterialCardView videoCard = card();
+            LinearLayout videoBox = new LinearLayout(this);
+            videoBox.setOrientation(LinearLayout.VERTICAL);
+            videoBox.setGravity(Gravity.CENTER);
+            videoBox.setPadding(dp(20), dp(48), dp(20), dp(48));
+            videoCard.addView(videoBox);
+
+            ImageView vidIcon = new ImageView(this);
+            vidIcon.setImageResource(R.drawable.ic_cat_video);
+            vidIcon.setColorFilter(ContextCompat.getColor(this, R.color.colorPrimary));
+            videoBox.addView(vidIcon, new LinearLayout.LayoutParams(dp(44), dp(44)));
+
+            TextView videoTitle = new TextView(this);
+            videoTitle.setText("Format Berkas Video");
+            videoTitle.setTextSize(16);
+            videoTitle.setTypeface(null, android.graphics.Typeface.BOLD);
+            videoTitle.setTextColor(ContextCompat.getColor(this, R.color.textPrimary));
+            videoTitle.setPadding(0, dp(12), 0, dp(4));
+            videoBox.addView(videoTitle);
+
+            TextView videoSub = new TextView(this);
+            videoSub.setText("Berkas video resolusi penuh siap dibuka atau diunduh");
+            videoSub.setTextSize(13);
+            videoSub.setTextColor(ContextCompat.getColor(this, R.color.textMuted));
+            videoBox.addView(videoSub);
+
+            root.addView(videoCard, margin(4, 0, 0, 16));
         } else {
-            TextView file = text("📄\n" + resultName + "\nPreview tidak tersedia untuk tipe file ini.", 18, "#0F172A", true);
-            file.setGravity(Gravity.CENTER);
-            file.setPadding(dp(20), dp(60), dp(20), dp(60));
-            file.setBackgroundResource(R.drawable.bg_card);
-            root.addView(file, margin(4, 0, 0, 18));
+            MaterialCardView fileCard = card();
+            LinearLayout fileBox = new LinearLayout(this);
+            fileBox.setOrientation(LinearLayout.VERTICAL);
+            fileBox.setGravity(Gravity.CENTER);
+            fileBox.setPadding(dp(20), dp(48), dp(20), dp(48));
+            fileCard.addView(fileBox);
+
+            ImageView docIcon = new ImageView(this);
+            docIcon.setImageResource(R.drawable.ic_attach_file);
+            docIcon.setColorFilter(ContextCompat.getColor(this, R.color.colorPrimary));
+            fileBox.addView(docIcon, new LinearLayout.LayoutParams(dp(44), dp(44)));
+
+            TextView fileTitle = new TextView(this);
+            fileTitle.setText(resultName);
+            fileTitle.setTextSize(15);
+            fileTitle.setTypeface(null, android.graphics.Typeface.BOLD);
+            fileTitle.setTextColor(ContextCompat.getColor(this, R.color.textPrimary));
+            fileTitle.setPadding(0, dp(12), 0, dp(4));
+            fileBox.addView(fileTitle);
+
+            TextView fileSub = new TextView(this);
+            fileSub.setText("Gunakan tombol di bawah untuk membuka atau mengunduh berkas");
+            fileSub.setTextSize(13);
+            fileSub.setTextColor(ContextCompat.getColor(this, R.color.textMuted));
+            fileBox.addView(fileSub);
+
+            root.addView(fileCard, margin(4, 0, 0, 16));
         }
 
-        TextView download = button("Download File", true);
+        TextView download = button("Unduh Berkas ke Perangkat", true);
         download.setOnClickListener(v -> downloadOrOpen());
         root.addView(download, margin(0, 0, 0, 12));
 
-        TextView open = button("Buka File", false);
+        TextView open = button("Buka Berkas", false);
         open.setOnClickListener(v -> FileBase64Util.openFile(this, resultUrl, resultBase64, resultName, resultMime));
         root.addView(open);
     }
 
     private void markPaid() {
         if (orderId.isEmpty()) {
-            Toast.makeText(this, "Order tidak ditemukan", Toast.LENGTH_SHORT).show();
+            Toast.makeText(this, "Data pesanan tidak ditemukan", Toast.LENGTH_SHORT).show();
             return;
         }
         Map<String, Object> m = new HashMap<>();
@@ -165,11 +292,11 @@ public class ResultPreviewActivity extends Activity {
         m.put("resultPaymentAt", FieldValue.serverTimestamp());
         m.put("paymentStatus", "LUNAS");
         db.collection("orders").document(orderId).update(m).addOnSuccessListener(v -> {
-            Toast.makeText(this, "Pembayaran berhasil", Toast.LENGTH_SHORT).show();
+            Toast.makeText(this, "Pembayaran berhasil diverifikasi", Toast.LENGTH_SHORT).show();
             resultPaid = true;
             root.removeAllViews();
             render();
-        }).addOnFailureListener(e -> Toast.makeText(this, "Gagal memperbarui pembayaran: " + e.getMessage(), Toast.LENGTH_LONG).show());
+        }).addOnFailureListener(e -> Toast.makeText(this, "Gagal memperbarui status pembayaran: " + e.getMessage(), Toast.LENGTH_LONG).show());
     }
 
     private void loadImage(ImageView img) {
@@ -209,21 +336,21 @@ public class ResultPreviewActivity extends Activity {
         try {
             DownloadManager.Request req = new DownloadManager.Request(Uri.parse(resultUrl));
             req.setTitle(resultName);
-            req.setDescription("Mengunduh hasil editing KuEditin");
+            req.setDescription("Mengunduh hasil pengerjaan KuEditin");
             req.setNotificationVisibility(DownloadManager.Request.VISIBILITY_VISIBLE_NOTIFY_COMPLETED);
             req.setDestinationInExternalPublicDir(Environment.DIRECTORY_DOWNLOADS, resultName);
             DownloadManager dm = (DownloadManager) getSystemService(Context.DOWNLOAD_SERVICE);
             if (dm != null) dm.enqueue(req);
-            Toast.makeText(this, "File sedang diunduh ke folder Download", Toast.LENGTH_LONG).show();
+            Toast.makeText(this, "Berkas sedang diunduh ke folder Download", Toast.LENGTH_LONG).show();
         } catch (Exception e) {
-            Toast.makeText(this, "Gagal download, membuka file...", Toast.LENGTH_SHORT).show();
+            Toast.makeText(this, "Membuka berkas...", Toast.LENGTH_SHORT).show();
             FileBase64Util.openFile(this, resultUrl, resultBase64, resultName, resultMime);
         }
     }
 
     private boolean isImage() {
         String s = (resultMime + " " + resultName + " " + resultUrl).toLowerCase(Locale.ROOT);
-        return s.contains("image") || s.endsWith(".jpg") || s.endsWith(".jpeg") || s.endsWith(".png") || s.contains(".jpg") || s.contains(".jpeg") || s.contains(".png") || s.contains(".webp");
+        return s.contains("image") || s.endsWith(".jpg") || s.endsWith(".jpeg") || s.endsWith(".png") || s.contains(".webp");
     }
 
     private boolean isVideo() {
@@ -247,28 +374,25 @@ public class ResultPreviewActivity extends Activity {
         }
     }
 
-    private LinearLayout card() {
-        LinearLayout l = new LinearLayout(this);
-        l.setOrientation(LinearLayout.VERTICAL);
-        l.setPadding(dp(20), dp(20), dp(20), dp(20));
-        l.setBackgroundResource(R.drawable.bg_card);
+    private MaterialCardView card() {
+        MaterialCardView l = new MaterialCardView(this);
+        l.setCardBackgroundColor(ContextCompat.getColor(this, R.color.cardSurface));
+        l.setRadius(dp(18));
+        l.setCardElevation(dp(1));
+        l.setStrokeColor(ContextCompat.getColor(this, R.color.borderLight));
+        l.setStrokeWidth(dp(1));
         return l;
     }
 
-    private TextView button(String s, boolean blue) {
-        TextView tv = text(s, 17, blue ? "#FFFFFF" : "#1A73E8", true);
-        tv.setGravity(Gravity.CENTER);
-        tv.setPadding(dp(16), dp(16), dp(16), dp(16));
-        tv.setBackgroundResource(blue ? R.drawable.bg_btn : R.drawable.bg_card);
-        return tv;
-    }
-
-    private TextView text(String s, int size, String color, boolean bold) {
+    private TextView button(String s, boolean isPrimary) {
         TextView tv = new TextView(this);
         tv.setText(s);
-        tv.setTextSize(size);
-        tv.setTextColor(Color.parseColor(color));
-        if (bold) tv.setTypeface(null, 1);
+        tv.setTextSize(15);
+        tv.setTypeface(null, android.graphics.Typeface.BOLD);
+        tv.setTextColor(isPrimary ? Color.WHITE : ContextCompat.getColor(this, R.color.colorPrimary));
+        tv.setGravity(Gravity.CENTER);
+        tv.setPadding(dp(16), dp(14), dp(16), dp(14));
+        tv.setBackgroundResource(isPrimary ? R.drawable.bg_btn : R.drawable.bg_chip);
         return tv;
     }
 

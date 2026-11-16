@@ -15,6 +15,14 @@
       },
       "oauth_client": [
         {
+          "client_id": "375737130180-rj05flgcd4cb4d5fcl8nsm4641gfjo6s.apps.googleusercontent.com",
+          "client_type": 1,
+          "android_info": {
+            "package_name": "com.KuEditin",
+            "certificate_hash": "8f9972292bec0585d0834d0cf32ca0ca40fa392f"
+          }
+        },
+        {
           "client_id": "375737130180-tgce8n457ft10buqc8os8891lnc9pa3g.apps.googleusercontent.com",
           "client_type": 3
         }

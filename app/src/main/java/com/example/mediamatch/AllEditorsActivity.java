@@ -235,8 +235,8 @@ public class AllEditorsActivity extends androidx.appcompat.app.AppCompatActivity
         // Pagination "Muat Lebih Banyak" Button
         if (totalItems > maxItemsToShow) {
             TextView btnLoadMore = new TextView(this);
-            btnLoadMore.setText("Muat Lebih Banyak Editor (" + (totalItems - maxItemsToShow) + " lagi)  👇");
-            btnLoadMore.setTextColor(Color.parseColor("#5D63FF"));
+            btnLoadMore.setText("Muat Lebih Banyak Editor (" + (totalItems - maxItemsToShow) + " lainnya)");
+            btnLoadMore.setTextColor(getResources().getColor(R.color.colorPrimary));
             btnLoadMore.setTextSize(13);
             btnLoadMore.setTypeface(null, android.graphics.Typeface.BOLD);
             btnLoadMore.setGravity(Gravity.CENTER);
@@ -311,12 +311,20 @@ public class AllEditorsActivity extends androidx.appcompat.app.AppCompatActivity
         // Rating Badge (Top Right of Image)
         boolean hasRating = !("0.0".equals(item.rating) || "0".equals(item.rating));
         TextView ratingBadge = new TextView(this);
-        ratingBadge.setText(hasRating ? ("★ " + item.rating) : "★ New");
+        ratingBadge.setText(hasRating ? item.rating : "Baru");
         ratingBadge.setTextSize(11);
         ratingBadge.setTypeface(null, android.graphics.Typeface.BOLD);
         ratingBadge.setTextColor(Color.WHITE);
         ratingBadge.setBackgroundResource(R.drawable.bg_badge_rating_dark);
         ratingBadge.setPadding(dp(8), dp(3), dp(8), dp(3));
+        ratingBadge.setGravity(Gravity.CENTER_VERTICAL);
+        android.graphics.drawable.Drawable starDrawable = androidx.core.content.ContextCompat.getDrawable(this, R.drawable.ic_star_filled);
+        if (starDrawable != null) {
+            starDrawable = starDrawable.mutate();
+            starDrawable.setBounds(0, 0, dp(12), dp(12));
+            ratingBadge.setCompoundDrawables(starDrawable, null, null, null);
+            ratingBadge.setCompoundDrawablePadding(dp(4));
+        }
         FrameLayout.LayoutParams rLp = new FrameLayout.LayoutParams(-2, -2);
         rLp.gravity = Gravity.TOP | Gravity.END;
         rLp.setMargins(0, dp(10), dp(10), 0);
@@ -388,7 +396,7 @@ public class AllEditorsActivity extends androidx.appcompat.app.AppCompatActivity
             priceTv.setTextColor(Color.parseColor("#D97706"));
         } else {
             priceTv.setText(item.price.equals("Rp0") ? "Hubungi" : item.price);
-            priceTv.setTextColor(Color.parseColor("#5D63FF"));
+            priceTv.setTextColor(getResources().getColor(R.color.colorPrimary));
         }
         priceTv.setTextSize(11);
         priceTv.setTypeface(null, android.graphics.Typeface.BOLD);
@@ -543,11 +551,11 @@ public class AllEditorsActivity extends androidx.appcompat.app.AppCompatActivity
 
         private static String iconForSkill(String skill) {
             String s = skill == null ? "" : skill.toLowerCase();
-            if (s.contains("video")) return "🎬";
-            if (s.contains("ui") || s.contains("ux") || s.contains("design")) return "🎨";
-            if (s.contains("foto") || s.contains("photo")) return "📷";
-            if (s.contains("motion")) return "✨";
-            return "Ⓜ";
+            if (s.contains("video")) return "VID";
+            if (s.contains("ui") || s.contains("ux") || s.contains("design")) return "UIX";
+            if (s.contains("foto") || s.contains("photo")) return "FOT";
+            if (s.contains("motion")) return "MOT";
+            return "PRO";
         }
 
         private static String formatPrice(long value) {

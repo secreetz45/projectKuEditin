@@ -122,7 +122,7 @@ public class BriefOrderActivity extends androidx.appcompat.app.AppCompatActivity
 
         resetRatioChips();
         selected.setBackgroundResource(R.drawable.bg_chip_selected);
-        selected.setTextColor(Color.parseColor("#5D63FF"));
+        selected.setTextColor(getResources().getColor(R.color.colorPrimary));
         selected.setTypeface(null, android.graphics.Typeface.BOLD);
     }
 
@@ -136,7 +136,7 @@ public class BriefOrderActivity extends androidx.appcompat.app.AppCompatActivity
         resetRatioChips();
         if (optRatioCustom != null) {
             optRatioCustom.setBackgroundResource(R.drawable.bg_chip_selected);
-            optRatioCustom.setTextColor(Color.parseColor("#5D63FF"));
+            optRatioCustom.setTextColor(getResources().getColor(R.color.colorPrimary));
             optRatioCustom.setTypeface(null, android.graphics.Typeface.BOLD);
         }
     }
@@ -146,7 +146,7 @@ public class BriefOrderActivity extends androidx.appcompat.app.AppCompatActivity
         for (TextView chip : chips) {
             if (chip != null) {
                 chip.setBackgroundResource(R.drawable.bg_chip);
-                chip.setTextColor(Color.parseColor("#475569"));
+                chip.setTextColor(getResources().getColor(R.color.textSecondary));
                 chip.setTypeface(null, android.graphics.Typeface.NORMAL);
             }
         }
@@ -177,18 +177,18 @@ public class BriefOrderActivity extends androidx.appcompat.app.AppCompatActivity
 
         if (t.isEmpty()) {
             inputTitle.setBackgroundResource(R.drawable.bg_input_error);
-            Toast.makeText(this, "Judul project wajib diisi", Toast.LENGTH_SHORT).show();
+            Toast.makeText(this, "Judul proyek wajib diisi", Toast.LENGTH_SHORT).show();
             return;
         }
 
         if (br.isEmpty()) {
             inputBrief.setBackgroundResource(R.drawable.bg_textarea_error);
-            Toast.makeText(this, "Brief instruksi wajib diisi", Toast.LENGTH_SHORT).show();
+            Toast.makeText(this, "Instruksi brief proyek wajib diisi", Toast.LENGTH_SHORT).show();
             return;
         }
 
         if (auth.getCurrentUser() == null) {
-            Toast.makeText(this, "Silakan login terlebih dahulu", Toast.LENGTH_SHORT).show();
+            Toast.makeText(this, "Silakan masuk ke akun Anda terlebih dahulu", Toast.LENGTH_SHORT).show();
             return;
         }
 
@@ -199,8 +199,8 @@ public class BriefOrderActivity extends androidx.appcompat.app.AppCompatActivity
         if ("custom".equals(selectedRatio)) {
             String customVal = inputCustomRatio != null ? inputCustomRatio.getText().toString().trim() : "";
             if (customVal.isEmpty()) {
-                if (inputCustomRatio != null) inputCustomRatio.setError("Tulis rasio kustom kamu");
-                Toast.makeText(this, "Tulis rasio atau format kustom kamu", Toast.LENGTH_SHORT).show();
+                if (inputCustomRatio != null) inputCustomRatio.setError("Tuliskan rasio kustom Anda");
+                Toast.makeText(this, "Tuliskan rasio atau format kustom Anda", Toast.LENGTH_SHORT).show();
                 return;
             }
             finalRatio = "Custom (" + customVal + ")";
@@ -262,8 +262,8 @@ public class BriefOrderActivity extends androidx.appcompat.app.AppCompatActivity
             fileBase64 = "";
 
             if (btnUploadFile != null) {
-                btnUploadFile.setText("⏳ Memproses file...\n" + fileName);
-                btnUploadFile.setTextColor(Color.parseColor("#5D63FF"));
+                btnUploadFile.setText("Memproses berkas...\n" + fileName);
+                btnUploadFile.setTextColor(getResources().getColor(R.color.colorPrimary));
             }
 
             CloudinaryUtil.uploadUri(this, fileUri, "mediamatch/order_bahan", new CloudinaryUtil.Callback() {
@@ -273,7 +273,7 @@ public class BriefOrderActivity extends androidx.appcompat.app.AppCompatActivity
                     fileName = name;
                     fileMime = mime;
                     if (btnUploadFile != null) {
-                        btnUploadFile.setText("✓ File berhasil diunggah\n" + fileName);
+                        btnUploadFile.setText("Berkas berhasil diunggah\n" + fileName);
                         btnUploadFile.setTextColor(Color.parseColor("#166534"));
                     }
                 }
@@ -282,7 +282,7 @@ public class BriefOrderActivity extends androidx.appcompat.app.AppCompatActivity
                 public void onError(String message) {
                     fileUrl = "";
                     if (btnUploadFile != null) {
-                        btnUploadFile.setText("❌ Upload gagal\n" + message);
+                        btnUploadFile.setText("Gagal mengunggah berkas\n" + message);
                         btnUploadFile.setTextColor(Color.parseColor("#EF4444"));
                     }
                     Toast.makeText(BriefOrderActivity.this, message, Toast.LENGTH_LONG).show();

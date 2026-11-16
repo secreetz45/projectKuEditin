@@ -9,6 +9,7 @@ import android.view.View;
 import android.widget.EditText;
 import android.widget.ImageView;
 import android.widget.LinearLayout;
+import android.widget.SeekBar;
 import android.widget.TextView;
 import android.widget.Toast;
 
@@ -25,13 +26,24 @@ public class EditorOrderDetailActivity extends androidx.appcompat.app.AppCompatA
     private FirebaseFirestore db;
     private String orderId;
 
-    private TextView txtStatusBadge, txtEditorTitle, txtEditorClient, txtEditorPackage, txtEditorPrice, txtEditorNetRevenue, txtEditorBrief;
+    private TextView txtEditorTitle, txtEditorClient, txtEditorPackage, txtEditorPrice, txtEditorNetRevenue, txtEditorBrief;
     private TextView txtOpenBahanLabel, txtOpenResultLabel;
     private View btnOpenBahan, btnUploadResult, btnOpenResult, btnOpenCloudLink, btnCopyCloudLink;
     private View btnActionAccept, btnActionReview, btnActionFinish, btnAcceptRevisionContainer, btnAcceptRevision;
 
+    // KuEditin Pipeline & Receipt Views
+    private View btnEditorViewReceipt;
+    private TextView txtPipelineSectionTitle, txtPipelineStageLabel;
+    private View stepPipeline1, stepPipeline2, stepPipeline3, stepPipeline4;
+    private TextView txtStep1Num, txtStep2Num, txtStep3Num, txtStep4Num;
+    private TextView txtStep1Title, txtStep2Title, txtStep3Title, txtStep4Title;
+    private TextView txtTrackTag1, txtTrackTag2, txtTrackTag3;
+
     private String fileBase64 = "", fileName = "", fileMime = "", fileUrl = "", cloudLink = "";
     private String resultBase64 = "", resultName = "", resultMime = "", resultUrl = "";
+    private String currentService = "", currentPackage = "", currentJudul = "";
+    private long orderPrice = 0;
+    private int currentProgress = 0;
 
     private static final int REQ_RESULT = 501;
 
@@ -54,7 +66,6 @@ public class EditorOrderDetailActivity extends androidx.appcompat.app.AppCompatA
             btnBack.setOnClickListener(v -> finish());
         }
 
-        txtStatusBadge = findViewById(R.id.txt_status_badge);
         txtEditorTitle = findViewById(R.id.txt_editor_title);
         txtEditorClient = findViewById(R.id.txt_editor_client);
         txtEditorPackage = findViewById(R.id.txt_editor_package);
@@ -96,6 +107,29 @@ public class EditorOrderDetailActivity extends androidx.appcompat.app.AppCompatA
         if (btnOpenResult != null) {
             btnOpenResult.setOnClickListener(v -> FileBase64Util.openFile(this, resultUrl, resultBase64, resultName, resultMime));
         }
+
+        btnEditorViewReceipt = findViewById(R.id.btn_editor_view_receipt);
+        txtPipelineSectionTitle = findViewById(R.id.txt_pipeline_section_title);
+        txtPipelineStageLabel = findViewById(R.id.txt_pipeline_stage_label);
+
+        stepPipeline1 = findViewById(R.id.step_pipeline_1);
+        stepPipeline2 = findViewById(R.id.step_pipeline_2);
+        stepPipeline3 = findViewById(R.id.step_pipeline_3);
+        stepPipeline4 = findViewById(R.id.step_pipeline_4);
+
+        txtStep1Num = findViewById(R.id.txt_step_1_num);
+        txtStep2Num = findViewById(R.id.txt_step_2_num);
+        txtStep3Num = findViewById(R.id.txt_step_3_num);
+        txtStep4Num = findViewById(R.id.txt_step_4_num);
+
+        txtStep1Title = findViewById(R.id.txt_step_1_title);
+        txtStep2Title = findViewById(R.id.txt_step_2_title);
+        txtStep3Title = findViewById(R.id.txt_step_3_title);
+        txtStep4Title = findViewById(R.id.txt_step_4_title);
+
+        txtTrackTag1 = findViewById(R.id.txt_track_tag_1);
+        txtTrackTag2 = findViewById(R.id.txt_track_tag_2);
+        txtTrackTag3 = findViewById(R.id.txt_track_tag_3);
     }
 
     private void load() {
@@ -113,9 +147,9 @@ public class EditorOrderDetailActivity extends androidx.appcompat.app.AppCompatA
         if (isFinishing() || d == null || !d.exists()) return;
 
         String client = safe(d.getString("clientName"), "Client");
-        String service = safe(d.getString("service"), "Jasa Kreatif");
-        String paket = safe(d.getString("packageName"), service);
-        String judul = safe(d.getString("judul"), "Proyek Editing");
+        currentService = safe(d.getString("service"), "Jasa Kreatif");
+        currentPackage = safe(d.getString("packageName"), currentService);
+        currentJudul = safe(d.getString("judul"), "Proyek Editing");
         String brief = safe(d.getString("brief"), "Tidak ada catatan brief khusus.");
         String status = safe(d.getString("status"), "Menunggu konfirmasi");
 
@@ -123,35 +157,29 @@ public class EditorOrderDetailActivity extends androidx.appcompat.app.AppCompatA
         if (priceVal == null) priceVal = d.getLong("harga");
         if (priceVal == null) priceVal = d.getLong("price");
         long price = priceVal == null ? 0 : priceVal;
+        orderPrice = price;
 
         long platformFee = (price * 10) / 100;
         long netRevenue = price - platformFee;
 
-        if (txtEditorTitle != null) txtEditorTitle.setText(judul);
+        Long progressLong = d.getLong("progress");
+        long progressVal = progressLong == null ? 0 : progressLong;
+        currentProgress = (int) progressVal;
+
+        String paymentCode = safe(d.getString("paymentCode"), "#ORD-" + (orderId.length() > 6 ? orderId.substring(orderId.length() - 6).toUpperCase(Locale.ROOT) : orderId.toUpperCase(Locale.ROOT)));
+
+        if (btnEditorViewReceipt != null) {
+            btnEditorViewReceipt.setOnClickListener(v -> showReceiptDialog(paymentCode, currentJudul, client, currentPackage, price, netRevenue, status));
+        }
+
+        if (txtEditorTitle != null) txtEditorTitle.setText(currentJudul);
         if (txtEditorClient != null) txtEditorClient.setText("Pemesan: " + client);
-        if (txtEditorPackage != null) txtEditorPackage.setText(paket);
+        if (txtEditorPackage != null) txtEditorPackage.setText(currentPackage);
         if (txtEditorPrice != null) txtEditorPrice.setText(rupiah(price));
         if (txtEditorNetRevenue != null) txtEditorNetRevenue.setText(rupiah(netRevenue));
         if (txtEditorBrief != null) txtEditorBrief.setText(brief);
 
-        // Status Badge Style
-        if (txtStatusBadge != null) {
-            txtStatusBadge.setText(status);
-            String lowerStatus = status.toLowerCase();
-            if (lowerStatus.contains("selesai") || lowerStatus.contains("done")) {
-                txtStatusBadge.setTextColor(Color.parseColor("#166534"));
-                txtStatusBadge.setBackgroundResource(R.drawable.bg_badge_online);
-            } else if (lowerStatus.contains("batal")) {
-                txtStatusBadge.setTextColor(Color.parseColor("#991B1B"));
-                txtStatusBadge.setBackgroundResource(R.drawable.bg_badge_canceled);
-            } else if (lowerStatus.contains("proses") || lowerStatus.contains("review") || lowerStatus.contains("bayar")) {
-                txtStatusBadge.setTextColor(Color.parseColor("#92400E"));
-                txtStatusBadge.setBackgroundResource(R.drawable.bg_badge_working);
-            } else {
-                txtStatusBadge.setTextColor(Color.parseColor("#5D63FF"));
-                txtStatusBadge.setBackgroundResource(R.drawable.bg_badge_pending);
-            }
-        }
+        updateCreativePipeline(currentJudul, currentPackage, status, progressVal);
 
         fileBase64 = safe(d.getString("fileBase64"));
         fileUrl = safe(d.getString("fileUrl"));
@@ -232,6 +260,12 @@ public class EditorOrderDetailActivity extends androidx.appcompat.app.AppCompatA
         if (btnSendResultLink != null) {
             btnSendResultLink.setVisibility(!isPending ? View.VISIBLE : View.GONE);
             btnSendResultLink.setOnClickListener(v -> showResultLinkDialog());
+        }
+
+        View btnUpdateProgress = findViewById(R.id.btn_update_progress);
+        if (btnUpdateProgress != null) {
+            btnUpdateProgress.setVisibility(!isPending ? View.VISIBLE : View.GONE);
+            btnUpdateProgress.setOnClickListener(v -> showProgressDialog());
         }
     }
 
@@ -316,7 +350,7 @@ public class EditorOrderDetailActivity extends androidx.appcompat.app.AppCompatA
         box.addView(title);
 
         TextView sub = new TextView(this);
-        sub.setText("Masukkan link Google Drive, Dropbox, YouTube, atau Vimeo hasil pengerjaan proyek kamu");
+        sub.setText("Masukkan tautan Google Drive, Dropbox, YouTube, atau Vimeo untuk hasil pengerjaan proyek Anda");
         sub.setTextSize(12);
         sub.setTextColor(getResources().getColor(R.color.textMuted));
         sub.setPadding(0, dp(4), 0, dp(14));
@@ -365,6 +399,212 @@ public class EditorOrderDetailActivity extends androidx.appcompat.app.AppCompatA
         });
 
         dialog.show();
+    }
+
+    private void showProgressDialog() {
+        LinearLayout box = new LinearLayout(this);
+        box.setOrientation(LinearLayout.VERTICAL);
+        box.setPadding(dp(22), dp(22), dp(22), dp(22));
+        box.setBackgroundColor(getResources().getColor(R.color.cardSurface));
+
+        TextView title = new TextView(this);
+        title.setText("Geser Slider Atur Progres");
+        title.setTextSize(18f);
+        title.setTypeface(null, android.graphics.Typeface.BOLD);
+        title.setTextColor(getResources().getColor(R.color.textPrimary));
+        box.addView(title);
+
+        TextView sub = new TextView(this);
+        sub.setText("Geser slider untuk menentukan persentase kemajuan pengerjaan proyek (0 - 100%)");
+        sub.setTextSize(12f);
+        sub.setTextColor(getResources().getColor(R.color.textMuted));
+        sub.setPadding(0, dp(4), 0, dp(14));
+        box.addView(sub);
+
+        TextView txtProgressVal = new TextView(this);
+        txtProgressVal.setText(currentProgress + "%");
+        txtProgressVal.setTextSize(28f);
+        txtProgressVal.setTypeface(null, android.graphics.Typeface.BOLD);
+        txtProgressVal.setTextColor(getResources().getColor(R.color.colorPrimary));
+        txtProgressVal.setGravity(android.view.Gravity.CENTER);
+        txtProgressVal.setPadding(0, dp(8), 0, dp(14));
+        box.addView(txtProgressVal);
+
+        SeekBar seekBar = new SeekBar(this);
+        seekBar.setMax(100);
+        seekBar.setProgress(currentProgress);
+        seekBar.setPadding(dp(16), dp(10), dp(16), dp(10));
+        box.addView(seekBar);
+
+        seekBar.setOnSeekBarChangeListener(new SeekBar.OnSeekBarChangeListener() {
+            @Override
+            public void onProgressChanged(SeekBar s, int progress, boolean fromUser) {
+                txtProgressVal.setText(progress + "%");
+            }
+            @Override public void onStartTrackingTouch(SeekBar s) {}
+            @Override public void onStopTrackingTouch(SeekBar s) {}
+        });
+
+        android.app.AlertDialog dialog = new android.app.AlertDialog.Builder(this)
+                .setView(box)
+                .setPositiveButton("Simpan Progres", null)
+                .setNegativeButton("Batal", null)
+                .create();
+
+        dialog.setOnShowListener(d -> {
+            dialog.getButton(android.app.AlertDialog.BUTTON_POSITIVE).setTextColor(getResources().getColor(R.color.colorPrimary));
+            dialog.getButton(android.app.AlertDialog.BUTTON_NEGATIVE).setTextColor(getResources().getColor(R.color.textMuted));
+            dialog.getButton(android.app.AlertDialog.BUTTON_POSITIVE).setOnClickListener(v -> {
+                int pVal = seekBar.getProgress();
+                db.collection("orders").document(orderId)
+                        .update("progress", pVal, "updatedAt", FieldValue.serverTimestamp())
+                        .addOnSuccessListener(x -> {
+                            Toast.makeText(this, "Progres pengerjaan diperbarui ke " + pVal + "%", Toast.LENGTH_SHORT).show();
+                            dialog.dismiss();
+                            load();
+                        })
+                        .addOnFailureListener(e -> Toast.makeText(this, "Gagal update progres: " + e.getMessage(), Toast.LENGTH_SHORT).show());
+            });
+        });
+
+        dialog.show();
+    }
+
+    private void updateCreativePipeline(String judul, String paket, String status, long progressVal) {
+        CreativeWorkflowHelper.CreativeWorkflow wf = CreativeWorkflowHelper.getWorkflow(judul, paket);
+        if (txtPipelineSectionTitle != null) txtPipelineSectionTitle.setText(wf.sectionTitle);
+
+        int stageIndex;
+        String stLow = status.toLowerCase(Locale.ROOT);
+        if (stLow.contains("selesai") || progressVal >= 100) {
+            stageIndex = 3;
+        } else if (stLow.contains("review") || progressVal >= 75) {
+            stageIndex = 2;
+        } else if (stLow.contains("proses") || progressVal >= 25) {
+            stageIndex = 1;
+        } else {
+            stageIndex = 0;
+        }
+
+        if (txtPipelineStageLabel != null) {
+            txtPipelineStageLabel.setText("STAGE " + (stageIndex + 1) + " / 4");
+        }
+
+        View[] steps = {stepPipeline1, stepPipeline2, stepPipeline3, stepPipeline4};
+        TextView[] stepNums = {txtStep1Num, txtStep2Num, txtStep3Num, txtStep4Num};
+        TextView[] stepTitles = {txtStep1Title, txtStep2Title, txtStep3Title, txtStep4Title};
+
+        for (int i = 0; i < 4; i++) {
+            if (stepNums[i] != null && wf.stepCodes != null && i < wf.stepCodes.length) {
+                stepNums[i].setText(wf.stepCodes[i]);
+            }
+            if (stepTitles[i] != null && wf.stepTitles != null && i < wf.stepTitles.length) {
+                stepTitles[i].setText(wf.stepTitles[i]);
+            }
+            if (steps[i] != null) {
+                boolean isCurrentOrPast = (i <= stageIndex);
+                steps[i].setBackgroundResource(isCurrentOrPast ? R.drawable.bg_pipeline_step_active : R.drawable.bg_pipeline_step_inactive);
+                int textColor = isCurrentOrPast ? Color.WHITE : getResources().getColor(R.color.textMuted);
+                if (stepNums[i] != null) stepNums[i].setTextColor(textColor);
+                if (stepTitles[i] != null) stepTitles[i].setTextColor(textColor);
+            }
+        }
+
+        TextView[] tags = {txtTrackTag1, txtTrackTag2, txtTrackTag3};
+        for (int i = 0; i < 3; i++) {
+            if (tags[i] != null) {
+                if (wf.tags != null && i < wf.tags.length) {
+                    tags[i].setVisibility(View.VISIBLE);
+                    tags[i].setText(wf.tags[i]);
+                    if (wf.tagBgDrawables != null && i < wf.tagBgDrawables.length) {
+                        tags[i].setBackgroundResource(wf.tagBgDrawables[i]);
+                    }
+                    if (wf.tagColors != null && i < wf.tagColors.length) {
+                        tags[i].setTextColor(wf.tagColors[i]);
+                    }
+                } else {
+                    tags[i].setVisibility(View.GONE);
+                }
+            }
+        }
+    }
+
+    private void showReceiptDialog(String paymentCode, String judul, String client, String paket, long price, long netRevenue, String status) {
+        LinearLayout box = new LinearLayout(this);
+        box.setOrientation(LinearLayout.VERTICAL);
+        box.setPadding(dp(22), dp(22), dp(22), dp(22));
+        box.setBackgroundColor(getResources().getColor(R.color.cardSurface));
+
+        TextView title = text("BUKTI KONTRAK EDITOR", 16, getResources().getColor(R.color.colorPrimary), true);
+        title.setGravity(android.view.Gravity.CENTER);
+        box.addView(title);
+
+        TextView sub = text("KuEditin Creative Marketplace", 12, getResources().getColor(R.color.textMuted), false);
+        sub.setGravity(android.view.Gravity.CENTER);
+        sub.setPadding(0, dp(2), 0, dp(14));
+        box.addView(sub);
+
+        View div1 = new View(this);
+        div1.setBackgroundColor(getResources().getColor(R.color.borderLight));
+        box.addView(div1, new LinearLayout.LayoutParams(-1, dp(1)));
+
+        LinearLayout rows = new LinearLayout(this);
+        rows.setOrientation(LinearLayout.VERTICAL);
+        rows.setPadding(0, dp(12), 0, dp(12));
+
+        rows.addView(createReceiptRow("Kode Transaksi", paymentCode, true));
+        rows.addView(createReceiptRow("Klien", client, false));
+        rows.addView(createReceiptRow("Paket Jasa", paket, false));
+        rows.addView(createReceiptRow("Proyek", judul, false));
+        rows.addView(createReceiptRow("Nilai Kontrak", rupiah(price), false));
+        rows.addView(createReceiptRow("Pendapatan Bersih", rupiah(netRevenue), true));
+        rows.addView(createReceiptRow("Status Order", status, false));
+
+        box.addView(rows);
+
+        View div2 = new View(this);
+        div2.setBackgroundColor(getResources().getColor(R.color.borderLight));
+        box.addView(div2, new LinearLayout.LayoutParams(-1, dp(1)));
+
+        TextView note = text("Pendapatan bersih akan otomatis ditambahkan ke saldo dompet saat proyek disetujui klien.", 11, getResources().getColor(R.color.textMuted), false);
+        note.setGravity(android.view.Gravity.CENTER);
+        note.setPadding(0, dp(12), 0, dp(16));
+        box.addView(note);
+
+        android.app.AlertDialog dialog = new android.app.AlertDialog.Builder(this)
+                .setView(box)
+                .setPositiveButton("Tutup", null)
+                .create();
+
+        dialog.setOnShowListener(d -> {
+            dialog.getButton(android.app.AlertDialog.BUTTON_POSITIVE).setTextColor(getResources().getColor(R.color.colorPrimary));
+        });
+        dialog.show();
+    }
+
+    private View createReceiptRow(String label, String value, boolean isBold) {
+        LinearLayout row = new LinearLayout(this);
+        row.setOrientation(LinearLayout.HORIZONTAL);
+        row.setPadding(0, dp(4), 0, dp(4));
+
+        TextView lbl = text(label, 12, getResources().getColor(R.color.textMuted), false);
+        lbl.setLayoutParams(new LinearLayout.LayoutParams(0, -2, 1));
+        row.addView(lbl);
+
+        TextView val = text(value, 12, getResources().getColor(R.color.textPrimary), isBold);
+        val.setGravity(android.view.Gravity.END);
+        row.addView(val);
+
+        return row;
+    }
+
+    private TextView text(String s, int size, int colorInt, boolean bold) {
+        TextView tv = new TextView(this);
+        tv.setText(s);
+        tv.setTextSize(size);
+        tv.setTextColor(colorInt);
+        if (bold) tv.setTypeface(null, 1);
+        return tv;
     }
 
     private int dp(int v) {

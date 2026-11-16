@@ -69,14 +69,6 @@ public class HomeClientActivity extends androidx.appcompat.app.AppCompatActivity
             TransitionUtil.slideUp(this);
         });
 
-        View logoM = findViewById(R.id.logoM);
-        if (logoM != null) {
-            logoM.setOnClickListener(v -> ThemeUtil.toggleTheme(this));
-            if (logoM.getParent() instanceof View) {
-                ((View) logoM.getParent()).setOnClickListener(v -> ThemeUtil.toggleTheme(this));
-            }
-        }
-
         View btnLayoutMode = findViewById(R.id.btn_layout_mode);
         if (btnLayoutMode != null) {
             btnLayoutMode.setOnClickListener(v -> {
@@ -90,14 +82,22 @@ public class HomeClientActivity extends androidx.appcompat.app.AppCompatActivity
         }
         updateLayoutModeIcon();
 
-        searchEditor.addTextChangedListener(new TextWatcher() {
-            @Override public void beforeTextChanged(CharSequence s, int start, int count, int after) {}
-            @Override public void onTextChanged(CharSequence s, int start, int before, int count) {
-                currentPage = 1;
-                filterEditors();
-            }
-            @Override public void afterTextChanged(Editable s) {}
-        });
+        View searchBarContainer = findViewById(R.id.search_bar_container);
+        if (searchBarContainer != null) {
+            searchBarContainer.setOnClickListener(v -> {
+                startActivity(new Intent(HomeClientActivity.this, SearchActivity.class));
+                TransitionUtil.slideRight(this);
+            });
+        }
+
+        if (searchEditor != null) {
+            searchEditor.setFocusable(false);
+            searchEditor.setClickable(true);
+            searchEditor.setOnClickListener(v -> {
+                startActivity(new Intent(HomeClientActivity.this, SearchActivity.class));
+                TransitionUtil.slideRight(this);
+            });
+        }
 
         NavUtil.setupClientNav(this, 0);
         ChatUnreadUtil.listenUnreadBadge((TextView) findViewById(R.id.nav_chat), false);
@@ -193,26 +193,12 @@ public class HomeClientActivity extends androidx.appcompat.app.AppCompatActivity
             MaterialCardView card = (MaterialCardView) box;
             card.setStrokeColor(active ? getResources().getColor(R.color.colorPrimary) : getResources().getColor(R.color.borderLight));
             card.setStrokeWidth(dp(active ? 2 : 1));
-            card.setCardBackgroundColor(active ? getResources().getColor(R.color.colorPrimary) : getResources().getColor(R.color.cardSurface));
-
-            if (card.getChildCount() > 0 && card.getChildAt(0) instanceof LinearLayout) {
-                LinearLayout innerLayout = (LinearLayout) card.getChildAt(0);
-                for (int i = 0; i < innerLayout.getChildCount(); i++) {
-                    View child = innerLayout.getChildAt(i);
-                    if (child instanceof ImageView) {
-                        ImageView img = (ImageView) child;
-                        if (active) {
-                            img.setColorFilter(Color.WHITE);
-                        } else {
-                            img.clearColorFilter();
-                        }
-                    }
-                }
-            }
+            card.setCardBackgroundColor(active ? getResources().getColor(R.color.colorPrimaryLight) : getResources().getColor(R.color.cardSurface));
+            card.setCardElevation(dp(active ? 2 : 1));
         } else {
             box.setBackgroundResource(active ? R.drawable.bg_btn : R.drawable.bg_chip);
         }
-        text.setTextColor(active ? Color.WHITE : getResources().getColor(R.color.textPrimary));
+        text.setTextColor(active ? getResources().getColor(R.color.colorPrimary) : getResources().getColor(R.color.textPrimary));
         text.setTypeface(null, active ? android.graphics.Typeface.BOLD : android.graphics.Typeface.NORMAL);
     }
 
@@ -314,8 +300,8 @@ public class HomeClientActivity extends androidx.appcompat.app.AppCompatActivity
         // Pagination "Muat Lebih Banyak" Button
         if (totalItems > maxItemsToShow) {
             TextView btnLoadMore = new TextView(this);
-            btnLoadMore.setText("Muat Lebih Banyak Editor (" + (totalItems - maxItemsToShow) + " lagi)  👇");
-            btnLoadMore.setTextColor(Color.parseColor("#5D63FF"));
+            btnLoadMore.setText("Muat Lebih Banyak (" + (totalItems - maxItemsToShow) + " lagi)");
+            btnLoadMore.setTextColor(getResources().getColor(R.color.colorPrimary));
             btnLoadMore.setTextSize(13);
             btnLoadMore.setTypeface(null, android.graphics.Typeface.BOLD);
             btnLoadMore.setGravity(Gravity.CENTER);
@@ -399,8 +385,8 @@ public class HomeClientActivity extends androidx.appcompat.app.AppCompatActivity
     private View createEditorGridCard(EditorItem item) {
         MaterialCardView card = new MaterialCardView(this);
         card.setCardBackgroundColor(getResources().getColor(R.color.cardSurface));
-        card.setRadius(dp(18));
-        card.setCardElevation(dp(3));
+        card.setRadius(dp(14));
+        card.setCardElevation(dp(1));
         card.setStrokeColor(getResources().getColor(R.color.borderLight));
         card.setStrokeWidth(dp(1));
         card.setClickable(true);
@@ -412,7 +398,7 @@ public class HomeClientActivity extends androidx.appcompat.app.AppCompatActivity
 
         // 1. Top Full-Bleed Media Cover Image
         FrameLayout coverFrame = new FrameLayout(this);
-        coverFrame.setLayoutParams(new LinearLayout.LayoutParams(-1, dp(180)));
+        coverFrame.setLayoutParams(new LinearLayout.LayoutParams(-1, dp(150)));
 
         ImageView coverImg = new ImageView(this);
         coverImg.setLayoutParams(new FrameLayout.LayoutParams(-1, -1));
@@ -430,35 +416,51 @@ public class HomeClientActivity extends androidx.appcompat.app.AppCompatActivity
 
         // Gradient Bottom Shadow Overlay
         View shadowOverlay = new View(this);
-        FrameLayout.LayoutParams shadowLp = new FrameLayout.LayoutParams(-1, dp(60));
+        FrameLayout.LayoutParams shadowLp = new FrameLayout.LayoutParams(-1, dp(48));
         shadowLp.gravity = Gravity.BOTTOM;
         shadowOverlay.setLayoutParams(shadowLp);
         shadowOverlay.setBackgroundResource(R.drawable.bg_gradient_bottom_shadow);
         coverFrame.addView(shadowOverlay);
 
-        // Verified Checkmark
-        if (item.isVerified) {
-            ImageView verifiedIcon = new ImageView(this);
-            verifiedIcon.setImageResource(R.drawable.ic_verified_badge);
-            FrameLayout.LayoutParams vLp = new FrameLayout.LayoutParams(dp(22), dp(22));
-            vLp.gravity = Gravity.TOP | Gravity.START;
-            vLp.setMargins(dp(10), dp(10), 0, 0);
-            coverFrame.addView(verifiedIcon, vLp);
+        // Category Frosted Pill (Top Left of Image)
+        String svcLower = item.service != null ? item.service.toLowerCase() : "";
+        String catLabel = "Video";
+        if (svcLower.contains("motion") || svcLower.contains("animasi")) {
+            catLabel = "Motion";
+        } else if (svcLower.contains("ui") || svcLower.contains("ux")) {
+            catLabel = "UI/UX";
+        } else if (svcLower.contains("foto") || svcLower.contains("photo")) {
+            catLabel = "Fotografi";
+        } else if (svcLower.contains("logo") || svcLower.contains("desain") || svcLower.contains("grafis")) {
+            catLabel = "Desain";
         }
 
-        // Rating Badge (Top Right of Image)
-        boolean hasRating = !("0.0".equals(item.rating) || "0".equals(item.rating));
-        TextView ratingBadge = new TextView(this);
-        ratingBadge.setText(hasRating ? ("★ " + item.rating) : "★ New");
-        ratingBadge.setTextSize(11);
-        ratingBadge.setTypeface(null, android.graphics.Typeface.BOLD);
-        ratingBadge.setTextColor(Color.WHITE);
-        ratingBadge.setBackgroundResource(R.drawable.bg_badge_rating_dark);
-        ratingBadge.setPadding(dp(8), dp(3), dp(8), dp(3));
-        FrameLayout.LayoutParams rLp = new FrameLayout.LayoutParams(-2, -2);
-        rLp.gravity = Gravity.TOP | Gravity.END;
-        rLp.setMargins(0, dp(10), dp(10), 0);
-        coverFrame.addView(ratingBadge, rLp);
+        TextView catBadge = new TextView(this);
+        catBadge.setText(catLabel);
+        catBadge.setTextSize(10f);
+        catBadge.setTypeface(null, android.graphics.Typeface.BOLD);
+        catBadge.setTextColor(Color.WHITE);
+        catBadge.setBackgroundResource(R.drawable.bg_chip_frosted);
+        catBadge.setPadding(dp(8), dp(3), dp(8), dp(3));
+        FrameLayout.LayoutParams cbLp = new FrameLayout.LayoutParams(-2, -2);
+        cbLp.gravity = Gravity.TOP | Gravity.START;
+        cbLp.setMargins(dp(8), dp(8), 0, 0);
+        coverFrame.addView(catBadge, cbLp);
+
+        // Verified Badge (Top Right of Image)
+        if (item.isVerified) {
+            TextView verifiedBadge = new TextView(this);
+            verifiedBadge.setText("Terverifikasi");
+            verifiedBadge.setTextSize(9.5f);
+            verifiedBadge.setTypeface(null, android.graphics.Typeface.BOLD);
+            verifiedBadge.setTextColor(Color.parseColor("#059669"));
+            verifiedBadge.setBackgroundResource(R.drawable.bg_badge_verified);
+            verifiedBadge.setPadding(dp(7), dp(3), dp(7), dp(3));
+            FrameLayout.LayoutParams vLp = new FrameLayout.LayoutParams(-2, -2);
+            vLp.gravity = Gravity.TOP | Gravity.END;
+            vLp.setMargins(0, dp(8), dp(8), 0);
+            coverFrame.addView(verifiedBadge, vLp);
+        }
 
         box.addView(coverFrame);
 
@@ -472,18 +474,32 @@ public class HomeClientActivity extends androidx.appcompat.app.AppCompatActivity
         TextView serviceTitle = new TextView(this);
         serviceTitle.setText(item.service);
         serviceTitle.setTextColor(getResources().getColor(R.color.textPrimary));
-        serviceTitle.setTextSize(13);
+        serviceTitle.setTextSize(13f);
         serviceTitle.setTypeface(null, android.graphics.Typeface.BOLD);
         serviceTitle.setMaxLines(2);
         serviceTitle.setEllipsize(android.text.TextUtils.TruncateAt.END);
         info.addView(serviceTitle);
+
+        // Rating & Sold Count
+        boolean hasRating = !("0.0".equals(item.rating) || "0".equals(item.rating));
+        TextView ratingSoldTv = new TextView(this);
+        String rsText = hasRating ? item.rating : "Baru";
+        if (item.totalOrder > 0) {
+            rsText = rsText + " | " + item.totalOrder + " terjual";
+        }
+        ratingSoldTv.setText(rsText);
+        ratingSoldTv.setTextColor(Color.parseColor("#D97706"));
+        ratingSoldTv.setTextSize(11f);
+        ratingSoldTv.setTypeface(null, android.graphics.Typeface.BOLD);
+        ratingSoldTv.setPadding(0, dp(4), 0, dp(6));
+        info.addView(ratingSoldTv);
 
         // Footer Row: Avatar + Online Dot + Name + Price
         LinearLayout footer = new LinearLayout(this);
         footer.setOrientation(LinearLayout.HORIZONTAL);
         footer.setGravity(Gravity.CENTER_VERTICAL);
         LinearLayout.LayoutParams footLp = new LinearLayout.LayoutParams(-1, -2);
-        footLp.setMargins(0, dp(10), 0, 0);
+        footLp.setMargins(0, dp(6), 0, 0);
         footer.setLayoutParams(footLp);
 
         // Small Circle Avatar with Dot Overlay
@@ -511,8 +527,8 @@ public class HomeClientActivity extends androidx.appcompat.app.AppCompatActivity
 
         TextView nameTv = new TextView(this);
         nameTv.setText(item.name);
-        nameTv.setTextColor(getResources().getColor(R.color.textMuted));
-        nameTv.setTextSize(11);
+        nameTv.setTextColor(getResources().getColor(R.color.textSecondary));
+        nameTv.setTextSize(11.5f);
         nameTv.setMaxLines(1);
         nameTv.setEllipsize(android.text.TextUtils.TruncateAt.END);
         LinearLayout.LayoutParams nLp = new LinearLayout.LayoutParams(0, -2, 1);
@@ -525,10 +541,12 @@ public class HomeClientActivity extends androidx.appcompat.app.AppCompatActivity
             priceTv.setText("Sedang Sibuk");
             priceTv.setTextColor(Color.parseColor("#D97706"));
         } else {
-            priceTv.setText(item.price.equals("Rp0") ? "Hubungi" : item.price);
+            String basePrice = item.price.equals("Rp0") ? "Hubungi" : item.price;
+            String displayPrice = basePrice.startsWith("Rp") ? ("Mulai " + basePrice) : basePrice;
+            priceTv.setText(displayPrice);
             priceTv.setTextColor(getResources().getColor(R.color.colorPrimary));
         }
-        priceTv.setTextSize(11);
+        priceTv.setTextSize(11.5f);
         priceTv.setTypeface(null, android.graphics.Typeface.BOLD);
         footer.addView(priceTv);
 
@@ -691,11 +709,11 @@ public class HomeClientActivity extends androidx.appcompat.app.AppCompatActivity
 
         private static String iconForSkill(String skill) {
             String s = skill == null ? "" : skill.toLowerCase();
-            if (s.contains("video")) return "🎬";
-            if (s.contains("ui") || s.contains("ux") || s.contains("design")) return "🎨";
-            if (s.contains("foto") || s.contains("photo")) return "📷";
-            if (s.contains("motion")) return "✨";
-            return "Ⓜ";
+            if (s.contains("video")) return "VID";
+            if (s.contains("ui") || s.contains("ux") || s.contains("design")) return "UIX";
+            if (s.contains("foto") || s.contains("photo")) return "FOT";
+            if (s.contains("motion")) return "MOT";
+            return "PRO";
         }
 
         private static String formatPrice(long value) {

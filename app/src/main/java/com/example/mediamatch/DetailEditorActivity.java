@@ -43,7 +43,6 @@ public class DetailEditorActivity extends androidx.appcompat.app.AppCompatActivi
 
     private TextView txtName, txtJob, txtBio, txtStatRating, txtStatOrders, txtStatPrice, txtStatExperience, txtStatus, txtSummaryScore, txtSummarySub;
     private CircleImageView avatar;
-    private ImageView imgVerified;
     private LinearLayout skillContainer, portfolioContainer, reviewContainer, softwareContainer;
     private ProgressBar loading;
 
@@ -67,7 +66,6 @@ public class DetailEditorActivity extends androidx.appcompat.app.AppCompatActivi
         txtStatus = findViewById(R.id.txt_editor_status);
         txtSummaryScore = findViewById(R.id.txt_summary_score);
         txtSummarySub = findViewById(R.id.txt_review_summary_sub);
-        imgVerified = findViewById(R.id.img_verified);
         avatar = findViewById(R.id.editor_avatar);
         skillContainer = findViewById(R.id.container_skills);
         portfolioContainer = findViewById(R.id.container_portfolio);
@@ -130,7 +128,7 @@ public class DetailEditorActivity extends androidx.appcompat.app.AppCompatActivi
                     double avgRating = count == 0 ? 0.0 : Math.min(5.0, Math.max(0.0, sumRating / count));
 
                     if (txtSummaryScore != null) {
-                        txtSummaryScore.setText("★ " + String.format(Locale.US, "%.1f", avgRating) + " (" + count + ")");
+                        txtSummaryScore.setText("Rating " + String.format(Locale.US, "%.1f", avgRating) + " (" + count + ")");
                     }
                     if (txtStatRating != null) {
                         txtStatRating.setText(String.format(Locale.US, "%.1f", avgRating));
@@ -219,10 +217,12 @@ public class DetailEditorActivity extends androidx.appcompat.app.AppCompatActivi
         Object rObj = d.get("rating");
         if (rObj instanceof Number) ratingVal = Math.min(5.0, Math.max(0.0, ((Number) rObj).doubleValue()));
 
+        boolean isNightReview = (getResources().getConfiguration().uiMode
+                & android.content.res.Configuration.UI_MODE_NIGHT_MASK) == android.content.res.Configuration.UI_MODE_NIGHT_YES;
         TextView ratingBadge = new TextView(this);
-        ratingBadge.setText("★ " + String.format(Locale.US, "%.1f", ratingVal));
-        ratingBadge.setTextColor(getResources().getColor(R.color.textPrimary));
-        ratingBadge.setBackgroundResource(R.drawable.bg_chip);
+        ratingBadge.setText(String.format(Locale.US, "%.1f", ratingVal));
+        ratingBadge.setTextColor(Color.parseColor(isNightReview ? "#FBBF24" : "#D97706"));
+        ratingBadge.setBackgroundResource(R.drawable.bg_badge_skill);
         ratingBadge.setTextSize(12);
         ratingBadge.setTypeface(null, android.graphics.Typeface.BOLD);
         ratingBadge.setPadding(dp(10), dp(4), dp(10), dp(4));
@@ -273,23 +273,6 @@ public class DetailEditorActivity extends androidx.appcompat.app.AppCompatActivi
         price = formatPrice(harga == null ? 0 : harga);
         Long totalProject = doc.getLong("totalOrder");
 
-        // Verified approval check
-        boolean isVerified = false;
-        Boolean verObj = doc.getBoolean("isVerified");
-        if (verObj == null) verObj = doc.getBoolean("isBestEditor");
-        if (verObj == null) verObj = doc.getBoolean("isTerbaik");
-        if (verObj == null) verObj = doc.getBoolean("isApproved");
-        if (verObj != null) isVerified = verObj;
-
-        String statusStr = doc.getString("status");
-        if ("approved".equalsIgnoreCase(statusStr) || "terbaik".equalsIgnoreCase(statusStr) || "best_editor".equalsIgnoreCase(statusStr)) {
-            isVerified = true;
-        }
-
-        if (imgVerified != null) {
-            imgVerified.setVisibility(isVerified ? View.VISIBLE : View.GONE);
-        }
-
         // Online & Working Status
         boolean isOnline = false;
         Boolean onlineObj = doc.getBoolean("isOnline");
@@ -308,19 +291,21 @@ public class DetailEditorActivity extends androidx.appcompat.app.AppCompatActivi
         boolean actuallyOnline = isOnline && lastSeen > 0 && (System.currentTimeMillis() - lastSeen < 180000);
 
         if (txtStatus != null) {
+            boolean isNight = (getResources().getConfiguration().uiMode
+                    & android.content.res.Configuration.UI_MODE_NIGHT_MASK) == android.content.res.Configuration.UI_MODE_NIGHT_YES;
             if (!editorIsWorking) {
-                txtStatus.setText("● Editor Sedang Sibuk (Off Order)");
-                txtStatus.setTextColor(Color.parseColor("#991B1B"));
+                txtStatus.setText("Sedang Tidak Menerima Pesanan");
+                txtStatus.setTextColor(Color.parseColor(isNight ? "#F87171" : "#991B1B"));
                 txtStatus.setBackgroundResource(R.drawable.bg_badge_canceled);
             } else if (actuallyOnline) {
-                txtStatus.setText("● Online & Siap Order");
-                txtStatus.setTextColor(Color.parseColor("#166534"));
+                txtStatus.setText("Aktif dan Siap Menerima Pesanan");
+                txtStatus.setTextColor(Color.parseColor(isNight ? "#4ADE80" : "#166534"));
                 txtStatus.setBackgroundResource(R.drawable.bg_badge_online);
             } else {
                 String lastText = PresenceUtil.lastOnlineText(lastSeen);
-                txtStatus.setText("● " + lastText);
-                txtStatus.setTextColor(Color.parseColor("#64748B"));
-                txtStatus.setBackgroundResource(R.drawable.bg_badge_skill);
+                txtStatus.setText(lastText);
+                txtStatus.setTextColor(Color.parseColor(isNight ? "#94A3B8" : "#64748B"));
+                txtStatus.setBackgroundResource(R.drawable.bg_chip);
             }
         }
 
@@ -349,7 +334,13 @@ public class DetailEditorActivity extends androidx.appcompat.app.AppCompatActivi
         }
 
         String photo = safe(doc.getString("fotoProfil"), "");
-        if (!photo.isEmpty()) ImageLoader.load(avatar, photo);
+        if (!photo.isEmpty()) {
+            ImageLoader.load(avatar, photo);
+        } else {
+            avatar.setImageResource(R.drawable.ic_person);
+            avatar.setColorFilter(getResources().getColor(R.color.colorPrimary));
+            avatar.setPadding(dp(16), dp(16), dp(16), dp(16));
+        }
 
         if (txtName != null) txtName.setText(editorName);
         if (txtJob != null) txtJob.setText(service);
@@ -357,10 +348,12 @@ public class DetailEditorActivity extends androidx.appcompat.app.AppCompatActivi
         if (txtStatRating != null) {
             txtStatRating.setText(rating);
             if (ratingNum > 0) {
-                txtStatRating.setTextColor(Color.parseColor("#D97706"));
+                boolean isNight = (getResources().getConfiguration().uiMode
+                        & android.content.res.Configuration.UI_MODE_NIGHT_MASK) == android.content.res.Configuration.UI_MODE_NIGHT_YES;
+                txtStatRating.setTextColor(Color.parseColor(isNight ? "#FBBF24" : "#D97706"));
                 if (txtSummaryScore != null) {
                     txtSummaryScore.setText("Rating " + rating);
-                    txtSummaryScore.setTextColor(Color.parseColor("#B45309"));
+                    txtSummaryScore.setTextColor(Color.parseColor(isNight ? "#FBBF24" : "#B45309"));
                     txtSummaryScore.setBackgroundResource(R.drawable.bg_badge_rating);
                 }
             } else {
@@ -404,7 +397,7 @@ public class DetailEditorActivity extends androidx.appcompat.app.AppCompatActivi
             }
 
             if (portImg.isEmpty()) {
-                for (int i = 0; i < 2; i++) portfolioContainer.addView(createPortfolioItem(null));
+                portfolioContainer.addView(createEmptyPortfolioCard());
             } else {
                 for (String url : portImg) portfolioContainer.addView(createPortfolioItem(url));
             }
@@ -474,12 +467,44 @@ public class DetailEditorActivity extends androidx.appcompat.app.AppCompatActivi
         }
     }
 
+    private View createEmptyPortfolioCard() {
+        MaterialCardView card = new MaterialCardView(this);
+        card.setRadius(dp(14));
+        card.setCardElevation(0);
+        card.setStrokeColor(getResources().getColor(R.color.borderLight));
+        card.setStrokeWidth(dp(1));
+        card.setCardBackgroundColor(getResources().getColor(R.color.cardSurface));
+
+        int screenWidth = getResources().getDisplayMetrics().widthPixels;
+        int cardWidth = Math.max(dp(280), screenWidth - dp(40));
+        card.setLayoutParams(new LinearLayout.LayoutParams(cardWidth, dp(140)));
+
+        LinearLayout box = new LinearLayout(this);
+        box.setOrientation(LinearLayout.VERTICAL);
+        box.setGravity(Gravity.CENTER);
+        box.setPadding(dp(16), dp(16), dp(16), dp(16));
+
+        ImageView icon = new ImageView(this);
+        icon.setImageResource(R.drawable.ic_cat_video);
+        icon.setColorFilter(getResources().getColor(R.color.colorPrimary));
+        box.addView(icon, new LinearLayout.LayoutParams(dp(32), dp(32)));
+
+        TextView msg = text("Portofolio Belum Ditambahkan\nKarya dan hasil editing editor akan ditampilkan di galeri ini.", 13, getResources().getColor(R.color.textMuted), false);
+        msg.setGravity(Gravity.CENTER);
+        msg.setPadding(0, dp(8), 0, 0);
+        box.addView(msg);
+
+        card.addView(box);
+        return card;
+    }
+
     private View createPortfolioItem(String url) {
         MaterialCardView card = new MaterialCardView(this);
         card.setRadius(dp(18));
         card.setCardElevation(dp(3));
-        card.setStrokeColor(Color.parseColor("#F1F5F9"));
+        card.setStrokeColor(getResources().getColor(R.color.borderLight));
         card.setStrokeWidth(dp(1));
+        card.setCardBackgroundColor(getResources().getColor(R.color.cardSurface));
         card.setClickable(true);
         card.setFocusable(true);
 
@@ -487,8 +512,11 @@ public class DetailEditorActivity extends androidx.appcompat.app.AppCompatActivi
         lp.setMargins(0, 0, dp(12), 0);
         card.setLayoutParams(lp);
 
+        FrameLayout frame = new FrameLayout(this);
+        frame.setLayoutParams(new FrameLayout.LayoutParams(-1, -1));
+
         ImageView img = new ImageView(this);
-        img.setLayoutParams(new LinearLayout.LayoutParams(-1, -1));
+        img.setLayoutParams(new FrameLayout.LayoutParams(-1, -1));
         img.setScaleType(ImageView.ScaleType.CENTER_CROP);
 
         if (url != null && !url.trim().isEmpty() && url.startsWith("http")) {
@@ -497,7 +525,8 @@ public class DetailEditorActivity extends androidx.appcompat.app.AppCompatActivi
         } else {
             img.setImageResource(R.drawable.bg_home_header);
         }
-        card.addView(img);
+        frame.addView(img);
+        card.addView(frame);
         return card;
     }
 
@@ -536,7 +565,7 @@ public class DetailEditorActivity extends androidx.appcompat.app.AppCompatActivi
         // Back Circle Button
         ImageView btnClose = new ImageView(this);
         btnClose.setImageResource(R.drawable.ic_back_ios);
-        btnClose.setColorFilter(Color.parseColor("#5D63FF"));
+        btnClose.setColorFilter(getResources().getColor(R.color.colorPrimary));
         btnClose.setPadding(dp(10), dp(10), dp(10), dp(10));
         btnClose.setBackgroundResource(R.drawable.circle_white_elevated);
         btnClose.setClickable(true);
@@ -574,7 +603,7 @@ public class DetailEditorActivity extends androidx.appcompat.app.AppCompatActivi
         if (skills.isEmpty()) {
             TextView chip = new TextView(this);
             chip.setText(service);
-            chip.setTextColor(Color.parseColor("#5D63FF"));
+            chip.setTextColor(getResources().getColor(R.color.colorPrimary));
             chip.setTextSize(13);
             chip.setTypeface(null, android.graphics.Typeface.BOLD);
             chip.setPadding(dp(14), dp(8), dp(14), dp(8));
@@ -603,7 +632,7 @@ public class DetailEditorActivity extends androidx.appcompat.app.AppCompatActivi
 
             TextView chip = new TextView(this);
             chip.setText(s);
-            chip.setTextColor(Color.parseColor("#5D63FF"));
+            chip.setTextColor(getResources().getColor(R.color.colorPrimary));
             chip.setTextSize(13);
             chip.setTypeface(null, android.graphics.Typeface.BOLD);
             chip.setPadding(dp(14), dp(8), dp(14), dp(8));

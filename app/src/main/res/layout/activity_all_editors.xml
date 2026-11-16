@@ -1,283 +1,247 @@
 <?xml version="1.0" encoding="utf-8"?>
-<FrameLayout xmlns:android="http://schemas.android.com/apk/res/android"
-    xmlns:app="http://schemas.android.com/apk/res-auto"
+<FrameLayout xmlns:app="http://schemas.android.com/apk/res-auto" xmlns:android="http://schemas.android.com/apk/res/android"
+    android:background="@color/colorBackground"
+    android:fitsSystemWindows="true"
     android:layout_width="match_parent"
-    android:layout_height="match_parent"
-    android:background="@color/colorSurface">
-
-    <!-- Dedicated Background Mesh View (Login Style) -->
-    <View
+    android:layout_height="match_parent">
+    <LinearLayout
+        android:orientation="vertical"
         android:layout_width="match_parent"
-        android:layout_height="match_parent"
-        android:background="@drawable/bg_mesh_blur" />
-
-    <!-- Subtle Texture Overlay -->
-    <View
-        android:layout_width="match_parent"
-        android:layout_height="match_parent"
-        android:background="@drawable/bg_dot_pattern"
-        android:alpha="0.08" />
-
-    <ScrollView
-        android:layout_width="match_parent"
-        android:layout_height="match_parent"
-        android:clipToPadding="false"
-        android:paddingBottom="40dp"
-        android:scrollbars="none">
-
+        android:layout_height="match_parent">
+        <View
+            android:id="@+id/all_editors_header_bg"
+            android:visibility="gone"
+            android:layout_width="0dp"
+            android:layout_height="0dp" />
         <RelativeLayout
+            android:background="@color/colorSurface"
+            android:paddingLeft="16dp"
+            android:paddingRight="16dp"
             android:layout_width="match_parent"
-            android:layout_height="wrap_content"
-            android:clipChildren="false"
-            android:clipToPadding="false">
-
-            <!-- 1. Compact Cyan-to-Indigo Gradient Header Banner -->
-            <FrameLayout
-                android:id="@+id/all_editors_header_bg"
-                android:layout_width="match_parent"
-                android:layout_height="160dp"
-                android:background="@drawable/bg_home_header"
-                android:clipChildren="false">
-
-                <!-- Decorative Background Glow Circle -->
-                <View
-                    android:layout_width="160dp"
-                    android:layout_height="160dp"
-                    android:layout_gravity="top|end"
-                    android:layout_marginTop="-30dp"
-                    android:layout_marginRight="-30dp"
-                    android:alpha="0.15"
-                    android:background="@drawable/circle_blue_soft" />
-
-                <LinearLayout
-                    android:layout_width="match_parent"
-                    android:layout_height="wrap_content"
-                    android:orientation="vertical"
-                    android:paddingLeft="20dp"
-                    android:paddingRight="20dp"
-                    android:paddingTop="44dp">
-
-                    <!-- Top Bar: Back Circle Button + Title + Layout Toggle -->
-                    <RelativeLayout
-                        android:layout_width="match_parent"
-                        android:layout_height="48dp">
-
-                        <ImageView
-                            android:id="@+id/btn_back"
-                            android:layout_width="40dp"
-                            android:layout_height="40dp"
-                            android:layout_alignParentStart="true"
-                            android:layout_centerVertical="true"
-                            android:background="@drawable/circle_white_elevated"
-                            android:clickable="true"
-                            android:focusable="true"
-                            android:padding="10dp"
-                            android:src="@drawable/ic_back_ios"
-                            app:tint="@color/colorPrimary" />
-
-                        <TextView
-                            android:layout_width="wrap_content"
-                            android:layout_height="wrap_content"
-                            android:layout_centerVertical="true"
-                            android:layout_toEndOf="@id/btn_back"
-                            android:layout_marginStart="14dp"
-                            android:text="Semua Editor"
-                            android:textColor="@color/white"
-                            android:textSize="20sp"
-                            android:textStyle="bold" />
-
-                        <!-- Feed Layout Toggle Button (1-Kolom vs 2-Kolom) -->
-                        <FrameLayout
-                            android:id="@+id/btn_layout_mode"
-                            android:layout_width="42dp"
-                            android:layout_height="42dp"
-                            android:layout_alignParentEnd="true"
-                            android:layout_centerVertical="true"
-                            android:background="@drawable/circle_white_elevated"
-                            android:clickable="true"
-                            android:focusable="true">
-
-                            <ImageView
-                                android:id="@+id/img_layout_mode_icon"
-                                android:layout_width="20dp"
-                                android:layout_height="20dp"
-                                android:layout_gravity="center"
-                                android:scaleType="fitCenter"
-                                android:src="@drawable/ic_layout_grid"
-                                app:tint="@color/colorPrimary" />
-                        </FrameLayout>
-                    </RelativeLayout>
-
-                </LinearLayout>
-            </FrameLayout>
-
-            <!-- 2. Floating Search Bar -->
+            android:layout_height="62dp">
+            <ImageView
+                android:id="@+id/btn_back"
+                android:background="?attr/selectableItemBackgroundBorderless"
+                android:padding="10dp"
+                android:focusable="true"
+                android:clickable="true"
+                android:layout_width="40dp"
+                android:layout_height="40dp"
+                android:src="@drawable/ic_back_ios"
+                android:layout_centerVertical="true"
+                android:contentDescription="Kembali"
+                android:layout_alignParentStart="true"
+                app:tint="@color/textPrimary" />
             <LinearLayout
-                android:id="@+id/search_all_editor_container"
-                android:layout_width="match_parent"
-                android:layout_height="52dp"
-                android:layout_alignBottom="@id/all_editors_header_bg"
-                android:layout_marginBottom="-26dp"
-                android:layout_marginLeft="20dp"
-                android:layout_marginRight="20dp"
-                android:background="@drawable/bg_search_white"
-                android:elevation="4dp"
-                android:gravity="center_vertical"
-                android:orientation="horizontal"
-                android:paddingLeft="18dp"
-                android:paddingRight="18dp"
-                android:translationZ="2dp">
-
-                <ImageView
-                    android:layout_width="18dp"
-                    android:layout_height="18dp"
-                    android:layout_marginRight="10dp"
-                    android:contentDescription="Search Icon"
-                    android:src="@drawable/ic_search" />
-
-                <EditText
-                    android:id="@+id/search_all_editor"
-                    android:layout_width="match_parent"
-                    android:layout_height="match_parent"
-                    android:background="@null"
-                    android:hint="Cari nama atau keahlian..."
-                    android:importantForAutofill="no"
-                    android:inputType="text"
-                    android:singleLine="true"
-                    android:textColor="@color/textPrimary"
-                    android:textColorHint="@color/textMuted"
-                    android:textSize="13sp" />
-            </LinearLayout>
-
-            <!-- 3. Content Body -->
-            <LinearLayout
-                android:layout_width="match_parent"
-                android:layout_height="wrap_content"
-                android:layout_below="@id/all_editors_header_bg"
                 android:orientation="vertical"
-                android:paddingLeft="20dp"
-                android:paddingRight="20dp"
-                android:paddingTop="38dp">
-
-                <!-- Filter Category Horizontal Scroll -->
+                android:layout_width="wrap_content"
+                android:layout_height="wrap_content"
+                android:layout_centerVertical="true"
+                android:layout_marginStart="10dp"
+                android:layout_toEndOf="@id/btn_back">
+                <TextView
+                    android:textSize="18sp"
+                    android:textStyle="bold"
+                    android:textColor="@color/textPrimary"
+                    android:layout_width="wrap_content"
+                    android:layout_height="wrap_content"
+                    android:text="Semua Editor" />
+                <TextView
+                    android:textSize="11sp"
+                    android:textColor="@color/textMuted"
+                    android:layout_width="wrap_content"
+                    android:layout_height="wrap_content"
+                    android:layout_marginTop="1dp"
+                    android:text="Kreator &amp; Editor Video Terverifikasi" />
+            </LinearLayout>
+            <FrameLayout
+                android:id="@+id/btn_layout_mode"
+                android:background="@drawable/bg_copy_badge"
+                android:focusable="true"
+                android:clickable="true"
+                android:layout_width="40dp"
+                android:layout_height="40dp"
+                android:layout_centerVertical="true"
+                android:layout_alignParentEnd="true">
+                <ImageView
+                    android:layout_gravity="center"
+                    android:id="@+id/img_layout_mode_icon"
+                    android:layout_width="20dp"
+                    android:layout_height="20dp"
+                    android:src="@drawable/ic_layout_grid"
+                    android:scaleType="fitCenter"
+                    app:tint="@color/colorPrimary" />
+            </FrameLayout>
+        </RelativeLayout>
+        <View
+            android:background="@color/borderLight"
+            android:layout_width="match_parent"
+            android:layout_height="1dp" />
+        <ScrollView
+            android:paddingBottom="40dp"
+            android:scrollbars="none"
+            android:clipToPadding="false"
+            android:layout_width="match_parent"
+            android:layout_height="0dp"
+            android:layout_weight="1">
+            <LinearLayout
+                android:orientation="vertical"
+                android:paddingTop="16dp"
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content">
+                <LinearLayout
+                    android:gravity="center_vertical"
+                    android:orientation="horizontal"
+                    android:id="@+id/search_all_editor_container"
+                    android:background="@drawable/bg_payment_card"
+                    android:paddingLeft="14dp"
+                    android:paddingRight="14dp"
+                    android:layout_width="match_parent"
+                    android:layout_height="48dp"
+                    android:layout_marginStart="18dp"
+                    android:layout_marginEnd="18dp">
+                    <ImageView
+                        android:layout_width="18dp"
+                        android:layout_height="18dp"
+                        android:src="@drawable/ic_search"
+                        android:contentDescription="Search Icon"
+                        android:layout_marginEnd="10dp"
+                        app:tint="@color/colorPrimary" />
+                    <EditText
+                        android:textSize="13.5sp"
+                        android:textColor="@color/textPrimary"
+                        android:textColorHint="@color/textMuted"
+                        android:id="@+id/search_all_editor"
+                        android:background="@null"
+                        android:layout_width="match_parent"
+                        android:layout_height="match_parent"
+                        android:hint="Cari nama, software, atau keahlian..."
+                        android:singleLine="true"
+                        android:inputType="text"
+                        android:importantForAutofill="no" />
+                </LinearLayout>
                 <HorizontalScrollView
+                    android:scrollbars="none"
+                    android:clipChildren="false"
+                    android:clipToPadding="false"
                     android:layout_width="match_parent"
                     android:layout_height="wrap_content"
-                    android:layout_marginTop="10dp"
-                    android:scrollbars="none">
-
+                    android:layout_marginTop="14dp">
                     <LinearLayout
-                        android:layout_width="wrap_content"
-                        android:layout_height="wrap_content"
                         android:orientation="horizontal"
-                        android:paddingBottom="4dp">
-
+                        android:paddingLeft="18dp"
+                        android:paddingTop="2dp"
+                        android:paddingRight="18dp"
+                        android:paddingBottom="4dp"
+                        android:layout_width="wrap_content"
+                        android:layout_height="wrap_content">
                         <LinearLayout
+                            android:gravity="center"
                             android:id="@+id/filter_all"
+                            android:background="@drawable/bg_btn_pay_confirm"
+                            android:paddingLeft="16dp"
+                            android:paddingRight="16dp"
+                            android:focusable="true"
+                            android:clickable="true"
                             android:layout_width="wrap_content"
                             android:layout_height="38dp"
-                            android:layout_marginRight="8dp"
-                            android:background="@drawable/bg_btn"
-                            android:gravity="center"
-                            android:paddingLeft="16dp"
-                            android:paddingRight="16dp">
-
+                            android:layout_marginEnd="8dp">
                             <TextView
+                                android:textSize="13sp"
+                                android:textStyle="bold"
+                                android:textColor="@color/white"
                                 android:id="@+id/filter_all_text"
                                 android:layout_width="wrap_content"
                                 android:layout_height="wrap_content"
-                                android:text="Semua"
-                                android:textColor="@color/white"
-                                android:textSize="13sp"
-                                android:textStyle="bold" />
+                                android:text="Semua" />
                         </LinearLayout>
-
                         <LinearLayout
+                            android:gravity="center"
                             android:id="@+id/filter_video"
+                            android:background="@drawable/bg_payment_card"
+                            android:paddingLeft="16dp"
+                            android:paddingRight="16dp"
+                            android:focusable="true"
+                            android:clickable="true"
                             android:layout_width="wrap_content"
                             android:layout_height="38dp"
-                            android:layout_marginRight="8dp"
-                            android:background="@drawable/bg_chip"
-                            android:gravity="center"
-                            android:paddingLeft="16dp"
-                            android:paddingRight="16dp">
-
+                            android:layout_marginEnd="8dp">
                             <TextView
+                                android:textSize="13sp"
+                                android:textColor="@color/textSecondary"
                                 android:id="@+id/filter_video_text"
                                 android:layout_width="wrap_content"
                                 android:layout_height="wrap_content"
-                                android:text="Video"
-                                android:textColor="@color/textMuted"
-                                android:textSize="13sp" />
+                                android:text="Video" />
                         </LinearLayout>
-
                         <LinearLayout
+                            android:gravity="center"
                             android:id="@+id/filter_uiux"
+                            android:background="@drawable/bg_payment_card"
+                            android:paddingLeft="16dp"
+                            android:paddingRight="16dp"
+                            android:focusable="true"
+                            android:clickable="true"
                             android:layout_width="wrap_content"
                             android:layout_height="38dp"
-                            android:layout_marginRight="8dp"
-                            android:background="@drawable/bg_chip"
-                            android:gravity="center"
-                            android:paddingLeft="16dp"
-                            android:paddingRight="16dp">
-
+                            android:layout_marginEnd="8dp">
                             <TextView
+                                android:textSize="13sp"
+                                android:textColor="@color/textSecondary"
                                 android:id="@+id/filter_uiux_text"
                                 android:layout_width="wrap_content"
                                 android:layout_height="wrap_content"
-                                android:text="UI/UX"
-                                android:textColor="@color/textMuted"
-                                android:textSize="14sp" />
+                                android:text="UI/UX" />
                         </LinearLayout>
-
                         <LinearLayout
+                            android:gravity="center"
                             android:id="@+id/filter_foto"
+                            android:background="@drawable/bg_payment_card"
+                            android:paddingLeft="16dp"
+                            android:paddingRight="16dp"
+                            android:focusable="true"
+                            android:clickable="true"
                             android:layout_width="wrap_content"
                             android:layout_height="38dp"
-                            android:layout_marginRight="8dp"
-                            android:background="@drawable/bg_chip"
-                            android:gravity="center"
-                            android:paddingLeft="16dp"
-                            android:paddingRight="16dp">
-
+                            android:layout_marginEnd="8dp">
                             <TextView
+                                android:textSize="13sp"
+                                android:textColor="@color/textSecondary"
                                 android:id="@+id/filter_foto_text"
                                 android:layout_width="wrap_content"
                                 android:layout_height="wrap_content"
-                                android:text="Foto"
-                                android:textColor="@color/textMuted"
-                                android:textSize="13sp" />
+                                android:text="Foto" />
                         </LinearLayout>
-
                         <LinearLayout
-                            android:id="@+id/filter_motion"
-                            android:layout_width="wrap_content"
-                            android:layout_height="38dp"
-                            android:background="@drawable/bg_chip"
                             android:gravity="center"
+                            android:id="@+id/filter_motion"
+                            android:background="@drawable/bg_payment_card"
                             android:paddingLeft="16dp"
-                            android:paddingRight="16dp">
-
+                            android:paddingRight="16dp"
+                            android:focusable="true"
+                            android:clickable="true"
+                            android:layout_width="wrap_content"
+                            android:layout_height="38dp">
                             <TextView
+                                android:textSize="13sp"
+                                android:textColor="@color/textSecondary"
                                 android:id="@+id/filter_motion_text"
                                 android:layout_width="wrap_content"
                                 android:layout_height="wrap_content"
-                                android:text="Motion"
-                                android:textColor="@color/textMuted"
-                                android:textSize="13sp" />
+                                android:text="Motion" />
                         </LinearLayout>
                     </LinearLayout>
                 </HorizontalScrollView>
-
                 <LinearLayout
+                    android:orientation="vertical"
                     android:id="@+id/editor_container"
+                    android:paddingLeft="18dp"
+                    android:paddingRight="18dp"
+                    android:paddingBottom="24dp"
                     android:layout_width="match_parent"
                     android:layout_height="wrap_content"
-                    android:layout_marginTop="16dp"
-                    android:orientation="vertical" />
-
+                    android:layout_marginTop="14dp" />
             </LinearLayout>
-
-        </RelativeLayout>
-    </ScrollView>
+        </ScrollView>
+    </LinearLayout>
 </FrameLayout>

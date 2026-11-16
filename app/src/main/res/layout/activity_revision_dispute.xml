@@ -1,171 +1,260 @@
 <?xml version="1.0" encoding="utf-8"?>
-<FrameLayout xmlns:android="http://schemas.android.com/apk/res/android"
-    xmlns:app="http://schemas.android.com/apk/res-auto"
+<LinearLayout xmlns:app="http://schemas.android.com/apk/res-auto" xmlns:android="http://schemas.android.com/apk/res/android"
+    android:orientation="vertical"
+    android:background="@color/colorBackground"
+    android:fitsSystemWindows="true"
     android:layout_width="match_parent"
-    android:layout_height="match_parent"
-    android:background="@drawable/bg_app_pattern">
-
-    <ScrollView
+    android:layout_height="match_parent">
+    <RelativeLayout
+        android:background="@color/colorSurface"
+        android:paddingLeft="16dp"
+        android:paddingRight="16dp"
         android:layout_width="match_parent"
-        android:layout_height="match_parent"
-        android:fillViewport="true"
-        android:scrollbars="none">
-
+        android:layout_height="60dp">
+        <ImageView
+            android:id="@+id/btn_back"
+            android:background="?attr/selectableItemBackgroundBorderless"
+            android:padding="10dp"
+            android:focusable="true"
+            android:clickable="true"
+            android:layout_width="40dp"
+            android:layout_height="40dp"
+            android:src="@drawable/ic_back_ios"
+            android:layout_centerVertical="true"
+            android:contentDescription="Kembali"
+            android:layout_alignParentStart="true"
+            app:tint="@color/textPrimary" />
         <LinearLayout
-            android:layout_width="match_parent"
-            android:layout_height="wrap_content"
+            android:gravity="center"
             android:orientation="vertical"
-            android:paddingBottom="40dp">
-
-            <FrameLayout
-                android:layout_width="match_parent"
-                android:layout_height="220dp"
-                android:background="@drawable/bg_home_header"
-                android:paddingLeft="24dp"
-                android:paddingRight="24dp"
-                android:paddingTop="48dp">
-
-                <ImageView
-                    android:id="@+id/btn_back"
-                    android:layout_width="40dp"
-                    android:layout_height="40dp"
-                    android:background="@drawable/circle_soft"
-                    android:padding="8dp"
-                    android:src="@drawable/ic_back_ios"
-                    app:tint="@color/colorPrimary" />
-
-                <TextView
-                    android:layout_width="match_parent"
-                    android:layout_height="wrap_content"
-                    android:layout_marginTop="56dp"
-                    android:text="Revisi / Sengketa"
-                    android:textColor="@color/white"
-                    android:textSize="32sp"
-                    android:textStyle="bold" />
-
-                <TextView
-                    android:layout_width="match_parent"
-                    android:layout_height="wrap_content"
-                    android:layout_marginTop="106dp"
-                    android:text="Ajukan keberatan atau perbaikan pekerjaan"
-                    android:textColor="#CBD5E1"
-                    android:textSize="15sp" />
-            </FrameLayout>
-
+            android:layout_width="wrap_content"
+            android:layout_height="wrap_content"
+            android:layout_centerInParent="true">
+            <TextView
+                android:textSize="17sp"
+                android:textStyle="bold"
+                android:textColor="@color/textPrimary"
+                android:layout_width="wrap_content"
+                android:layout_height="wrap_content"
+                android:text="Revisi &amp; Resolusi" />
+            <TextView
+                android:textSize="11sp"
+                android:textColor="@color/textMuted"
+                android:layout_width="wrap_content"
+                android:layout_height="wrap_content"
+                android:layout_marginTop="1dp"
+                android:text="Kawal Kualitas Video Anda" />
+        </LinearLayout>
+    </RelativeLayout>
+    <View
+        android:background="@color/borderLight"
+        android:layout_width="match_parent"
+        android:layout_height="1dp" />
+    <ScrollView
+        android:scrollbars="none"
+        android:clipToPadding="false"
+        android:layout_width="match_parent"
+        android:layout_height="0dp"
+        android:fillViewport="true"
+        android:layout_weight="1">
+        <LinearLayout
+            android:orientation="vertical"
+            android:paddingLeft="18dp"
+            android:paddingTop="16dp"
+            android:paddingRight="18dp"
+            android:paddingBottom="40dp"
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content">
             <LinearLayout
+                android:gravity="center_vertical"
+                android:orientation="horizontal"
+                android:background="@drawable/bg_amount_container"
+                android:padding="14dp"
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content">
+                <FrameLayout
+                    android:background="@drawable/circle_white_elevated"
+                    android:layout_width="36dp"
+                    android:layout_height="36dp">
+                    <ImageView
+                        android:layout_gravity="center"
+                        android:layout_width="18dp"
+                        android:layout_height="18dp"
+                        android:src="@drawable/ic_cut_tool"
+                        app:tint="@color/colorPrimary" />
+                </FrameLayout>
+                <LinearLayout
+                    android:orientation="vertical"
+                    android:layout_width="0dp"
+                    android:layout_height="wrap_content"
+                    android:layout_weight="1"
+                    android:layout_marginStart="12dp">
+                    <TextView
+                        android:textSize="13sp"
+                        android:textStyle="bold"
+                        android:textColor="@color/colorPrimary"
+                        android:layout_width="wrap_content"
+                        android:layout_height="wrap_content"
+                        android:text="Garansi Kepuasan Revisi Video" />
+                    <TextView
+                        android:textSize="11.5sp"
+                        android:textColor="@color/textSecondary"
+                        android:layout_width="wrap_content"
+                        android:layout_height="wrap_content"
+                        android:layout_marginTop="2dp"
+                        android:text="Ajukan koreksi menit/detik ke editor atau ajukan mediasi admin jika pesanan tidak sesuai kesepakatan."
+                        android:lineSpacingExtra="1.5dp" />
+                </LinearLayout>
+            </LinearLayout>
+            <TextView
+                android:textSize="11sp"
+                android:textStyle="bold"
+                android:textColor="@color/textMuted"
                 android:layout_width="match_parent"
                 android:layout_height="wrap_content"
-                android:layout_marginLeft="24dp"
-                android:layout_marginRight="24dp"
-                android:layout_marginTop="-50dp"
-                android:background="@drawable/bg_card"
-                android:elevation="4dp"
-                android:orientation="vertical"
-                android:padding="28dp">
-
-                <LinearLayout
-                    android:layout_width="match_parent"
-                    android:layout_height="wrap_content"
-                    android:orientation="horizontal"
-                    android:layout_marginBottom="24dp">
-
-                    <TextView
-                        android:id="@+id/chip_revisi"
-                        android:layout_width="0dp"
-                        android:layout_height="48dp"
-                        android:layout_weight="1"
-                        android:layout_marginRight="6dp"
-                        android:background="@drawable/bg_chip_selected"
-                        android:gravity="center"
-                        android:text="Revisi"
-                        android:textColor="@color/colorPrimary"
-                        android:textStyle="bold" />
-
-                    <TextView
-                        android:id="@+id/chip_sengketa"
-                        android:layout_width="0dp"
-                        android:layout_height="48dp"
-                        android:layout_weight="1"
-                        android:layout_marginLeft="6dp"
-                        android:background="@drawable/bg_chip"
-                        android:gravity="center"
-                        android:text="Sengketa"
-                        android:textColor="@color/textSecondary" />
-                </LinearLayout>
-
+                android:layout_marginTop="20dp"
+                android:text="PILIH JENIS PENGAJUAN" />
+            <LinearLayout
+                android:orientation="horizontal"
+                android:background="@drawable/bg_payment_card"
+                android:padding="4dp"
+                android:layout_width="match_parent"
+                android:layout_height="48dp"
+                android:layout_marginTop="8dp">
                 <TextView
-                    android:layout_width="match_parent"
-                    android:layout_height="wrap_content"
-                    android:text="ID Order / Referensi"
-                    android:textColor="@color/textPrimary"
-                    android:textSize="15sp"
-                    android:textStyle="bold" />
-
-                <EditText
-                    android:id="@+id/edt_order_id"
-                    android:layout_width="match_parent"
-                    android:layout_height="54dp"
-                    android:layout_marginTop="8dp"
-                    android:background="@drawable/bg_input"
-                    android:hint="Contoh: ORD123"
-                    android:paddingLeft="18dp"
-                    android:textColor="@color/textPrimary"
-                    android:textSize="15sp" />
-
-                <TextView
-                    android:layout_width="match_parent"
-                    android:layout_height="wrap_content"
-                    android:layout_marginTop="20dp"
-                    android:text="Judul Pengajuan"
-                    android:textColor="@color/textPrimary"
-                    android:textSize="15sp"
-                    android:textStyle="bold" />
-
-                <EditText
-                    android:id="@+id/edt_dispute_title"
-                    android:layout_width="match_parent"
-                    android:layout_height="54dp"
-                    android:layout_marginTop="8dp"
-                    android:background="@drawable/bg_input"
-                    android:hint="Apa keluhan utamamu?"
-                    android:paddingLeft="18dp"
-                    android:textColor="@color/textPrimary"
-                    android:textSize="15sp" />
-
-                <TextView
-                    android:layout_width="match_parent"
-                    android:layout_height="wrap_content"
-                    android:layout_marginTop="20dp"
-                    android:text="Detail Penjelasan"
-                    android:textColor="@color/textPrimary"
-                    android:textSize="15sp"
-                    android:textStyle="bold" />
-
-                <EditText
-                    android:id="@+id/edt_dispute_desc"
-                    android:layout_width="match_parent"
-                    android:layout_height="120dp"
-                    android:layout_marginTop="8dp"
-                    android:background="@drawable/bg_textarea"
-                    android:gravity="top"
-                    android:hint="Jelaskan secara rinci..."
-                    android:padding="16dp"
-                    android:textColor="@color/textPrimary"
-                    android:textSize="15sp" />
-
-                <TextView
-                    android:id="@+id/btn_submit_dispute"
-                    android:layout_width="match_parent"
-                    android:layout_height="56dp"
-                    android:layout_marginTop="32dp"
-                    android:background="@drawable/bg_btn"
+                    android:textSize="13sp"
+                    android:textStyle="bold"
+                    android:textColor="@color/colorPrimary"
                     android:gravity="center"
-                    android:text="Kirim Pengajuan"
-                    android:textColor="@color/white"
-                    android:textSize="16sp"
-                    android:textStyle="bold" />
+                    android:id="@+id/chip_revisi"
+                    android:background="@drawable/bg_chip_selected"
+                    android:focusable="true"
+                    android:clickable="true"
+                    android:layout_width="0dp"
+                    android:layout_height="match_parent"
+                    android:text="Revisi Video"
+                    android:layout_weight="1" />
+                <TextView
+                    android:textSize="13sp"
+                    android:textColor="@color/textMuted"
+                    android:gravity="center"
+                    android:id="@+id/chip_sengketa"
+                    android:background="@null"
+                    android:focusable="true"
+                    android:clickable="true"
+                    android:layout_width="0dp"
+                    android:layout_height="match_parent"
+                    android:text="Mediasi Sengketa"
+                    android:layout_weight="1" />
             </LinearLayout>
-
+            <LinearLayout
+                android:orientation="vertical"
+                android:background="@drawable/bg_payment_card"
+                android:padding="18dp"
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:layout_marginTop="16dp">
+                <TextView
+                    android:textSize="13sp"
+                    android:textStyle="bold"
+                    android:textColor="@color/textPrimary"
+                    android:layout_width="match_parent"
+                    android:layout_height="wrap_content"
+                    android:text="Nomor / ID Pesanan *" />
+                <EditText
+                    android:textSize="13.5sp"
+                    android:textColor="@color/textPrimary"
+                    android:textColorHint="@color/textMuted"
+                    android:id="@+id/edt_order_id"
+                    android:background="@drawable/bg_input"
+                    android:paddingLeft="14dp"
+                    android:paddingRight="14dp"
+                    android:layout_width="match_parent"
+                    android:layout_height="48dp"
+                    android:layout_marginTop="6dp"
+                    android:hint="Contoh: #ORD-10294"
+                    android:inputType="text" />
+                <TextView
+                    android:textSize="13sp"
+                    android:textStyle="bold"
+                    android:textColor="@color/textPrimary"
+                    android:layout_width="match_parent"
+                    android:layout_height="wrap_content"
+                    android:layout_marginTop="16dp"
+                    android:text="Judul Revisi / Pokok Keluhan *" />
+                <EditText
+                    android:textSize="13.5sp"
+                    android:textColor="@color/textPrimary"
+                    android:textColorHint="@color/textMuted"
+                    android:id="@+id/edt_dispute_title"
+                    android:background="@drawable/bg_input"
+                    android:paddingLeft="14dp"
+                    android:paddingRight="14dp"
+                    android:layout_width="match_parent"
+                    android:layout_height="48dp"
+                    android:layout_marginTop="6dp"
+                    android:hint="Contoh: Perbaikan warna grading dan font detik 00:15"
+                    android:inputType="text" />
+                <TextView
+                    android:textSize="13sp"
+                    android:textStyle="bold"
+                    android:textColor="@color/textPrimary"
+                    android:layout_width="match_parent"
+                    android:layout_height="wrap_content"
+                    android:layout_marginTop="16dp"
+                    android:text="Catatan Detail Revisi &amp; Timestamp *" />
+                <EditText
+                    android:textSize="13.5sp"
+                    android:textColor="@color/textPrimary"
+                    android:textColorHint="@color/textMuted"
+                    android:gravity="start|top"
+                    android:id="@+id/edt_dispute_desc"
+                    android:background="@drawable/bg_input"
+                    android:padding="14dp"
+                    android:layout_width="match_parent"
+                    android:layout_height="130dp"
+                    android:layout_marginTop="6dp"
+                    android:hint="Tuliskan rincian waktu (timestamp) dan bagian yang perlu diperbaiki secara jelas (contoh:
+- 00:15 - Penyesuaian jenis huruf subjudul
+- 01:20 - Penyesuaian koreksi warna dan volume audio
+- 02:40 - Pemotongan jeda transisi)"
+                    android:inputType="text|textMultiLine" />
+                <LinearLayout
+                    android:orientation="horizontal"
+                    android:background="@drawable/bg_bank_chip"
+                    android:padding="10dp"
+                    android:layout_width="match_parent"
+                    android:layout_height="wrap_content"
+                    android:layout_marginTop="14dp">
+                    <ImageView
+                        android:layout_width="14dp"
+                        android:layout_height="14dp"
+                        android:src="@drawable/ic_bolt"
+                        app:tint="@color/star_gold" />
+                    <TextView
+                        android:textSize="11.5sp"
+                        android:textColor="@color/textMuted"
+                        android:layout_width="0dp"
+                        android:layout_height="wrap_content"
+                        android:text="Sertakan menit/detik yang presisi agar editor dapat merender ulang hasil video lebih cepat dan tepat."
+                        android:layout_weight="1"
+                        android:lineSpacingExtra="1dp"
+                        android:layout_marginStart="8dp" />
+                </LinearLayout>
+            </LinearLayout>
+            <TextView
+                android:textSize="15sp"
+                android:textStyle="bold"
+                android:textColor="@color/white"
+                android:gravity="center"
+                android:id="@+id/btn_submit_dispute"
+                android:background="@drawable/bg_btn_pay_confirm"
+                android:focusable="true"
+                android:clickable="true"
+                android:layout_width="match_parent"
+                android:layout_height="52dp"
+                android:layout_marginTop="24dp"
+                android:text="Kirim Catatan Revisi ke Editor" />
         </LinearLayout>
     </ScrollView>
-</FrameLayout>
+</LinearLayout>

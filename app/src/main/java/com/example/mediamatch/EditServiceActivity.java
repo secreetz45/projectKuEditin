@@ -95,7 +95,7 @@ public class EditServiceActivity extends androidx.appcompat.app.AppCompatActivit
             Uri imageUri = data.getData();
 
             if (btnUploadSample != null) {
-                btnUploadSample.setText("⏳ Mengunggah foto sampel...");
+                btnUploadSample.setText("Mengunggah foto sampel...");
                 btnUploadSample.setTextColor(getResources().getColor(R.color.colorPrimary));
             }
 
@@ -106,17 +106,17 @@ public class EditServiceActivity extends androidx.appcompat.app.AppCompatActivit
                         sampleImagesList.add(url.trim());
                         renderSampleThumbnails();
                         if (btnUploadSample != null) {
-                            btnUploadSample.setText("📷  + Upload Foto Sampel Karya Lagi (" + sampleImagesList.size() + " Foto)");
+                            btnUploadSample.setText("+ Tambah Foto Sampel Karya (" + sampleImagesList.size() + " Foto)");
                             btnUploadSample.setTextColor(Color.parseColor("#166534"));
                         }
-                        Toast.makeText(EditServiceActivity.this, "Foto portofolio berhasil ditambahkan!", Toast.LENGTH_SHORT).show();
+                        Toast.makeText(EditServiceActivity.this, "Foto portofolio berhasil ditambahkan", Toast.LENGTH_SHORT).show();
                     }
                 }
 
                 @Override
                 public void onError(String message) {
                     if (btnUploadSample != null) {
-                        btnUploadSample.setText("❌ Upload Gagal. Coba lagi");
+                        btnUploadSample.setText("Unggah foto gagal. Silakan coba lagi");
                         btnUploadSample.setTextColor(Color.parseColor("#EF4444"));
                     }
                     Toast.makeText(EditServiceActivity.this, message, Toast.LENGTH_LONG).show();
@@ -154,12 +154,11 @@ public class EditServiceActivity extends androidx.appcompat.app.AppCompatActivit
             frame.addView(img);
 
             // Delete badge button on top-right corner of thumbnail
-            TextView btnDelete = new TextView(this);
-            btnDelete.setText("✕");
-            btnDelete.setTextSize(12);
-            btnDelete.setTextColor(Color.WHITE);
-            btnDelete.setTypeface(null, android.graphics.Typeface.BOLD);
-            btnDelete.setGravity(Gravity.CENTER);
+            ImageView btnDelete = new ImageView(this);
+            btnDelete.setImageResource(R.drawable.ic_close);
+            btnDelete.setColorFilter(Color.WHITE);
+            btnDelete.setScaleType(ImageView.ScaleType.CENTER_INSIDE);
+            btnDelete.setPadding(dp(6), dp(6), dp(6), dp(6));
             btnDelete.setBackgroundResource(R.drawable.circle_blue);
 
             FrameLayout.LayoutParams btnLp = new FrameLayout.LayoutParams(dp(26), dp(26));
@@ -173,8 +172,8 @@ public class EditServiceActivity extends androidx.appcompat.app.AppCompatActivit
                     renderSampleThumbnails();
                     if (btnUploadSample != null) {
                         btnUploadSample.setText(sampleImagesList.isEmpty() ?
-                                "📷  + Upload Foto Sampel Karya (Bisa Banyak)" :
-                                "📷  + Upload Foto Sampel Karya Lagi (" + sampleImagesList.size() + " Foto)");
+                                "Upload Foto Sampel Portofolio" :
+                                "+ Tambah Foto Sampel Karya (" + sampleImagesList.size() + " Foto)");
                         btnUploadSample.setTextColor(getResources().getColor(R.color.colorPrimary));
                     }
                 }
@@ -217,7 +216,7 @@ public class EditServiceActivity extends androidx.appcompat.app.AppCompatActivit
             renderSampleThumbnails();
 
             if (btnUploadSample != null && !sampleImagesList.isEmpty()) {
-                btnUploadSample.setText("📷  + Upload Foto Sampel Karya Lagi (" + sampleImagesList.size() + " Foto)");
+                btnUploadSample.setText("+ Tambah Foto Sampel Karya (" + sampleImagesList.size() + " Foto)");
             }
 
             if (inputCustomServices != null) inputCustomServices.setText(safe(d.getString("customServices"), ""));

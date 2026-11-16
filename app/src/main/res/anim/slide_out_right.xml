@@ -3,19 +3,19 @@
     android:duration="300"
     android:shareInterpolator="false">
     <translate
+        android:interpolator="@android:interpolator/decelerate_cubic"
         android:fromXDelta="0%"
-        android:toXDelta="25%"
-        android:interpolator="@android:interpolator/decelerate_cubic" />
+        android:toXDelta="25%" />
     <scale
-        android:fromXScale="1.0"
-        android:toXScale="0.98"
-        android:fromYScale="1.0"
-        android:toYScale="0.98"
+        android:interpolator="@android:interpolator/decelerate_cubic"
         android:pivotX="50%"
         android:pivotY="50%"
-        android:interpolator="@android:interpolator/decelerate_cubic" />
+        android:fromXScale="1"
+        android:toXScale="0.98"
+        android:fromYScale="1"
+        android:toYScale="0.98" />
     <alpha
-        android:fromAlpha="1.0"
-        android:toAlpha="0.0"
-        android:interpolator="@android:anim/decelerate_interpolator" />
+        android:interpolator="@android:anim/decelerate_interpolator"
+        android:fromAlpha="1"
+        android:toAlpha="0" />
 </set>

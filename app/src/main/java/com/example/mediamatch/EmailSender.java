@@ -45,10 +45,10 @@ public class EmailSender {
                 message.setSubject("KuEditin - Kode OTP " + purposeTitle);
 
                 String htmlContent = "<div style='font-family:sans-serif;padding:20px;background:#F8FAFC;border-radius:12px;'>"
-                        + "<h2 style='color:#5D63FF;margin-bottom:10px;'>KuEditin Official</h2>"
-                        + "<p style='color:#334155;'>Halo,</p>"
+                        + "<h2 style='color:#7F1D3A;margin-bottom:10px;'>KuEditin Official</h2>"
+                        + "<p style='color:#334155;'>Yth. Pengguna KuEditin,</p>"
                         + "<p style='color:#334155;'>Kode OTP 6-Digit Anda untuk <b>" + purposeTitle + "</b> di KuEditin adalah:</p>"
-                        + "<h1 style='color:#5D63FF;letter-spacing:6px;background:#EEEEFF;padding:12px 24px;display:inline-block;border-radius:8dp;'>" + otpCode + "</h1>"
+                        + "<h1 style='color:#7F1D3A;letter-spacing:6px;background:#FDF0F3;padding:12px 24px;display:inline-block;border-radius:8dp;'>" + otpCode + "</h1>"
                         + "<p style='color:#64748B;font-size:12px;margin-top:20px;'>Jangan berikan kode ini kepada siapapun demi keamanan akun Anda.</p>"
                         + "</div>";
 

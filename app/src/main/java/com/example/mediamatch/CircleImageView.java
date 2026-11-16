@@ -10,6 +10,7 @@ import android.graphics.Shader;
 import android.graphics.drawable.BitmapDrawable;
 import android.graphics.drawable.Drawable;
 import android.util.AttributeSet;
+import androidx.core.content.ContextCompat;
 
 public class CircleImageView extends android.widget.ImageView {
     private final Paint imagePaint = new Paint(Paint.ANTI_ALIAS_FLAG);
@@ -33,7 +34,7 @@ public class CircleImageView extends android.widget.ImageView {
 
     private void init() {
         setScaleType(ScaleType.CENTER_CROP);
-        bgPaint.setColor(Color.parseColor("#DCEBFF"));
+        bgPaint.setColor(ContextCompat.getColor(getContext(), R.color.colorPrimaryLight));
         borderPaint.setStyle(Paint.Style.STROKE);
         borderPaint.setStrokeWidth(5f);
         borderPaint.setColor(Color.WHITE);

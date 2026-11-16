@@ -49,7 +49,7 @@ public class AppNotificationUtil {
                                 if (notified.add(key)) {
                                     Intent intent = new Intent(context, ClientOrderDetailActivity.class);
                                     intent.putExtra("orderId", id);
-                                    show(context, "Update Order: " + status, "Proyek bersama " + editor + " berstatus: " + status, intent);
+                                    show(context, "Pembaruan Status Pesanan", "Proyek bersama " + editor + " saat ini berstatus: " + status, intent);
                                 }
                             }
                         }
@@ -64,20 +64,20 @@ public class AppNotificationUtil {
                             if (dc.getType() == DocumentChange.Type.ADDED) {
                                 String id = dc.getDocument().getId();
                                 if (notified.add("editor_new_" + id)) {
-                                    String client = safe(dc.getDocument().getString("clientName"), "Client");
+                                    String client = safe(dc.getDocument().getString("clientName"), "Klien");
                                     Intent intent = new Intent(context, EditorOrderDetailActivity.class);
                                     intent.putExtra("orderId", id);
-                                    show(context, "Order Baru Masuk! 🔔", client + " telah memesan proyek baru darimu.", intent);
+                                    show(context, "Pesanan Baru Masuk", client + " telah membuat pesanan proyek baru kepada Anda.", intent);
                                 }
                             } else if (dc.getType() == DocumentChange.Type.MODIFIED) {
                                 String id = dc.getDocument().getId();
-                                String status = safe(dc.getDocument().getString("status"), "Order diperbarui");
-                                String client = safe(dc.getDocument().getString("clientName"), "Client");
+                                String status = safe(dc.getDocument().getString("status"), "Pesanan diperbarui");
+                                String client = safe(dc.getDocument().getString("clientName"), "Klien");
                                 String key = "editor_status_" + id + "_" + status;
                                 if (notified.add(key)) {
                                     Intent intent = new Intent(context, EditorOrderDetailActivity.class);
                                     intent.putExtra("orderId", id);
-                                    show(context, "Order diperbarui", "Order bersama " + client + " berstatus: " + status, intent);
+                                    show(context, "Pembaruan Pesanan", "Pesanan bersama " + client + " saat ini berstatus: " + status, intent);
                                 }
                             }
                         }

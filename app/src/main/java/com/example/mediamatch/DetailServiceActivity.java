@@ -27,10 +27,11 @@ public class DetailServiceActivity extends AppCompatActivity {
     private String editorId, editorName = "Editor", category = "Jasa Kreatif", photoUrl = "";
     private boolean isWorking = true;
 
-    private TextView txtEditorName, txtCategory, txtRating, btnSubmitOrder;
+    private TextView txtEditorName, txtCategory, txtRating, txtBio, btnSubmitOrder;
+    private TextView txtBottomPackageName, txtBottomPrice;
     private CircleImageView avatarImg;
     private LinearLayout containerAllPackages;
-    private View emptyPackageCard, submitContainer;
+    private View emptyPackageCard, submitContainer, btnChatEditor;
 
     private final List<PackageItem> packageItems = new ArrayList<>();
     private int selectedPackageIndex = 0;
@@ -63,14 +64,30 @@ public class DetailServiceActivity extends AppCompatActivity {
         txtEditorName = findViewById(R.id.txt_service_editor_name);
         txtCategory = findViewById(R.id.txt_service_category);
         txtRating = findViewById(R.id.txt_service_rating);
+        txtBio = findViewById(R.id.txt_service_bio);
+        btnChatEditor = findViewById(R.id.btn_chat_editor);
+        if (btnChatEditor != null) {
+            btnChatEditor.setOnClickListener(v -> {
+                Intent chatIntent = new Intent(this, ChatRoomActivity.class);
+                chatIntent.putExtra("otherId", editorId);
+                chatIntent.putExtra("otherName", editorName);
+                startActivity(chatIntent);
+                TransitionUtil.slideRight(this);
+            });
+        }
 
         containerAllPackages = findViewById(R.id.container_all_packages);
         emptyPackageCard = findViewById(R.id.card_empty_package);
         submitContainer = findViewById(R.id.btn_submit_container);
         btnSubmitOrder = findViewById(R.id.btn_submit_order);
+        txtBottomPackageName = findViewById(R.id.txt_bottom_package_name);
+        txtBottomPrice = findViewById(R.id.txt_bottom_price);
 
         if (btnSubmitOrder != null) {
             btnSubmitOrder.setOnClickListener(v -> openBrief());
+        }
+        if (submitContainer != null) {
+            submitContainer.setOnClickListener(v -> openBrief());
         }
     }
 
@@ -89,6 +106,10 @@ public class DetailServiceActivity extends AppCompatActivity {
             if (txtEditorName != null) txtEditorName.setText(editorName);
             if (txtCategory != null) txtCategory.setText(category);
 
+            String bio = safe(doc.getString("bio"), safe(doc.getString("deskripsi"),
+                    "Kreator spesialis video profesional di KuEditin. Siap mewujudkan karya visual terbaik Anda."));
+            if (txtBio != null) txtBio.setText(bio);
+
             Double r = doc.getDouble("rating");
             Long rev = doc.getLong("totalReview");
             double ratingNum = r == null ? 0.0 : Math.min(5.0, Math.max(0.0, r));
@@ -99,13 +120,13 @@ public class DetailServiceActivity extends AppCompatActivity {
 
             if (txtRating != null) {
                 if (!isWorking) {
-                    txtRating.setText("🔴 Editor sedang sibuk / off order");
+                    txtRating.setText("Sedang tidak menerima pesanan");
                     txtRating.setTextColor(getResources().getColor(R.color.error));
                 } else if (ratingNum > 0) {
-                    txtRating.setText(String.format(Locale.US, "★ %.1f • %d ulasan", ratingNum, reviewCount));
+                    txtRating.setText(String.format(Locale.US, "%.1f | %d ulasan", ratingNum, reviewCount));
                     txtRating.setTextColor(getResources().getColor(R.color.textPrimary));
                 } else {
-                    txtRating.setText("★ 0.0 • Belum ada ulasan");
+                    txtRating.setText("0.0 | Belum ada ulasan");
                     txtRating.setTextColor(getResources().getColor(R.color.textMuted));
                 }
             }
@@ -172,7 +193,11 @@ public class DetailServiceActivity extends AppCompatActivity {
             submitContainer.setVisibility(hasPackages ? View.VISIBLE : View.GONE);
         }
 
-        if (!hasPackages) return;
+        if (!hasPackages) {
+            if (txtBottomPrice != null) txtBottomPrice.setText("Rp 0");
+            if (txtBottomPackageName != null) txtBottomPackageName.setText("Paket Belum Tersedia");
+            return;
+        }
 
         if (selectedPackageIndex >= packageItems.size()) {
             selectedPackageIndex = 0;
@@ -184,8 +209,8 @@ public class DetailServiceActivity extends AppCompatActivity {
             boolean isSelected = (i == selectedPackageIndex);
 
             MaterialCardView card = new MaterialCardView(this);
-            card.setRadius(dp(20));
-            card.setCardElevation(dp(isSelected ? 4 : 2));
+            card.setRadius(dp(14));
+            card.setCardElevation(dp(0));
             card.setStrokeColor(isSelected ? getResources().getColor(R.color.colorPrimary) : getResources().getColor(R.color.borderLight));
             card.setStrokeWidth(dp(isSelected ? 2 : 1));
             card.setCardBackgroundColor(isSelected ? getResources().getColor(R.color.bg_soft_blue) : getResources().getColor(R.color.cardSurface));
@@ -193,15 +218,15 @@ public class DetailServiceActivity extends AppCompatActivity {
             card.setFocusable(true);
 
             LinearLayout.LayoutParams cardLp = new LinearLayout.LayoutParams(-1, -2);
-            cardLp.setMargins(0, 0, 0, dp(12));
+            cardLp.setMargins(0, 0, 0, dp(14));
             card.setLayoutParams(cardLp);
 
             LinearLayout box = new LinearLayout(this);
             box.setOrientation(LinearLayout.VERTICAL);
-            box.setPadding(dp(20), dp(18), dp(20), dp(18));
+            box.setPadding(dp(18), dp(16), dp(18), dp(16));
             card.addView(box);
 
-            // Title & Price Header Row
+            // Title & Selected Badge Row
             LinearLayout titleRow = new LinearLayout(this);
             titleRow.setOrientation(LinearLayout.HORIZONTAL);
             titleRow.setGravity(Gravity.CENTER_VERTICAL);
@@ -209,31 +234,53 @@ public class DetailServiceActivity extends AppCompatActivity {
 
             TextView title = new TextView(this);
             title.setText(pkg.name);
-            title.setTextSize(16);
+            title.setTextSize(16f);
             title.setTypeface(null, android.graphics.Typeface.BOLD);
             title.setTextColor(isSelected ? getResources().getColor(R.color.colorPrimary) : getResources().getColor(R.color.textPrimary));
-            LinearLayout.LayoutParams tLp = new LinearLayout.LayoutParams(0, -2, 1);
+            LinearLayout.LayoutParams tLp = new LinearLayout.LayoutParams(0, -2, 1f);
             titleRow.addView(title, tLp);
 
+            if (isSelected) {
+                TextView badge = new TextView(this);
+                badge.setText("Dipilih");
+                badge.setTextSize(12f);
+                badge.setTypeface(null, android.graphics.Typeface.BOLD);
+                badge.setTextColor(Color.WHITE);
+                badge.setBackgroundResource(R.drawable.bg_btn_pay_confirm);
+                badge.setPadding(dp(10), dp(3), dp(10), dp(3));
+                titleRow.addView(badge);
+            }
+
+            // Price Row
             TextView price = new TextView(this);
             price.setText(rupiah(pkg.price));
-            price.setTextSize(17);
+            price.setTextSize(18f);
             price.setTypeface(null, android.graphics.Typeface.BOLD);
-            price.setTextColor(isSelected ? getResources().getColor(R.color.colorPrimary) : getResources().getColor(R.color.textPrimary));
-            titleRow.addView(price);
+            price.setTextColor(getResources().getColor(R.color.colorPrimary));
+            price.setPadding(0, dp(4), 0, dp(4));
+            box.addView(price);
 
             // Subtitle Description Row
             String descText = pkg.description;
             if (descText == null || descText.trim().isEmpty()) {
-                descText = "Termasuk instruksi pengerjaan & revisi fleksibel";
+                descText = "Termasuk instruksi pengerjaan & garansi revisi sesuai brief";
             }
 
             TextView desc = new TextView(this);
             desc.setText(descText);
-            desc.setTextSize(13);
-            desc.setTextColor(getResources().getColor(R.color.textMuted));
-            desc.setPadding(0, dp(6), 0, 0);
+            desc.setTextSize(14f);
+            desc.setTextColor(getResources().getColor(R.color.textSecondary));
             box.addView(desc);
+
+            LinearLayout divider = new LinearLayout(this);
+            divider.setBackgroundColor(getResources().getColor(R.color.borderLight));
+            LinearLayout.LayoutParams divLp = new LinearLayout.LayoutParams(-1, dp(1));
+            divLp.setMargins(0, dp(12), 0, dp(10));
+            box.addView(divider, divLp);
+
+            box.addView(createInclusionRow("Garansi revisi hasil pengerjaan"));
+            box.addView(createInclusionRow("Resolusi video Full HD / 4K master"));
+            box.addView(createInclusionRow("Proteksi pembayaran sistem Escrow"));
 
             card.setOnClickListener(v -> {
                 selectedPackageIndex = index;
@@ -243,17 +290,50 @@ public class DetailServiceActivity extends AppCompatActivity {
             containerAllPackages.addView(card);
         }
 
-        // Update submit button text with selected package name & price
+        // Update bottom summary bar & submit button
         PackageItem activePkg = packageItems.get(selectedPackageIndex);
+        if (txtBottomPackageName != null) {
+            txtBottomPackageName.setText("Paket " + activePkg.name);
+        }
+        if (txtBottomPrice != null) {
+            txtBottomPrice.setText(rupiah(activePkg.price));
+        }
         if (btnSubmitOrder != null) {
             if (!isWorking) {
-                btnSubmitOrder.setText("Editor Sedang Sibuk / Off Order");
+                btnSubmitOrder.setText("Editor Sedang Sibuk");
                 btnSubmitOrder.setTextColor(getResources().getColor(R.color.textMuted));
+                if (submitContainer instanceof MaterialCardView) {
+                    ((MaterialCardView) submitContainer).setCardBackgroundColor(Color.parseColor("#94A3B8"));
+                }
             } else {
-                btnSubmitOrder.setText("Pesan " + activePkg.name + " (" + rupiah(activePkg.price) + ")");
+                btnSubmitOrder.setText("Lanjut ke Brief");
                 btnSubmitOrder.setTextColor(Color.WHITE);
+                if (submitContainer instanceof MaterialCardView) {
+                    ((MaterialCardView) submitContainer).setCardBackgroundColor(getResources().getColor(R.color.colorCta));
+                }
             }
         }
+    }
+
+    private View createInclusionRow(String text) {
+        LinearLayout row = new LinearLayout(this);
+        row.setOrientation(LinearLayout.HORIZONTAL);
+        row.setGravity(Gravity.CENTER_VERTICAL);
+        row.setPadding(0, dp(3), 0, dp(3));
+
+        ImageView icon = new ImageView(this);
+        icon.setImageResource(R.drawable.ic_check_circle);
+        icon.setColorFilter(getResources().getColor(R.color.colorPrimary));
+        row.addView(icon, new LinearLayout.LayoutParams(dp(14), dp(14)));
+
+        TextView tv = new TextView(this);
+        tv.setText(text);
+        tv.setTextSize(12f);
+        tv.setTextColor(getResources().getColor(R.color.textMuted));
+        tv.setPadding(dp(8), 0, 0, 0);
+        row.addView(tv);
+
+        return row;
     }
 
     private String detectCategory(DocumentSnapshot doc) {

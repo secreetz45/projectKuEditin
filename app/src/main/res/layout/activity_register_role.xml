@@ -1,277 +1,202 @@
 <?xml version="1.0" encoding="utf-8"?>
-<FrameLayout xmlns:android="http://schemas.android.com/apk/res/android"
-    xmlns:app="http://schemas.android.com/apk/res-auto"
+<LinearLayout xmlns:app="http://schemas.android.com/apk/res-auto" xmlns:android="http://schemas.android.com/apk/res/android"
+    android:orientation="vertical"
+    android:background="@color/colorSurface"
+    android:fitsSystemWindows="true"
     android:layout_width="match_parent"
-    android:layout_height="match_parent"
-    android:background="@color/colorSurface">
-
-    <!-- Dedicated Background Mesh View (Login Style) -->
-    <View
+    android:layout_height="match_parent">
+    <RelativeLayout
+        android:paddingLeft="12dp"
+        android:paddingRight="16dp"
         android:layout_width="match_parent"
-        android:layout_height="match_parent"
-        android:background="@drawable/bg_mesh_blur" />
-
-    <!-- Subtle Texture Overlay -->
-    <View
-        android:layout_width="match_parent"
-        android:layout_height="match_parent"
-        android:background="@drawable/bg_dot_pattern"
-        android:alpha="0.08" />
-
-    <ScrollView
-        android:layout_width="match_parent"
-        android:layout_height="match_parent"
-        android:fillViewport="true"
-        android:scrollbars="none">
-
-        <LinearLayout
-            android:layout_width="match_parent"
+        android:layout_height="56dp">
+        <ImageView
+            android:id="@+id/btn_back"
+            android:background="?attr/selectableItemBackgroundBorderless"
+            android:padding="9dp"
+            android:focusable="true"
+            android:clickable="true"
+            android:layout_width="40dp"
+            android:layout_height="40dp"
+            android:src="@drawable/ic_back_ios"
+            android:layout_centerVertical="true"
+            android:layout_alignParentStart="true"
+            app:tint="@color/textPrimary" />
+        <TextView
+            android:textSize="17sp"
+            android:textStyle="bold"
+            android:textColor="@color/textPrimary"
+            android:layout_width="wrap_content"
             android:layout_height="wrap_content"
+            android:text="Pilih Jenis Akun"
+            android:layout_centerInParent="true" />
+    </RelativeLayout>
+    <View
+        android:background="@color/borderLight"
+        android:layout_width="match_parent"
+        android:layout_height="1dp" />
+    <ScrollView
+        android:scrollbars="none"
+        android:layout_width="match_parent"
+        android:layout_height="0dp"
+        android:fillViewport="true"
+        android:layout_weight="1">
+        <LinearLayout
             android:orientation="vertical"
             android:paddingLeft="24dp"
+            android:paddingTop="28dp"
             android:paddingRight="24dp"
-            android:paddingTop="48dp"
             android:paddingBottom="40dp"
-            android:clipChildren="false"
-            android:clipToPadding="false">
-
-            <!-- Top Header Bar with Back Button & Logo -->
-            <RelativeLayout
-                android:layout_width="match_parent"
-                android:layout_height="44dp">
-
-                <ImageView
-                    android:id="@+id/btn_back"
-                    android:layout_width="40dp"
-                    android:layout_height="40dp"
-                    android:layout_alignParentStart="true"
-                    android:layout_centerVertical="true"
-                    android:background="@drawable/circle_white_elevated"
-                    android:clickable="true"
-                    android:focusable="true"
-                    android:padding="10dp"
-                    android:src="@drawable/ic_back_ios"
-                    app:tint="@color/colorPrimary" />
-
-                <LinearLayout
-                    android:layout_width="wrap_content"
-                    android:layout_height="wrap_content"
-                    android:layout_alignParentEnd="true"
-                    android:layout_centerVertical="true"
-                    android:background="@drawable/bg_logo_capsule"
-                    android:elevation="3dp"
-                    android:gravity="center"
-                    android:paddingLeft="7dp"
-                    android:paddingRight="7dp"
-                    android:paddingTop="4dp"
-                    android:paddingBottom="4dp">
-
-                    <ImageView
-                        android:id="@+id/logo_role"
-                        android:layout_width="128dp"
-                        android:layout_height="34dp"
-                        android:contentDescription="KuEditin Logo"
-                        android:scaleType="fitCenter"
-                        android:src="@drawable/logo_brand_kueditin" />
-                </LinearLayout>
-            </RelativeLayout>
-
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content">
             <TextView
+                android:textSize="22sp"
+                android:textStyle="bold"
+                android:textColor="@color/textPrimary"
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:text="Bagaimana Anda ingin menggunakan KuEditin?" />
+            <TextView
+                android:textSize="14sp"
+                android:textColor="@color/textSecondary"
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:layout_marginTop="8dp"
+                android:text="Pilih peran akun Anda untuk pengalaman yang sesuai"
+                android:lineSpacingExtra="2dp" />
+            <com.google.android.material.card.MaterialCardView
+                android:id="@+id/card_client"
+                android:focusable="true"
+                android:clickable="true"
                 android:layout_width="match_parent"
                 android:layout_height="wrap_content"
                 android:layout_marginTop="28dp"
-                android:text="Pilih Peran Akun"
-                android:textColor="@color/textPrimary"
-                android:textSize="30sp"
-                android:textStyle="bold" />
-
-            <TextView
-                android:layout_width="match_parent"
-                android:layout_height="wrap_content"
-                android:layout_marginTop="6dp"
-                android:text="Bergabunglah dengan ekosistem KuEditin sesuai kebutuhan kamu"
-                android:textColor="@color/textSecondary"
-                android:textSize="14sp" />
-
-            <!-- 1. Card Editor -->
+                app:cardBackgroundColor="@color/cardSurface"
+                app:cardCornerRadius="12dp"
+                app:cardElevation="0dp"
+                app:strokeColor="@color/borderLight"
+                app:strokeWidth="1dp">
+                <LinearLayout
+                    android:gravity="center_vertical"
+                    android:orientation="horizontal"
+                    android:background="?attr/selectableItemBackground"
+                    android:padding="20dp"
+                    android:layout_width="match_parent"
+                    android:layout_height="wrap_content">
+                    <ImageView
+                        android:background="@drawable/circle_soft"
+                        android:padding="12dp"
+                        android:layout_width="48dp"
+                        android:layout_height="48dp"
+                        android:src="@drawable/ic_person"
+                        app:tint="@color/colorPrimary" />
+                    <LinearLayout
+                        android:orientation="vertical"
+                        android:layout_width="0dp"
+                        android:layout_height="wrap_content"
+                        android:layout_weight="1"
+                        android:layout_marginStart="16dp"
+                        android:layout_marginEnd="8dp">
+                        <TextView
+                            android:textSize="17sp"
+                            android:textStyle="bold"
+                            android:textColor="@color/textPrimary"
+                            android:layout_width="wrap_content"
+                            android:layout_height="wrap_content"
+                            android:text="Saya Klien" />
+                        <TextView
+                            android:textSize="13sp"
+                            android:textColor="@color/textSecondary"
+                            android:layout_width="wrap_content"
+                            android:layout_height="wrap_content"
+                            android:layout_marginTop="4dp"
+                            android:text="Cari dan pesan jasa video editing, photo retouch, serta visual kreatif." />
+                    </LinearLayout>
+                    <ImageView
+                        android:layout_width="20dp"
+                        android:layout_height="20dp"
+                        android:src="@drawable/ic_arrow_forward"
+                        app:tint="@color/textMuted" />
+                </LinearLayout>
+            </com.google.android.material.card.MaterialCardView>
             <com.google.android.material.card.MaterialCardView
                 android:id="@+id/card_editor"
-                android:layout_width="match_parent"
-                android:layout_height="145dp"
-                android:layout_marginTop="32dp"
-                app:cardCornerRadius="24dp"
-                app:cardElevation="6dp"
-                app:cardMaxElevation="12dp"
-                app:cardBackgroundColor="@color/cardSurface"
-                app:strokeColor="@color/borderLight"
-                app:strokeWidth="1dp"
-                android:clickable="true"
                 android:focusable="true"
-                android:clipChildren="false"
-                android:clipToPadding="false">
-
-                <LinearLayout
-                    android:layout_width="match_parent"
-                    android:layout_height="match_parent"
-                    android:gravity="center_vertical"
-                    android:orientation="horizontal"
-                    android:padding="20dp">
-
-                    <FrameLayout
-                        android:layout_width="86dp"
-                        android:layout_height="86dp">
-                        <View
-                            android:layout_width="match_parent"
-                            android:layout_height="match_parent"
-                            android:background="@drawable/circle_blue_soft" />
-                        <ImageView
-                            android:layout_width="match_parent"
-                            android:layout_height="match_parent"
-                            android:padding="18dp"
-                            android:scaleType="fitCenter"
-                            android:src="@drawable/ic_editor_role" />
-                    </FrameLayout>
-
-                    <LinearLayout
-                        android:layout_width="0dp"
-                        android:layout_height="wrap_content"
-                        android:layout_marginLeft="16dp"
-                        android:layout_weight="1"
-                        android:orientation="vertical">
-
-                        <TextView
-                            android:layout_width="match_parent"
-                            android:layout_height="wrap_content"
-                            android:text="Saya Editor"
-                            android:textColor="@color/textPrimary"
-                            android:textSize="20sp"
-                            android:textStyle="bold" />
-
-                        <TextView
-                            android:layout_width="match_parent"
-                            android:layout_height="wrap_content"
-                            android:layout_marginTop="4dp"
-                            android:text="Tawarkan keahlian dan bangun portofolio kamu"
-                            android:textColor="@color/textSecondary"
-                            android:textSize="13sp" />
-                    </LinearLayout>
-
-                    <TextView
-                        android:layout_width="28dp"
-                        android:layout_height="wrap_content"
-                        android:text="›"
-                        android:textColor="@color/colorPrimary"
-                        android:textSize="32sp"
-                        android:textStyle="bold"
-                        android:gravity="center" />
-                </LinearLayout>
-            </com.google.android.material.card.MaterialCardView>
-
-            <!-- 2. Card Client -->
-            <com.google.android.material.card.MaterialCardView
-                android:id="@+id/card_client"
-                android:layout_width="match_parent"
-                android:layout_height="145dp"
-                android:layout_marginTop="16dp"
-                app:cardCornerRadius="24dp"
-                app:cardElevation="6dp"
-                app:cardMaxElevation="12dp"
-                app:cardBackgroundColor="@color/cardSurface"
-                app:strokeColor="@color/borderLight"
-                app:strokeWidth="1dp"
                 android:clickable="true"
-                android:focusable="true"
-                android:clipChildren="false"
-                android:clipToPadding="false">
-
-                <LinearLayout
-                    android:layout_width="match_parent"
-                    android:layout_height="match_parent"
-                    android:gravity="center_vertical"
-                    android:orientation="horizontal"
-                    android:padding="20dp">
-
-                    <FrameLayout
-                        android:layout_width="86dp"
-                        android:layout_height="86dp">
-                        <View
-                            android:layout_width="match_parent"
-                            android:layout_height="match_parent"
-                            android:background="@drawable/circle_soft" />
-                        <ImageView
-                            android:layout_width="match_parent"
-                            android:layout_height="match_parent"
-                            android:padding="18dp"
-                            android:scaleType="fitCenter"
-                            android:src="@drawable/ic_client_role" />
-                    </FrameLayout>
-
-                    <LinearLayout
-                        android:layout_width="0dp"
-                        android:layout_height="wrap_content"
-                        android:layout_marginLeft="16dp"
-                        android:layout_weight="1"
-                        android:orientation="vertical">
-
-                        <TextView
-                            android:layout_width="match_parent"
-                            android:layout_height="wrap_content"
-                            android:text="Saya Klien"
-                            android:textColor="@color/textPrimary"
-                            android:textSize="20sp"
-                            android:textStyle="bold" />
-
-                        <TextView
-                            android:layout_width="match_parent"
-                            android:layout_height="wrap_content"
-                            android:layout_marginTop="4dp"
-                            android:text="Temukan editor profesional untuk proyek kamu"
-                            android:textColor="@color/textSecondary"
-                            android:textSize="13sp" />
-                    </LinearLayout>
-
-                    <TextView
-                        android:layout_width="28dp"
-                        android:layout_height="wrap_content"
-                        android:text="›"
-                        android:textColor="@color/colorPrimary"
-                        android:textSize="32sp"
-                        android:textStyle="bold"
-                        android:gravity="center" />
-                </LinearLayout>
-            </com.google.android.material.card.MaterialCardView>
-
-            <Space
-                android:layout_width="match_parent"
-                android:layout_height="0dp"
-                android:layout_weight="1" />
-
-            <LinearLayout
                 android:layout_width="match_parent"
                 android:layout_height="wrap_content"
+                android:layout_marginTop="16dp"
+                app:cardBackgroundColor="@color/cardSurface"
+                app:cardCornerRadius="12dp"
+                app:cardElevation="0dp"
+                app:strokeColor="@color/borderLight"
+                app:strokeWidth="1dp">
+                <LinearLayout
+                    android:gravity="center_vertical"
+                    android:orientation="horizontal"
+                    android:background="?attr/selectableItemBackground"
+                    android:padding="20dp"
+                    android:layout_width="match_parent"
+                    android:layout_height="wrap_content">
+                    <ImageView
+                        android:background="@drawable/circle_soft"
+                        android:padding="12dp"
+                        android:layout_width="48dp"
+                        android:layout_height="48dp"
+                        android:src="@drawable/ic_cat_video"
+                        app:tint="@color/colorPrimary" />
+                    <LinearLayout
+                        android:orientation="vertical"
+                        android:layout_width="0dp"
+                        android:layout_height="wrap_content"
+                        android:layout_weight="1"
+                        android:layout_marginStart="16dp"
+                        android:layout_marginEnd="8dp">
+                        <TextView
+                            android:textSize="17sp"
+                            android:textStyle="bold"
+                            android:textColor="@color/textPrimary"
+                            android:layout_width="wrap_content"
+                            android:layout_height="wrap_content"
+                            android:text="Saya Editor" />
+                        <TextView
+                            android:textSize="13sp"
+                            android:textColor="@color/textSecondary"
+                            android:layout_width="wrap_content"
+                            android:layout_height="wrap_content"
+                            android:layout_marginTop="4dp"
+                            android:text="Tawarkan keahlian editing Anda, dapatkan proyek klien, dan raih penghasilan." />
+                    </LinearLayout>
+                    <ImageView
+                        android:layout_width="20dp"
+                        android:layout_height="20dp"
+                        android:src="@drawable/ic_arrow_forward"
+                        app:tint="@color/textMuted" />
+                </LinearLayout>
+            </com.google.android.material.card.MaterialCardView>
+            <LinearLayout
                 android:gravity="center"
-                android:layout_marginTop="32dp"
-                android:orientation="vertical">
-
+                android:orientation="horizontal"
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:layout_marginTop="40dp">
                 <TextView
+                    android:textSize="14sp"
+                    android:textColor="@color/textSecondary"
                     android:layout_width="wrap_content"
                     android:layout_height="wrap_content"
-                    android:text="Sudah memiliki akun?"
-                    android:textColor="@color/textMuted"
-                    android:textSize="15sp" />
-
+                    android:text="Sudah memiliki akun?" />
                 <TextView
-                    android:id="@+id/btn_masuk"
-                    android:layout_width="wrap_content"
-                    android:layout_height="wrap_content"
-                    android:layout_marginTop="4dp"
-                    android:text="Masuk ke Akun"
-                    android:textColor="@color/colorPrimary"
-                    android:textSize="17sp"
+                    android:textSize="14sp"
                     android:textStyle="bold"
-                    android:padding="10dp" />
+                    android:textColor="@color/colorPrimary"
+                    android:id="@+id/btn_masuk"
+                    android:padding="6dp"
+                    android:layout_width="wrap_content"
+                    android:layout_height="wrap_content"
+                    android:text="Masuk Sekarang"
+                    android:layout_marginStart="6dp" />
             </LinearLayout>
-
         </LinearLayout>
     </ScrollView>
-</FrameLayout>
+</LinearLayout>

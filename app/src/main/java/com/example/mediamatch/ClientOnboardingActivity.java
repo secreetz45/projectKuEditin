@@ -29,10 +29,10 @@ public class ClientOnboardingActivity extends Activity {
     private final Map<Integer, List<String>> answers = new HashMap<>();
     
     private final String[][] questions = {
-        {"Apa nuansa (vibe) karya yang kamu inginkan?", "Modern", "Minimalis", "Playful", "Vintage", "Sinematik"},
-        {"Platform utama distribusi konten kamu?", "Instagram/TikTok", "YouTube", "Website/Web", "Televisi/Ads", "Internal/Pribadi"},
-        {"Level editor yang kamu cari?", "Profesional Senior", "Berpengalaman", "Rising Star (Talenta Baru)", "Cepat & Ekonomis"},
-        {"Jenis jasa yang paling sering dibutuhkan?", "Video Editing", "Graphic Design", "Logo & Branding", "UI/UX Design", "Motion Graphic"}
+        {"Pilih gaya visual karya yang Anda butuhkan", "Modern", "Minimalis", "Dinamis", "Klasik", "Sinematik"},
+        {"Pilih platform distribusi utama untuk konten Anda", "Instagram / TikTok", "YouTube", "Situs Web / Perusahaan", "Televisi / Iklan Komersial", "Dokumentasi Internal"},
+        {"Pilih kualifikasi editor yang Anda butuhkan", "Profesional Senior", "Editor Berpengalaman", "Talenta Kreator Baru", "Pengerjaan Cepat & Efisien"},
+        {"Pilih kategori layanan yang paling sering Anda butuhkan", "Video Editing", "Desain Grafis", "Identitas Visual & Logo", "Desain UI/UX", "Motion Graphics"}
     };
 
     @Override

@@ -96,7 +96,7 @@ public class ProfileActivity extends androidx.appcompat.app.AppCompatActivity {
         String nama = safe(doc.getString("nama"), "Pengguna");
         photoUrl = safe(doc.getString("fotoProfil"), "");
         txtName.setText(nama);
-        txtRole.setText(role.equalsIgnoreCase("editor") ? "Editor • Bronze User" : "Client • Bronze User");
+        txtRole.setText(role.equalsIgnoreCase("editor") ? "Editor Terverifikasi" : "Akun Klien");
 
         boolean isEditor = "editor".equalsIgnoreCase(role);
 
@@ -110,7 +110,16 @@ public class ProfileActivity extends androidx.appcompat.app.AppCompatActivity {
             txtRulesTitle.setText(isEditor ? "Aturan Tarif & Paket Editor" : "Aturan & Panduan Klien");
         }
 
-        ImageLoader.load(imgProfile, photoUrl);
+        if (photoUrl != null && !photoUrl.isEmpty()) {
+            imgProfile.setPadding(0, 0, 0, 0);
+            imgProfile.clearColorFilter();
+            ImageLoader.load(imgProfile, photoUrl);
+        } else {
+            imgProfile.setImageResource(R.drawable.ic_person);
+            imgProfile.setColorFilter(getResources().getColor(R.color.colorPrimary));
+            int p = (int) (14 * getResources().getDisplayMetrics().density + 0.5f);
+            imgProfile.setPadding(p, p, p, p);
+        }
         loadActivityStats();
     }
 
@@ -213,20 +222,20 @@ public class ProfileActivity extends androidx.appcompat.app.AppCompatActivity {
 
     private void showPricingRulesDialog() {
         String message = "Kebijakan & Aturan Tarif Paket Editor KuEditin:\n\n" +
-                "1. Biaya Layanan Platform (Potongan 5%)\n" +
-                "• Setiap transaksi proyek/paket jasa editor yang selesai dikenakan potongan biaya layanan platform sebesar 5%.\n" +
-                "• Pendapatan bersih editor adalah 95% dari total nilai transaksi order.\n\n" +
-                "2. Pencairan Saldo (Withdrawal)\n" +
-                "• Pendapatan bersih dapat ditarik kapan saja melalui Pengaturan -> Penarikan Uang / Saldo ke DANA atau Rekening Bank.\n\n" +
-                "3. Status Editor Pro vs Standar\n" +
-                "• Status 'Editor Pro' dan 'Editor Standar' diverifikasi oleh Admin HRD berdasarkan portofolio & kualitas hasil kerja.\n\n" +
-                "4. Waktu Pengerjaan & Revisi Bebas\n" +
-                "• Waktu pengerjaan & jumlah revisi disepakati fleksibel bersama klien.\n\n" +
-                "5. Rentang Harga Paket\n" +
-                "• Editor Standar: Rp50.000 – Rp300.000 per proyek.\n" +
-                "• Editor Pro: Rp300.000 – Rp2.000.000+ per proyek.\n\n" +
-                "6. Biaya Tambahan & Diskon\n" +
-                "• Editor berhak mendiskusikan biaya kustom tambahan jika proyek memiliki tingkat kesulitan tinggi.";
+                "1. Biaya Layanan Platform (Komisi 10%)\n" +
+                "- Setiap transaksi proyek atau paket jasa editor yang selesai dikenakan biaya layanan platform sebesar 10%.\n" +
+                "- Pendapatan bersih editor adalah 90% dari total nilai transaksi pesanan.\n\n" +
+                "2. Pencairan Saldo (Penarikan Dana)\n" +
+                "- Pendapatan bersih dapat ditarik kapan saja melalui menu Pengaturan ke dompet digital atau rekening bank.\n\n" +
+                "3. Status Verifikasi Editor\n" +
+                "- Status 'Editor Pro' dan 'Editor Standar' diverifikasi oleh tim kurasi HRD berdasarkan portofolio dan kualitas hasil kerja.\n\n" +
+                "4. Waktu Pengerjaan & Ketentuan Revisi\n" +
+                "- Estimasi waktu pengerjaan dan batas jumlah revisi disepakati secara jelas bersama klien pada paket layanan.\n\n" +
+                "5. Panduan Rentang Tarif Paket\n" +
+                "- Editor Standar: Rp50.000 - Rp300.000 per proyek.\n" +
+                "- Editor Pro: Rp300.000 - Rp2.000.000+ per proyek.\n\n" +
+                "6. Penyesuaian Biaya Proyek\n" +
+                "- Editor berhak mendiskusikan penyesuaian biaya tambahan apabila spesifikasi proyek memiliki tingkat kesulitan khusus.";
 
         new AlertDialog.Builder(this)
                 .setTitle("Aturan Tarif & Paket Editor")
@@ -238,13 +247,13 @@ public class ProfileActivity extends androidx.appcompat.app.AppCompatActivity {
     private void showClientRulesDialog() {
         String message = "Panduan & Aturan Penggunaan Klien KuEditin:\n\n" +
                 "1. Pemesanan & Detail Brief\n" +
-                "• Klien memberikan instruksi/brief pesanan secara jelas saat membuat order atau berdiskusi dengan editor.\n\n" +
-                "2. Komunikasi & Chat\n" +
-                "• Diskusi proyek, pengiriman materi, dan instruksi dilakukan secara langsung melalui fitur chat resmi aplikasi KuEditin.\n\n" +
-                "3. Keamanan Transaksi\n" +
-                "• Pembayaran diproses secara aman melalui sistem KuEditin sebelum pengerjaan proyek dimulai.\n\n" +
+                "- Klien wajib memberikan instruksi dan spesifikasi brief pesanan secara jelas saat membuat pesanan atau berdiskusi dengan editor.\n\n" +
+                "2. Komunikasi Resmi\n" +
+                "- Diskusi proyek, pengiriman materi, dan instruksi pengerjaan dilakukan secara langsung melalui fitur pesan resmi di aplikasi KuEditin.\n\n" +
+                "3. Keamanan Transaksi Escrow\n" +
+                "- Pembayaran diproses dan diamankan melalui sistem rekening bersama (Escrow) KuEditin sebelum pengerjaan proyek dimulai.\n\n" +
                 "4. Pengajuan Revisi\n" +
-                "• Pengajuan revisi dilakukan secara fleksibel sesuai kesepakatan bersama editor melalui menu order/revisi.";
+                "- Pengajuan revisi dilakukan sesuai kesepakatan paket bersama editor melalui halaman detail pesanan.";
 
         new AlertDialog.Builder(this)
                 .setTitle("Aturan & Panduan Klien")

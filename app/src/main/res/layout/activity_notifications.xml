@@ -1,124 +1,84 @@
 <?xml version="1.0" encoding="utf-8"?>
-<FrameLayout xmlns:android="http://schemas.android.com/apk/res/android"
-    xmlns:app="http://schemas.android.com/apk/res-auto"
+<LinearLayout xmlns:app="http://schemas.android.com/apk/res-auto" xmlns:android="http://schemas.android.com/apk/res/android"
+    android:orientation="vertical"
+    android:background="@color/colorBackground"
+    android:fitsSystemWindows="true"
     android:layout_width="match_parent"
-    android:layout_height="match_parent"
-    android:background="@color/colorSurface">
-
-    <!-- Dedicated Background Mesh View (Login Style) -->
-    <View
+    android:layout_height="match_parent">
+    <RelativeLayout
+        android:background="@color/colorSurface"
+        android:paddingLeft="16dp"
+        android:paddingRight="16dp"
         android:layout_width="match_parent"
-        android:layout_height="match_parent"
-        android:background="@drawable/bg_mesh_blur" />
-
-    <!-- Subtle Texture Overlay -->
-    <View
-        android:layout_width="match_parent"
-        android:layout_height="match_parent"
-        android:background="@drawable/bg_dot_pattern"
-        android:alpha="0.08" />
-
-    <ScrollView
-        android:layout_width="match_parent"
-        android:layout_height="match_parent"
-        android:clipToPadding="false"
-        android:paddingBottom="60dp"
-        android:scrollbars="none">
-
+        android:layout_height="62dp">
+        <ImageView
+            android:id="@+id/btn_back"
+            android:background="?attr/selectableItemBackgroundBorderless"
+            android:padding="10dp"
+            android:focusable="true"
+            android:clickable="true"
+            android:layout_width="40dp"
+            android:layout_height="40dp"
+            android:src="@drawable/ic_back_ios"
+            android:layout_centerVertical="true"
+            android:contentDescription="Kembali"
+            android:layout_alignParentStart="true"
+            app:tint="@color/textPrimary" />
         <LinearLayout
-            android:layout_width="match_parent"
+            android:gravity="center"
+            android:orientation="vertical"
+            android:layout_width="wrap_content"
             android:layout_height="wrap_content"
-            android:orientation="vertical">
-
-            <!-- Premium Gradient Header Banner -->
-            <FrameLayout
-                android:layout_width="match_parent"
-                android:layout_height="220dp"
-                android:background="@drawable/bg_home_header"
-                android:clipChildren="false">
-
-                <!-- Decorative Background Glow Circle -->
-                <View
-                    android:layout_width="170dp"
-                    android:layout_height="170dp"
-                    android:layout_gravity="top|end"
-                    android:layout_marginTop="-40dp"
-                    android:layout_marginRight="-40dp"
-                    android:alpha="0.15"
-                    android:background="@drawable/circle_blue_soft" />
-
-                <LinearLayout
-                    android:layout_width="match_parent"
-                    android:layout_height="wrap_content"
-                    android:orientation="vertical"
-                    android:paddingLeft="20dp"
-                    android:paddingRight="20dp"
-                    android:paddingTop="48dp">
-
-                    <RelativeLayout
-                        android:layout_width="match_parent"
-                        android:layout_height="44dp">
-
-                        <ImageView
-                            android:id="@+id/btn_back"
-                            android:layout_width="40dp"
-                            android:layout_height="40dp"
-                            android:layout_alignParentStart="true"
-                            android:layout_centerVertical="true"
-                            android:background="@drawable/circle_white_elevated"
-                            android:clickable="true"
-                            android:focusable="true"
-                            android:padding="10dp"
-                            android:src="@drawable/ic_back_ios"
-                            app:tint="@color/colorPrimary" />
-
-                        <TextView
-                            android:id="@+id/txt_notification_count"
-                            android:layout_width="wrap_content"
-                            android:layout_height="wrap_content"
-                            android:layout_alignParentEnd="true"
-                            android:layout_centerVertical="true"
-                            android:background="@drawable/bg_badge_skill"
-                            android:paddingLeft="12dp"
-                            android:paddingRight="12dp"
-                            android:paddingTop="5dp"
-                            android:paddingBottom="5dp"
-                            android:text="0 Notifikasi"
-                            android:textColor="#5D63FF"
-                            android:textSize="11sp"
-                            android:textStyle="bold" />
-                    </RelativeLayout>
-
-                    <TextView
-                        android:layout_width="match_parent"
-                        android:layout_height="wrap_content"
-                        android:layout_marginTop="14dp"
-                        android:text="Notifikasi &amp; Aktivitas"
-                        android:textColor="@color/white"
-                        android:textSize="26sp"
-                        android:textStyle="bold" />
-
-                    <TextView
-                        android:layout_width="match_parent"
-                        android:layout_height="wrap_content"
-                        android:layout_marginTop="4dp"
-                        android:text="Update aktivitas order, status proyek, dan transaksi real-time"
-                        android:textColor="#DBEAFE"
-                        android:textSize="13sp" />
-                </LinearLayout>
-            </FrameLayout>
-
-            <!-- Notification Items Container -->
-            <LinearLayout
-                android:id="@+id/notification_container"
-                android:layout_width="match_parent"
+            android:layout_centerInParent="true">
+            <TextView
+                android:textSize="17sp"
+                android:textStyle="bold"
+                android:textColor="@color/textPrimary"
+                android:layout_width="wrap_content"
                 android:layout_height="wrap_content"
-                android:layout_marginLeft="20dp"
-                android:layout_marginRight="20dp"
-                android:layout_marginTop="-30dp"
-                android:orientation="vertical"
-                android:paddingBottom="40dp" />
-
+                android:text="Notifikasi" />
+            <TextView
+                android:textSize="11sp"
+                android:textColor="@color/textMuted"
+                android:layout_width="wrap_content"
+                android:layout_height="wrap_content"
+                android:layout_marginTop="1dp"
+                android:text="Aktivitas Pesanan &amp; Escrow" />
         </LinearLayout>
+        <TextView
+            android:textSize="11sp"
+            android:textStyle="bold"
+            android:textColor="@color/colorPrimary"
+            android:id="@+id/txt_notification_count"
+            android:background="@drawable/bg_badge_escrow"
+            android:paddingLeft="10dp"
+            android:paddingTop="5dp"
+            android:paddingRight="10dp"
+            android:paddingBottom="5dp"
+            android:layout_width="wrap_content"
+            android:layout_height="wrap_content"
+            android:text="0 Notifikasi"
+            android:layout_centerVertical="true"
+            android:layout_alignParentEnd="true" />
+    </RelativeLayout>
+    <View
+        android:background="@color/borderLight"
+        android:layout_width="match_parent"
+        android:layout_height="1dp" />
+    <ScrollView
+        android:paddingBottom="40dp"
+        android:scrollbars="none"
+        android:clipToPadding="false"
+        android:layout_width="match_parent"
+        android:layout_height="0dp"
+        android:layout_weight="1">
+        <LinearLayout
+            android:orientation="vertical"
+            android:id="@+id/notification_container"
+            android:paddingLeft="18dp"
+            android:paddingTop="16dp"
+            android:paddingRight="18dp"
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content" />
     </ScrollView>
-</FrameLayout>
+</LinearLayout>

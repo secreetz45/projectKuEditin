@@ -2,6 +2,6 @@
 <set xmlns:android="http://schemas.android.com/apk/res/android"
     android:fillAfter="true">
     <translate
-        android:duration="300"
-        android:interpolator="@android:anim/accelerate_decelerate_interpolator" />
+        android:interpolator="@android:anim/accelerate_decelerate_interpolator"
+        android:duration="300" />
 </set>

@@ -3,11 +3,10 @@
     android:color="#33FFFFFF">
     <item>
         <shape>
-            <gradient
-                android:angle="0"
-                android:endColor="@color/colorPrimaryDark"
-                android:startColor="@color/colorPrimary" />
-            <corners android:radius="14dp" />
+            <solid
+                android:color="@color/colorCta" />
+            <corners
+                android:radius="10dp" />
         </shape>
     </item>
 </ripple>

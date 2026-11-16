@@ -1,268 +1,273 @@
 <?xml version="1.0" encoding="utf-8"?>
-<LinearLayout xmlns:android="http://schemas.android.com/apk/res/android"
-    xmlns:app="http://schemas.android.com/apk/res-auto"
+<LinearLayout xmlns:app="http://schemas.android.com/apk/res-auto" xmlns:android="http://schemas.android.com/apk/res/android"
+    android:orientation="vertical"
+    android:background="@color/colorSurface"
+    android:fitsSystemWindows="true"
     android:layout_width="match_parent"
-    android:layout_height="match_parent"
-    android:background="@drawable/bg_mesh_blur"
-    android:orientation="vertical">
-
-    <!-- Header (White Compact Style) -->
-    <LinearLayout
+    android:layout_height="match_parent">
+    <RelativeLayout
+        android:paddingLeft="12dp"
+        android:paddingRight="16dp"
         android:layout_width="match_parent"
-        android:layout_height="wrap_content"
-        android:background="@color/cardSurface"
-        android:elevation="6dp"
-        android:gravity="center_vertical"
-        android:orientation="horizontal"
-        android:paddingBottom="16dp"
-        android:paddingLeft="18dp"
-        android:paddingRight="18dp"
-        android:paddingTop="52dp">
-
+        android:layout_height="56dp">
         <ImageView
             android:id="@+id/btn_back"
+            android:background="?attr/selectableItemBackgroundBorderless"
+            android:padding="9dp"
+            android:focusable="true"
+            android:clickable="true"
             android:layout_width="40dp"
             android:layout_height="40dp"
-            android:background="?attr/selectableItemBackgroundBorderless"
-            android:padding="8dp"
             android:src="@drawable/ic_back_ios"
-            app:tint="@color/colorPrimary" />
-
+            android:layout_centerVertical="true"
+            android:layout_alignParentStart="true"
+            app:tint="@color/textPrimary" />
         <TextView
+            android:textSize="17sp"
+            android:textStyle="bold"
+            android:textColor="@color/textPrimary"
             android:layout_width="wrap_content"
             android:layout_height="wrap_content"
-            android:layout_marginLeft="14dp"
-            android:text="Buat Akun Klien"
-            android:textColor="@color/textPrimary"
-            android:textSize="20sp"
-            android:textStyle="bold" />
-    </LinearLayout>
-
-    <ScrollView
+            android:text="Pendaftaran Klien"
+            android:layout_centerInParent="true" />
+    </RelativeLayout>
+    <View
+        android:background="@color/borderLight"
         android:layout_width="match_parent"
-        android:layout_height="match_parent"
+        android:layout_height="1dp" />
+    <ScrollView
+        android:scrollbars="none"
+        android:layout_width="match_parent"
+        android:layout_height="0dp"
         android:fillViewport="true"
-        android:scrollbars="none">
-
+        android:layout_weight="1">
         <LinearLayout
-            android:layout_width="match_parent"
-            android:layout_height="wrap_content"
             android:orientation="vertical"
-            android:padding="16dp"
-            android:clipChildren="false"
-            android:clipToPadding="false">
-
-            <!-- Registration Card (Wider with 16dp margins) -->
-            <com.google.android.material.card.MaterialCardView
-                android:id="@+id/form_card"
+            android:paddingLeft="24dp"
+            android:paddingTop="28dp"
+            android:paddingRight="24dp"
+            android:paddingBottom="40dp"
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content">
+            <TextView
+                android:textSize="22sp"
+                android:textStyle="bold"
+                android:textColor="@color/textPrimary"
                 android:layout_width="match_parent"
                 android:layout_height="wrap_content"
-                android:layout_marginLeft="4dp"
-                android:layout_marginRight="4dp"
-                android:layout_marginTop="16dp"
-                app:cardCornerRadius="32dp"
-                app:cardElevation="10dp"
-                app:cardMaxElevation="18dp"
-                android:translationZ="6dp"
-                app:cardBackgroundColor="@color/cardSurface"
-                app:strokeWidth="0dp"
-                app:cardPreventCornerOverlap="false"
-                android:outlineAmbientShadowColor="#1A000000"
-                android:outlineSpotShadowColor="#1A000000"
-                android:clipChildren="false"
-                android:clipToPadding="false">
-
-                <LinearLayout
-                    android:layout_width="match_parent"
-                    android:layout_height="wrap_content"
-                    android:orientation="vertical"
-                    android:padding="32dp">
-
+                android:text="Buat Akun Klien" />
+            <TextView
+                android:textSize="14sp"
+                android:textColor="@color/textSecondary"
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:layout_marginTop="6dp"
+                android:text="Daftar untuk mulai memesan jasa video editing dan multimedia secara aman"
+                android:lineSpacingExtra="2dp" />
+            <LinearLayout
+                android:gravity="center"
+                android:orientation="vertical"
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:layout_marginTop="20dp"
+                android:layout_marginBottom="16dp">
+                <FrameLayout
+                    android:id="@+id/profile_picker"
+                    android:layout_width="84dp"
+                    android:layout_height="84dp">
+                    <com.example.mediamatch.CircleImageView
+                        android:id="@+id/profile_image"
+                        android:layout_width="match_parent"
+                        android:layout_height="match_parent"
+                        android:scaleType="centerCrop" />
                     <ImageView
-                        android:layout_width="180dp"
-                        android:layout_height="48dp"
-                        android:layout_gravity="center_horizontal"
-                        android:layout_marginBottom="24dp"
-                        android:scaleType="fitCenter"
-                        android:src="@drawable/logo_brand_kueditin" />
-
-                    <TextView
+                        android:id="@+id/profile_icon"
+                        android:background="@drawable/circle_soft"
+                        android:padding="20dp"
                         android:layout_width="match_parent"
-                        android:layout_height="wrap_content"
-                        android:text="Identitas Pribadi"
-                        android:textColor="@color/textPrimary"
-                        android:textSize="22sp"
-                        android:textStyle="bold" />
-
-                    <TextView
-                        android:layout_width="match_parent"
-                        android:layout_height="wrap_content"
-                        android:layout_marginTop="4dp"
-                        android:text="Langkah awal untuk menemukan editor terbaik"
-                        android:textColor="@color/textSecondary"
-                        android:textSize="14sp" />
-
-                    <FrameLayout
-                        android:id="@+id/profile_picker"
-                        android:layout_width="96dp"
-                        android:layout_height="96dp"
-                        android:layout_gravity="center_horizontal"
-                        android:layout_marginTop="32dp"
-                        android:layout_marginBottom="32dp">
-
-                        <com.example.mediamatch.CircleImageView
-                            android:id="@+id/profile_image"
-                            android:layout_width="match_parent"
-                            android:layout_height="match_parent"
-                            android:scaleType="centerCrop" />
-
-                        <ImageView
-                            android:id="@+id/profile_icon"
-                            android:layout_width="match_parent"
-                            android:layout_height="match_parent"
-                            android:background="@drawable/circle_soft"
-                            android:padding="24dp"
-                            android:scaleType="centerInside"
-                            android:src="@drawable/ic_nav_profile"
-                            app:tint="@color/colorPrimary" />
-
-                        <TextView
-                            android:layout_width="30dp"
-                            android:layout_height="30dp"
-                            android:layout_gravity="right|bottom"
-                            android:background="@drawable/circle_blue"
-                            android:gravity="center"
-                            android:text="+"
-                            android:textColor="@color/white"
-                            android:textSize="20sp"
-                            android:textStyle="bold" />
-                    </FrameLayout>
-
-                    <EditText
-                        android:id="@+id/full_name"
-                        android:layout_width="match_parent"
-                        android:layout_height="58dp"
-                        android:background="@drawable/bg_input"
-                        android:hint="Nama Lengkap"
-                        android:inputType="textPersonName"
-                        android:paddingLeft="20dp"
-                        android:textColor="@color/textPrimary"
-                        android:textSize="15sp" />
-
-                    <EditText
-                        android:id="@+id/email"
-                        android:layout_width="match_parent"
-                        android:layout_height="58dp"
-                        android:layout_marginTop="16dp"
-                        android:background="@drawable/bg_input"
-                        android:hint="Email"
-                        android:inputType="textEmailAddress"
-                        android:paddingLeft="20dp"
-                        android:textColor="@color/textPrimary"
-                        android:textSize="15sp" />
-
-                    <EditText
-                        android:id="@+id/phone"
-                        android:layout_width="match_parent"
-                        android:layout_height="58dp"
-                        android:layout_marginTop="16dp"
-                        android:background="@drawable/bg_input"
-                        android:hint="Nomor WhatsApp (Opsional)"
-                        android:inputType="phone"
-                        android:paddingLeft="20dp"
-                        android:textColor="@color/textPrimary"
-                        android:textSize="15sp" />
-
-                    <EditText
-                        android:id="@+id/password"
-                        android:layout_width="match_parent"
-                        android:layout_height="58dp"
-                        android:layout_marginTop="16dp"
-                        android:background="@drawable/bg_input"
-                        android:hint="Password"
-                        android:inputType="textPassword"
-                        android:paddingLeft="20dp"
-                        android:textColor="@color/textPrimary"
-                        android:textSize="15sp" />
-
-                    <EditText
-                        android:id="@+id/confirm_password"
-                        android:layout_width="match_parent"
-                        android:layout_height="58dp"
-                        android:layout_marginTop="16dp"
-                        android:background="@drawable/bg_input"
-                        android:hint="Konfirmasi Password"
-                        android:inputType="textPassword"
-                        android:paddingLeft="20dp"
-                        android:textColor="@color/textPrimary"
-                        android:textSize="15sp" />
-
-                    <LinearLayout
-                        android:layout_width="match_parent"
-                        android:layout_height="wrap_content"
-                        android:layout_marginTop="28dp"
-                        android:gravity="center_vertical"
-                        android:orientation="horizontal">
-
-                        <CheckBox
-                            android:id="@+id/agree"
-                            android:layout_width="wrap_content"
-                            android:layout_height="wrap_content" />
-
-                        <TextView
-                            android:layout_width="wrap_content"
-                            android:layout_height="wrap_content"
-                            android:text="@string/agree_text"
-                            android:textColor="#000000"
-                            android:textSize="14sp" />
-
-                        <TextView
-                            android:id="@+id/txt_terms"
-                            android:layout_width="wrap_content"
-                            android:layout_height="wrap_content"
-                            android:layout_marginLeft="6dp"
-                            android:text="@string/terms_link"
-                            android:textColor="@color/colorPrimary"
-                            android:textSize="14sp"
-                            android:textStyle="bold" />
-                    </LinearLayout>
-
-                    <!-- Premium Register Button with Ultra-Smooth MD3 Shadow -->
-                    <com.google.android.material.card.MaterialCardView
-                        android:id="@+id/btn_register_container"
-                        android:layout_width="match_parent"
-                        android:layout_height="60dp"
-                        android:layout_marginTop="32dp"
-                        android:layout_marginBottom="16dp"
-                        app:cardCornerRadius="30dp"
-                        app:cardElevation="8dp"
-                        app:cardMaxElevation="12dp"
-                        android:translationZ="4dp"
-                        app:cardBackgroundColor="@color/colorPrimary"
-                        app:strokeWidth="0dp"
-                        app:cardPreventCornerOverlap="false"
-                        android:outlineAmbientShadowColor="@color/colorPrimary"
-                        android:outlineSpotShadowColor="@color/colorPrimary"
-                        android:clipChildren="false"
-                        android:clipToPadding="false">
-
-                        <TextView
-                            android:id="@+id/btn_register"
-                            android:layout_width="match_parent"
-                            android:layout_height="match_parent"
-                            android:background="?attr/selectableItemBackground"
-                            android:clickable="true"
-                            android:focusable="true"
-                            android:gravity="center"
-                            android:letterSpacing="0.05"
-                            android:text="DAFTAR &amp; LANJUT"
-                            android:textColor="@color/white"
-                            android:textSize="16sp"
-                            android:textStyle="bold" />
-                    </com.google.android.material.card.MaterialCardView>
-                </LinearLayout>
-            </com.google.android.material.card.MaterialCardView>
-
+                        android:layout_height="match_parent"
+                        android:src="@drawable/ic_nav_profile"
+                        android:scaleType="centerInside"
+                        app:tint="@color/colorPrimary" />
+                    <ImageView
+                        android:layout_gravity="right|bottom"
+                        android:background="@drawable/circle_blue"
+                        android:padding="6dp"
+                        android:layout_width="26dp"
+                        android:layout_height="26dp"
+                        android:src="@drawable/ic_camera_badge"
+                        app:tint="@color/white" />
+                </FrameLayout>
+                <TextView
+                    android:textSize="12sp"
+                    android:textColor="@color/textMuted"
+                    android:layout_width="wrap_content"
+                    android:layout_height="wrap_content"
+                    android:layout_marginTop="6dp"
+                    android:text="Foto Profil (Opsional)" />
+            </LinearLayout>
+            <TextView
+                android:textSize="13sp"
+                android:textStyle="bold"
+                android:textColor="@color/textPrimary"
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:text="Nama Lengkap *" />
+            <EditText
+                android:textSize="14sp"
+                android:textColor="@color/textPrimary"
+                android:textColorHint="@color/textMuted"
+                android:id="@+id/full_name"
+                android:background="@drawable/bg_input"
+                android:paddingLeft="14dp"
+                android:paddingRight="14dp"
+                android:layout_width="match_parent"
+                android:layout_height="50dp"
+                android:layout_marginTop="6dp"
+                android:hint="Nama lengkap Anda"
+                android:drawablePadding="12dp"
+                android:inputType="text|textEmailAddress"
+                android:drawableStart="@drawable/ic_person"
+                android:drawableTint="@color/textMuted" />
+            <TextView
+                android:textSize="13sp"
+                android:textStyle="bold"
+                android:textColor="@color/textPrimary"
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:layout_marginTop="16dp"
+                android:text="Alamat Email *" />
+            <EditText
+                android:textSize="14sp"
+                android:textColor="@color/textPrimary"
+                android:textColorHint="@color/textMuted"
+                android:id="@+id/email"
+                android:background="@drawable/bg_input"
+                android:paddingLeft="14dp"
+                android:paddingRight="14dp"
+                android:layout_width="match_parent"
+                android:layout_height="50dp"
+                android:layout_marginTop="6dp"
+                android:hint="nama@email.com"
+                android:drawablePadding="12dp"
+                android:inputType="textEmailAddress"
+                android:drawableStart="@drawable/ic_email"
+                android:drawableTint="@color/textMuted" />
+            <TextView
+                android:textSize="13sp"
+                android:textStyle="bold"
+                android:textColor="@color/textPrimary"
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:layout_marginTop="16dp"
+                android:text="Nomor WhatsApp *" />
+            <EditText
+                android:textSize="14sp"
+                android:textColor="@color/textPrimary"
+                android:textColorHint="@color/textMuted"
+                android:id="@+id/phone"
+                android:background="@drawable/bg_input"
+                android:paddingLeft="14dp"
+                android:paddingRight="14dp"
+                android:layout_width="match_parent"
+                android:layout_height="50dp"
+                android:layout_marginTop="6dp"
+                android:hint="Contoh: 081234567890"
+                android:drawablePadding="12dp"
+                android:inputType="phone"
+                android:drawableStart="@drawable/ic_phone"
+                android:drawableTint="@color/textMuted" />
+            <TextView
+                android:textSize="13sp"
+                android:textStyle="bold"
+                android:textColor="@color/textPrimary"
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:layout_marginTop="16dp"
+                android:text="Kata Sandi *" />
+            <EditText
+                android:textSize="14sp"
+                android:textColor="@color/textPrimary"
+                android:textColorHint="@color/textMuted"
+                android:id="@+id/password"
+                android:background="@drawable/bg_input"
+                android:paddingLeft="14dp"
+                android:paddingRight="14dp"
+                android:layout_width="match_parent"
+                android:layout_height="50dp"
+                android:layout_marginTop="6dp"
+                android:hint="Minimal 6 karakter"
+                android:drawablePadding="12dp"
+                android:inputType="textPassword"
+                android:drawableStart="@drawable/ic_lock"
+                android:drawableTint="@color/textMuted" />
+            <TextView
+                android:textSize="13sp"
+                android:textStyle="bold"
+                android:textColor="@color/textPrimary"
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:layout_marginTop="16dp"
+                android:text="Konfirmasi Kata Sandi *" />
+            <EditText
+                android:textSize="14sp"
+                android:textColor="@color/textPrimary"
+                android:textColorHint="@color/textMuted"
+                android:id="@+id/confirm_password"
+                android:background="@drawable/bg_input"
+                android:paddingLeft="14dp"
+                android:paddingRight="14dp"
+                android:layout_width="match_parent"
+                android:layout_height="50dp"
+                android:layout_marginTop="6dp"
+                android:hint="Ulangi kata sandi"
+                android:drawablePadding="12dp"
+                android:inputType="textPassword"
+                android:drawableStart="@drawable/ic_lock"
+                android:drawableTint="@color/textMuted" />
+            <LinearLayout
+                android:gravity="center_vertical"
+                android:orientation="horizontal"
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:layout_marginTop="20dp">
+                <CheckBox
+                    android:id="@+id/agree"
+                    android:layout_width="wrap_content"
+                    android:layout_height="wrap_content" />
+                <TextView
+                    android:textSize="13sp"
+                    android:textColor="@color/textPrimary"
+                    android:layout_width="wrap_content"
+                    android:layout_height="wrap_content"
+                    android:text="Saya menyetujui " />
+                <TextView
+                    android:textSize="13sp"
+                    android:textStyle="bold"
+                    android:textColor="@color/colorPrimary"
+                    android:id="@+id/txt_terms"
+                    android:padding="4dp"
+                    android:layout_width="wrap_content"
+                    android:layout_height="wrap_content"
+                    android:text="Syarat &amp; Ketentuan" />
+            </LinearLayout>
+            <FrameLayout
+                android:id="@+id/btn_register"
+                android:background="@drawable/bg_btn"
+                android:focusable="true"
+                android:clickable="true"
+                android:layout_width="match_parent"
+                android:layout_height="50dp"
+                android:layout_marginTop="28dp">
+                <TextView
+                    android:textSize="15sp"
+                    android:textStyle="bold"
+                    android:textColor="@color/white"
+                    android:layout_gravity="center"
+                    android:layout_width="wrap_content"
+                    android:layout_height="wrap_content"
+                    android:text="Daftar Sekarang" />
+            </FrameLayout>
         </LinearLayout>
     </ScrollView>
 </LinearLayout>

@@ -34,6 +34,8 @@ import com.google.android.gms.auth.api.signin.GoogleSignInAccount;
 import com.google.android.gms.auth.api.signin.GoogleSignInClient;
 import com.google.android.gms.auth.api.signin.GoogleSignInOptions;
 import com.google.android.gms.common.api.ApiException;
+import com.google.android.material.bottomsheet.BottomSheetBehavior;
+import com.google.android.material.bottomsheet.BottomSheetDialog;
 import com.google.firebase.auth.AuthCredential;
 import com.google.firebase.auth.FirebaseAuth;
 import com.google.firebase.auth.FirebaseUser;
@@ -282,7 +284,11 @@ public class MainActivity extends AppCompatActivity {
                 GoogleSignInAccount account = GoogleSignIn.getSignedInAccountFromIntent(data)
                         .getResult(ApiException.class);
                 firebaseAuthWithGoogle(account);
+            } catch (ApiException e) {
+                android.util.Log.e("GoogleSignIn", "Google sign in failed, statusCode=" + e.getStatusCode(), e);
+                Toast.makeText(this, "Login Google gagal: code " + e.getStatusCode() + " (" + e.getMessage() + ")", Toast.LENGTH_LONG).show();
             } catch (Exception e) {
+                android.util.Log.e("GoogleSignIn", "Unexpected sign in failure", e);
                 Toast.makeText(this, "Login Google gagal: " + e.getMessage(), Toast.LENGTH_SHORT).show();
             }
         }
@@ -320,52 +326,65 @@ public class MainActivity extends AppCompatActivity {
     }
 
     private void showChooseRoleDialog(FirebaseUser user) {
-        Dialog dialog = new Dialog(this);
-        dialog.requestWindowFeature(Window.FEATURE_NO_TITLE);
-        dialog.setCancelable(false);
+        if (isFinishing() || isDestroyed()) return;
 
-        LinearLayout root = new LinearLayout(this);
-        root.setOrientation(LinearLayout.VERTICAL);
-        root.setPadding(dp(22), dp(22), dp(22), dp(18));
-        root.setBackground(round("#FFFFFF", 26, 0, "#FFFFFF"));
+        BottomSheetDialog dialog = new BottomSheetDialog(this);
+        dialog.setContentView(R.layout.bottom_sheet_choose_role);
 
-        TextView title = tv("Selamat Datang 👋", 24, "#0F172A", true);
-        root.addView(title);
+        TextView txtEmail = dialog.findViewById(R.id.txt_google_user_email);
+        if (txtEmail != null && user != null) {
+            String identifier = user.getEmail();
+            if (identifier == null || identifier.isEmpty()) {
+                identifier = user.getDisplayName();
+            }
+            if (identifier != null && !identifier.isEmpty()) {
+                txtEmail.setText(identifier);
+            }
+        }
 
-        TextView desc = tv("Login Google berhasil. Pilih bagaimana kamu ingin menggunakan KuEditin.", 14, "#64748B", false);
-        desc.setPadding(0, dp(8), 0, dp(16));
-        root.addView(desc);
+        View cardEditor = dialog.findViewById(R.id.card_role_editor);
+        if (cardEditor != null) {
+            cardEditor.setOnClickListener(v -> {
+                dialog.dismiss();
+                goToGoogleRegistration(user, "editor");
+            });
+        }
 
-        root.addView(roleCard(0, "Saya Editor", "Terima order, kelola progres, dan kirim hasil pekerjaan", "Masuk sebagai Editor", true, () -> {
-            dialog.dismiss();
-            goToGoogleRegistration(user, "editor");
-        }));
+        View cardClient = dialog.findViewById(R.id.card_role_client);
+        if (cardClient != null) {
+            cardClient.setOnClickListener(v -> {
+                dialog.dismiss();
+                goToGoogleRegistration(user, "client");
+            });
+        }
 
-        root.addView(roleCard(0, "Saya Klien", "Cari editor terbaik, pesan jasa, chat, dan pantau progres", "Masuk sebagai Client", false, () -> {
-            dialog.dismiss();
-            goToGoogleRegistration(user, "client");
-        }));
+        View btnClose = dialog.findViewById(R.id.btn_close_sheet);
+        if (btnClose != null) {
+            btnClose.setOnClickListener(v -> dialog.cancel());
+        }
 
-        TextView cancel = tv("Batal", 15, "#64748B", true);
-        cancel.setGravity(Gravity.CENTER);
-        cancel.setPadding(0, dp(10), 0, 0);
-        cancel.setOnClickListener(v -> {
+        View btnCancel = dialog.findViewById(R.id.btn_cancel_role);
+        if (btnCancel != null) {
+            btnCancel.setOnClickListener(v -> dialog.cancel());
+        }
+
+        dialog.setOnCancelListener(d -> {
             getSharedPreferences(PREF_AUTH, MODE_PRIVATE).edit().putBoolean(KEY_MANUAL_LOGOUT, true).apply();
             FirebaseAuth.getInstance().signOut();
             try { googleSignInClient.signOut(); } catch (Exception ignored) {}
-            dialog.dismiss();
         });
-        root.addView(cancel);
 
-        dialog.setContentView(root);
-        if (dialog.getWindow() != null) {
-            dialog.getWindow().setBackgroundDrawableResource(android.R.color.transparent);
-        }
+        dialog.setOnShowListener(d -> {
+            BottomSheetDialog bsd = (BottomSheetDialog) d;
+            FrameLayout bottomSheet = bsd.findViewById(com.google.android.material.R.id.design_bottom_sheet);
+            if (bottomSheet != null) {
+                bottomSheet.setBackgroundResource(android.R.color.transparent);
+                BottomSheetBehavior.from(bottomSheet).setState(BottomSheetBehavior.STATE_EXPANDED);
+                BottomSheetBehavior.from(bottomSheet).setSkipCollapsed(true);
+            }
+        });
+
         dialog.show();
-        Window w = dialog.getWindow();
-        if (w != null) {
-            w.setLayout((int)(getResources().getDisplayMetrics().widthPixels * 0.90f), -2);
-        }
     }
 
     private LinearLayout roleCard(int iconRes, String title, String subtitle, String button, boolean primary, Runnable action) {
@@ -373,7 +392,7 @@ public class MainActivity extends AppCompatActivity {
         card.setOrientation(LinearLayout.HORIZONTAL);
         card.setGravity(Gravity.CENTER_VERTICAL);
         card.setPadding(dp(16), dp(14), dp(16), dp(14));
-        card.setBackground(round(primary ? "#1A73E8" : "#FFFFFF", 22, 1, primary ? "#1A73E8" : "#E2E8F0"));
+        card.setBackground(round(primary ? "#7F1D3A" : "#FFFFFF", 22, 1, primary ? "#7F1D3A" : "#EDE3E7"));
         LinearLayout.LayoutParams cp = new LinearLayout.LayoutParams(-1, -2);
         cp.setMargins(0, 0, 0, dp(12));
         card.setLayoutParams(cp);
@@ -381,7 +400,7 @@ public class MainActivity extends AppCompatActivity {
 
         FrameLayout icContainer = new FrameLayout(this);
         icContainer.setLayoutParams(new LinearLayout.LayoutParams(dp(58), dp(58)));
-        icContainer.setBackground(round(primary ? "#4285F4" : "#EAF4FF", 999, 0, "#FFFFFF"));
+        icContainer.setBackground(round(primary ? "#9F1239" : "#FDF0F3", 999, 0, "#FFFFFF"));
         
         ImageView iv = new ImageView(this);
         iv.setImageResource(iconRes);
@@ -398,11 +417,11 @@ public class MainActivity extends AppCompatActivity {
         LinearLayout.LayoutParams lp = new LinearLayout.LayoutParams(0, -2, 1);
         lp.setMargins(dp(14), 0, 0, 0);
         card.addView(texts, lp);
-        texts.addView(tv(title, 18, primary ? "#FFFFFF" : "#0F172A", true));
-        TextView sub = tv(subtitle, 13, primary ? "#EAF4FF" : "#64748B", false);
+        texts.addView(tv(title, 18, primary ? "#FFFFFF" : "#1C1014", true));
+        TextView sub = tv(subtitle, 13, primary ? "#FCE7EE" : "#755D66", false);
         sub.setPadding(0, dp(3), 0, dp(6));
         texts.addView(sub);
-        texts.addView(tv(button, 13, primary ? "#FFFFFF" : "#1A73E8", true));
+        texts.addView(tv(button, 13, primary ? "#FFFFFF" : "#7F1D3A", true));
         return card;
     }
 

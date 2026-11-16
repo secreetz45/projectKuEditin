@@ -52,22 +52,17 @@ public class EditorHomeActivity extends androidx.appcompat.app.AppCompatActivity
         orderContainer = findViewById(R.id.editor_home_order_container);
         switchWorking = findViewById(R.id.switch_is_working);
 
-        View logoM = findViewById(R.id.logoM);
-        if (logoM != null) {
-            logoM.setOnClickListener(v -> ThemeUtil.toggleTheme(this));
-            if (logoM.getParent() instanceof View) {
-                ((View) logoM.getParent()).setOnClickListener(v -> ThemeUtil.toggleTheme(this));
-            }
-        }
-
-        View btnLogout = findViewById(R.id.btn_logout_editor_home);
-        if (btnLogout != null) {
-            btnLogout.setVisibility(View.GONE);
-        }
-
         View btnOrders = findViewById(R.id.btn_editor_orders);
         if (btnOrders != null) {
             btnOrders.setOnClickListener(v -> {
+                startActivity(new Intent(this, EditorOrdersActivity.class));
+                TransitionUtil.slideRight(this);
+            });
+        }
+
+        View seeOrders = findViewById(R.id.txt_editor_see_orders);
+        if (seeOrders != null) {
+            seeOrders.setOnClickListener(v -> {
                 startActivity(new Intent(this, EditorOrdersActivity.class));
                 TransitionUtil.slideRight(this);
             });
@@ -111,7 +106,7 @@ public class EditorHomeActivity extends androidx.appcompat.app.AppCompatActivity
 
                     String nama = safe(doc.getString("nama"), "Editor");
                     if (welcome != null) {
-                        welcome.setText("Halo, " + nama);
+                        welcome.setText("Selamat Datang, " + nama);
                     }
 
                     Boolean working = doc.getBoolean("isWorking");

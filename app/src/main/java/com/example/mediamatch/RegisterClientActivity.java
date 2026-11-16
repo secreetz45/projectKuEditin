@@ -166,7 +166,7 @@ public class RegisterClientActivity extends AppCompatActivity {
         }
 
         if (agree != null && !agree.isChecked()) {
-            Toast.makeText(this, "Kamu harus menyetujui syarat & ketentuan", Toast.LENGTH_SHORT).show();
+            Toast.makeText(this, "Anda wajib menyetujui Syarat dan Ketentuan", Toast.LENGTH_SHORT).show();
             valid = false;
         }
 

@@ -1,0 +1,494 @@
+<?xml version="1.0" encoding="utf-8"?>
+<LinearLayout xmlns:app="http://schemas.android.com/apk/res-auto" xmlns:android="http://schemas.android.com/apk/res/android"
+    android:orientation="vertical"
+    android:background="@color/colorBackground"
+    android:fitsSystemWindows="true"
+    android:layout_width="match_parent"
+    android:layout_height="match_parent">
+    <RelativeLayout
+        android:background="@color/colorSurface"
+        android:paddingLeft="16dp"
+        android:paddingRight="16dp"
+        android:layout_width="match_parent"
+        android:layout_height="60dp">
+        <ImageView
+            android:id="@+id/btn_back_filter"
+            android:background="?attr/selectableItemBackgroundBorderless"
+            android:padding="10dp"
+            android:focusable="true"
+            android:clickable="true"
+            android:layout_width="40dp"
+            android:layout_height="40dp"
+            android:src="@drawable/ic_back_ios"
+            android:layout_centerVertical="true"
+            android:contentDescription="Kembali"
+            android:layout_alignParentStart="true"
+            app:tint="@color/textPrimary" />
+        <LinearLayout
+            android:gravity="center"
+            android:orientation="vertical"
+            android:layout_width="wrap_content"
+            android:layout_height="wrap_content"
+            android:layout_centerInParent="true">
+            <TextView
+                android:textSize="17sp"
+                android:textStyle="bold"
+                android:textColor="@color/textPrimary"
+                android:layout_width="wrap_content"
+                android:layout_height="wrap_content"
+                android:text="Filter Pencarian Jasa" />
+            <TextView
+                android:textSize="11sp"
+                android:textColor="@color/textMuted"
+                android:layout_width="wrap_content"
+                android:layout_height="wrap_content"
+                android:layout_marginTop="1dp"
+                android:text="Temukan Editor Sesuai Kebutuhan" />
+        </LinearLayout>
+        <TextView
+            android:textSize="12.5sp"
+            android:textStyle="bold"
+            android:textColor="@color/colorPrimary"
+            android:id="@+id/btn_reset_filter"
+            android:background="@drawable/bg_copy_badge"
+            android:paddingLeft="12dp"
+            android:paddingTop="6dp"
+            android:paddingRight="12dp"
+            android:paddingBottom="6dp"
+            android:focusable="true"
+            android:clickable="true"
+            android:layout_width="wrap_content"
+            android:layout_height="wrap_content"
+            android:text="Reset"
+            android:layout_centerVertical="true"
+            android:layout_alignParentEnd="true" />
+    </RelativeLayout>
+    <View
+        android:background="@color/borderLight"
+        android:layout_width="match_parent"
+        android:layout_height="1dp" />
+    <ScrollView
+        android:paddingBottom="24dp"
+        android:scrollbars="none"
+        android:clipToPadding="false"
+        android:layout_width="match_parent"
+        android:layout_height="0dp"
+        android:layout_weight="1">
+        <LinearLayout
+            android:orientation="vertical"
+            android:paddingLeft="18dp"
+            android:paddingTop="16dp"
+            android:paddingRight="18dp"
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content">
+            <LinearLayout
+                android:orientation="vertical"
+                android:background="@drawable/bg_payment_card"
+                android:padding="16dp"
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content">
+                <RelativeLayout
+                    android:layout_width="match_parent"
+                    android:layout_height="wrap_content">
+                    <LinearLayout
+                        android:gravity="center_vertical"
+                        android:orientation="horizontal"
+                        android:layout_width="wrap_content"
+                        android:layout_height="wrap_content"
+                        android:layout_alignParentStart="true">
+                        <ImageView
+                            android:layout_width="16dp"
+                            android:layout_height="16dp"
+                            android:src="@drawable/ic_wallet_outline"
+                            app:tint="@color/colorPrimary" />
+                        <TextView
+                            android:textSize="14.5sp"
+                            android:textStyle="bold"
+                            android:textColor="@color/textPrimary"
+                            android:layout_width="wrap_content"
+                            android:layout_height="wrap_content"
+                            android:text="Rentang Tarif &amp; Budget"
+                            android:layout_marginStart="8dp" />
+                    </LinearLayout>
+                </RelativeLayout>
+                <TextView
+                    android:textSize="11.5sp"
+                    android:textColor="@color/textMuted"
+                    android:layout_width="wrap_content"
+                    android:layout_height="wrap_content"
+                    android:layout_marginTop="3dp"
+                    android:text="Pilih kisaran budget per paket pengerjaan video" />
+                <HorizontalScrollView
+                    android:scrollbars="none"
+                    android:layout_width="match_parent"
+                    android:layout_height="wrap_content"
+                    android:layout_marginTop="12dp">
+                    <LinearLayout
+                        android:orientation="horizontal"
+                        android:layout_width="wrap_content"
+                        android:layout_height="wrap_content">
+                        <TextView
+                            android:textSize="12.5sp"
+                            android:textStyle="bold"
+                            android:textColor="@color/colorPrimary"
+                            android:gravity="center"
+                            android:id="@+id/f_price_all"
+                            android:background="@drawable/bg_chip_selected"
+                            android:paddingLeft="16dp"
+                            android:paddingRight="16dp"
+                            android:focusable="true"
+                            android:clickable="true"
+                            android:layout_width="wrap_content"
+                            android:layout_height="40dp"
+                            android:text="Semua Harga"
+                            android:layout_marginEnd="8dp" />
+                        <TextView
+                            android:textSize="12.5sp"
+                            android:textColor="@color/textMuted"
+                            android:gravity="center"
+                            android:id="@+id/f_price_50k"
+                            android:background="@drawable/bg_chip"
+                            android:paddingLeft="16dp"
+                            android:paddingRight="16dp"
+                            android:focusable="true"
+                            android:clickable="true"
+                            android:layout_width="wrap_content"
+                            android:layout_height="40dp"
+                            android:text="&lt; Rp50K"
+                            android:layout_marginEnd="8dp" />
+                        <TextView
+                            android:textSize="12.5sp"
+                            android:textColor="@color/textMuted"
+                            android:gravity="center"
+                            android:id="@+id/f_price_100k"
+                            android:background="@drawable/bg_chip"
+                            android:paddingLeft="16dp"
+                            android:paddingRight="16dp"
+                            android:focusable="true"
+                            android:clickable="true"
+                            android:layout_width="wrap_content"
+                            android:layout_height="40dp"
+                            android:text="Rp50K - Rp100K"
+                            android:layout_marginEnd="8dp" />
+                        <TextView
+                            android:textSize="12.5sp"
+                            android:textColor="@color/textMuted"
+                            android:gravity="center"
+                            android:id="@+id/f_price_200k"
+                            android:background="@drawable/bg_chip"
+                            android:paddingLeft="16dp"
+                            android:paddingRight="16dp"
+                            android:focusable="true"
+                            android:clickable="true"
+                            android:layout_width="wrap_content"
+                            android:layout_height="40dp"
+                            android:text="&gt; Rp200K" />
+                    </LinearLayout>
+                </HorizontalScrollView>
+            </LinearLayout>
+            <LinearLayout
+                android:orientation="vertical"
+                android:background="@drawable/bg_payment_card"
+                android:padding="16dp"
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:layout_marginTop="14dp">
+                <LinearLayout
+                    android:gravity="center_vertical"
+                    android:orientation="horizontal"
+                    android:layout_width="wrap_content"
+                    android:layout_height="wrap_content">
+                    <ImageView
+                        android:layout_width="16dp"
+                        android:layout_height="16dp"
+                        android:src="@drawable/ic_star_filled"
+                        app:tint="@color/star_gold" />
+                    <TextView
+                        android:textSize="14.5sp"
+                        android:textStyle="bold"
+                        android:textColor="@color/textPrimary"
+                        android:layout_width="wrap_content"
+                        android:layout_height="wrap_content"
+                        android:text="Reputasi &amp; Ulasan Editor"
+                        android:layout_marginStart="8dp" />
+                </LinearLayout>
+                <TextView
+                    android:textSize="11.5sp"
+                    android:textColor="@color/textMuted"
+                    android:layout_width="wrap_content"
+                    android:layout_height="wrap_content"
+                    android:layout_marginTop="3dp"
+                    android:text="Filter berdasarkan skor kepuasan ulasan klien sebelumnya" />
+                <HorizontalScrollView
+                    android:scrollbars="none"
+                    android:layout_width="match_parent"
+                    android:layout_height="wrap_content"
+                    android:layout_marginTop="12dp">
+                    <LinearLayout
+                        android:orientation="horizontal"
+                        android:layout_width="wrap_content"
+                        android:layout_height="wrap_content">
+                        <TextView
+                            android:textSize="12.5sp"
+                            android:textStyle="bold"
+                            android:textColor="@color/colorPrimary"
+                            android:gravity="center"
+                            android:id="@+id/f_rating_all"
+                            android:background="@drawable/bg_chip_selected"
+                            android:paddingLeft="16dp"
+                            android:paddingRight="16dp"
+                            android:focusable="true"
+                            android:clickable="true"
+                            android:layout_width="wrap_content"
+                            android:layout_height="40dp"
+                            android:text="Semua Rating"
+                            android:layout_marginEnd="8dp" />
+                        <TextView
+                            android:textSize="12.5sp"
+                            android:textColor="@color/textMuted"
+                            android:gravity="center"
+                            android:id="@+id/f_rating_45"
+                            android:background="@drawable/bg_chip"
+                            android:paddingLeft="16dp"
+                            android:paddingRight="16dp"
+                            android:focusable="true"
+                            android:clickable="true"
+                            android:layout_width="wrap_content"
+                            android:layout_height="40dp"
+                            android:text="Rating 4.5+ (Sangat Bagus)"
+                            android:layout_marginEnd="8dp" />
+                        <TextView
+                            android:textSize="12.5sp"
+                            android:textColor="@color/textMuted"
+                            android:gravity="center"
+                            android:id="@+id/f_rating_40"
+                            android:background="@drawable/bg_chip"
+                            android:paddingLeft="16dp"
+                            android:paddingRight="16dp"
+                            android:focusable="true"
+                            android:clickable="true"
+                            android:layout_width="wrap_content"
+                            android:layout_height="40dp"
+                            android:text="Rating 4.0+"
+                            android:layout_marginEnd="8dp" />
+                        <TextView
+                            android:textSize="12.5sp"
+                            android:textColor="@color/textMuted"
+                            android:gravity="center"
+                            android:id="@+id/f_rating_35"
+                            android:background="@drawable/bg_chip"
+                            android:paddingLeft="16dp"
+                            android:paddingRight="16dp"
+                            android:focusable="true"
+                            android:clickable="true"
+                            android:layout_width="wrap_content"
+                            android:layout_height="40dp"
+                            android:text="Rating 3.5+" />
+                    </LinearLayout>
+                </HorizontalScrollView>
+            </LinearLayout>
+            <LinearLayout
+                android:orientation="vertical"
+                android:background="@drawable/bg_payment_card"
+                android:padding="16dp"
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:layout_marginTop="14dp">
+                <LinearLayout
+                    android:gravity="center_vertical"
+                    android:orientation="horizontal"
+                    android:layout_width="wrap_content"
+                    android:layout_height="wrap_content">
+                    <ImageView
+                        android:layout_width="16dp"
+                        android:layout_height="16dp"
+                        android:src="@drawable/ic_bolt"
+                        app:tint="@color/colorPrimary" />
+                    <TextView
+                        android:textSize="14.5sp"
+                        android:textStyle="bold"
+                        android:textColor="@color/textPrimary"
+                        android:layout_width="wrap_content"
+                        android:layout_height="wrap_content"
+                        android:text="Estimasi Kecepatan Deadline"
+                        android:layout_marginStart="8dp" />
+                </LinearLayout>
+                <TextView
+                    android:textSize="11.5sp"
+                    android:textColor="@color/textMuted"
+                    android:layout_width="wrap_content"
+                    android:layout_height="wrap_content"
+                    android:layout_marginTop="3dp"
+                    android:text="Kebutuhan durasi pengerjaan pesanan video" />
+                <HorizontalScrollView
+                    android:scrollbars="none"
+                    android:layout_width="match_parent"
+                    android:layout_height="wrap_content"
+                    android:layout_marginTop="12dp">
+                    <LinearLayout
+                        android:orientation="horizontal"
+                        android:layout_width="wrap_content"
+                        android:layout_height="wrap_content">
+                        <TextView
+                            android:textSize="12.5sp"
+                            android:textStyle="bold"
+                            android:textColor="@color/colorPrimary"
+                            android:gravity="center"
+                            android:id="@+id/f_deadline_all"
+                            android:background="@drawable/bg_chip_selected"
+                            android:paddingLeft="16dp"
+                            android:paddingRight="16dp"
+                            android:focusable="true"
+                            android:clickable="true"
+                            android:layout_width="wrap_content"
+                            android:layout_height="40dp"
+                            android:text="Semua Durasi"
+                            android:layout_marginEnd="8dp" />
+                        <TextView
+                            android:textSize="12.5sp"
+                            android:textColor="@color/textMuted"
+                            android:gravity="center"
+                            android:id="@+id/f_deadline_1d"
+                            android:background="@drawable/bg_chip"
+                            android:paddingLeft="16dp"
+                            android:paddingRight="16dp"
+                            android:focusable="true"
+                            android:clickable="true"
+                            android:layout_width="wrap_content"
+                            android:layout_height="40dp"
+                            android:text="1 Hari (Ekspres)"
+                            android:layout_marginEnd="8dp" />
+                        <TextView
+                            android:textSize="12.5sp"
+                            android:textColor="@color/textMuted"
+                            android:gravity="center"
+                            android:id="@+id/f_deadline_23d"
+                            android:background="@drawable/bg_chip"
+                            android:paddingLeft="16dp"
+                            android:paddingRight="16dp"
+                            android:focusable="true"
+                            android:clickable="true"
+                            android:layout_width="wrap_content"
+                            android:layout_height="40dp"
+                            android:text="2-3 hari"
+                            android:layout_marginEnd="8dp" />
+                        <TextView
+                            android:textSize="12.5sp"
+                            android:textColor="@color/textMuted"
+                            android:gravity="center"
+                            android:id="@+id/f_deadline_47d"
+                            android:background="@drawable/bg_chip"
+                            android:paddingLeft="16dp"
+                            android:paddingRight="16dp"
+                            android:focusable="true"
+                            android:clickable="true"
+                            android:layout_width="wrap_content"
+                            android:layout_height="40dp"
+                            android:text="4-7 hari" />
+                    </LinearLayout>
+                </HorizontalScrollView>
+            </LinearLayout>
+            <LinearLayout
+                android:orientation="vertical"
+                android:background="@drawable/bg_payment_card"
+                android:padding="16dp"
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:layout_marginTop="14dp">
+                <LinearLayout
+                    android:gravity="center_vertical"
+                    android:orientation="horizontal"
+                    android:layout_width="wrap_content"
+                    android:layout_height="wrap_content">
+                    <ImageView
+                        android:layout_width="16dp"
+                        android:layout_height="16dp"
+                        android:src="@drawable/ic_shield_guard"
+                        app:tint="@color/colorPrimary" />
+                    <TextView
+                        android:textSize="14.5sp"
+                        android:textStyle="bold"
+                        android:textColor="@color/textPrimary"
+                        android:layout_width="wrap_content"
+                        android:layout_height="wrap_content"
+                        android:text="Verifikasi &amp; Keaktifan Editor"
+                        android:layout_marginStart="8dp" />
+                </LinearLayout>
+                <TextView
+                    android:textSize="11.5sp"
+                    android:textColor="@color/textMuted"
+                    android:layout_width="wrap_content"
+                    android:layout_height="wrap_content"
+                    android:layout_marginTop="3dp"
+                    android:text="Prioritaskan editor terverifikasi atau yang sedang aktif online" />
+                <LinearLayout
+                    android:orientation="horizontal"
+                    android:layout_width="match_parent"
+                    android:layout_height="wrap_content"
+                    android:layout_marginTop="12dp">
+                    <TextView
+                        android:textSize="12.5sp"
+                        android:textStyle="bold"
+                        android:textColor="@color/colorPrimary"
+                        android:gravity="center"
+                        android:id="@+id/f_type_all"
+                        android:background="@drawable/bg_chip_selected"
+                        android:focusable="true"
+                        android:clickable="true"
+                        android:layout_width="0dp"
+                        android:layout_height="42dp"
+                        android:text="Semua"
+                        android:layout_weight="1"
+                        android:layout_marginEnd="6dp" />
+                    <TextView
+                        android:textSize="12sp"
+                        android:textColor="@color/textMuted"
+                        android:gravity="center"
+                        android:id="@+id/f_type_verified"
+                        android:background="@drawable/bg_chip"
+                        android:focusable="true"
+                        android:clickable="true"
+                        android:layout_width="0dp"
+                        android:layout_height="42dp"
+                        android:text="Terverifikasi"
+                        android:layout_weight="1.2"
+                        android:layout_marginEnd="6dp" />
+                    <TextView
+                        android:textSize="12.5sp"
+                        android:textColor="@color/textMuted"
+                        android:gravity="center"
+                        android:id="@+id/f_type_online"
+                        android:background="@drawable/bg_chip"
+                        android:focusable="true"
+                        android:clickable="true"
+                        android:layout_width="0dp"
+                        android:layout_height="42dp"
+                        android:text="Online"
+                        android:layout_weight="1" />
+                </LinearLayout>
+            </LinearLayout>
+        </LinearLayout>
+    </ScrollView>
+    <LinearLayout
+        android:background="@color/colorSurface"
+        android:paddingLeft="18dp"
+        android:paddingTop="12dp"
+        android:paddingRight="18dp"
+        android:paddingBottom="16dp"
+        android:layout_width="match_parent"
+        android:layout_height="wrap_content"
+        android:elevation="6dp">
+        <TextView
+            android:textSize="15sp"
+            android:textStyle="bold"
+            android:textColor="@color/white"
+            android:gravity="center"
+            android:id="@+id/btn_apply_filter"
+            android:background="@drawable/bg_btn_pay_confirm"
+            android:focusable="true"
+            android:clickable="true"
+            android:layout_width="match_parent"
+            android:layout_height="52dp"
+            android:text="Terapkan Filter Jasa" />
+    </LinearLayout>
+</LinearLayout>

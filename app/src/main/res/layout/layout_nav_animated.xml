@@ -1,108 +1,126 @@
 <?xml version="1.0" encoding="utf-8"?>
-<FrameLayout xmlns:android="http://schemas.android.com/apk/res/android"
-    xmlns:app="http://schemas.android.com/apk/res-auto"
-    android:layout_width="match_parent"
-    android:layout_height="100dp"
+<FrameLayout xmlns:app="http://schemas.android.com/apk/res-auto"
+    xmlns:android="http://schemas.android.com/apk/res/android"
     android:layout_gravity="bottom"
-    android:elevation="30dp"
-    android:translationZ="20dp"
-    android:clipChildren="false"
-    android:clipToPadding="false"
     android:paddingLeft="16dp"
     android:paddingRight="16dp"
-    android:paddingBottom="16dp">
+    android:paddingBottom="16dp"
+    android:clipChildren="false"
+    android:clipToPadding="false"
+    android:layout_width="match_parent"
+    android:layout_height="96dp"
+    android:translationZ="12dp"
+    android:elevation="20dp">
 
-    <!-- Pill Container -->
+    <!-- Floating Dock Capsule Container -->
     <FrameLayout
-        android:id="@+id/nav_pill_container"
-        android:layout_width="match_parent"
-        android:layout_height="68dp"
         android:layout_gravity="bottom"
+        android:id="@+id/nav_pill_container"
         android:clipChildren="false"
-        android:clipToPadding="false">
+        android:clipToPadding="false"
+        android:layout_width="match_parent"
+        android:layout_height="64dp"
+        android:background="@drawable/bg_nav_pill"
+        android:outlineProvider="background"
+        android:elevation="10dp"
+        android:outlineSpotShadowColor="#26000000"
+        android:outlineAmbientShadowColor="#14000000">
 
+        <!-- Fluid Active Tab Capsule Indicator -->
         <View
-            android:layout_width="match_parent"
-            android:layout_height="match_parent"
-            android:background="@drawable/bg_nav_pill"
-            android:elevation="10dp" />
-
-        <!-- Blue Glass Indicator - Set invisible by default to prevent flicker -->
-        <View
-            android:id="@+id/nav_indicator"
-            android:layout_width="72dp"
-            android:layout_height="48dp"
             android:layout_gravity="center_vertical"
+            android:id="@+id/nav_indicator"
             android:background="@drawable/nav_indicator_glass"
-            android:elevation="12dp"
-            android:visibility="invisible" />
+            android:visibility="invisible"
+            android:layout_width="72dp"
+            android:layout_height="44dp" />
 
+        <!-- Dock Tabs -->
         <LinearLayout
-            android:layout_width="match_parent"
-            android:layout_height="match_parent"
-            android:elevation="14dp"
             android:gravity="center"
-            android:orientation="horizontal">
+            android:orientation="horizontal"
+            android:layout_width="match_parent"
+            android:layout_height="match_parent">
 
             <TextView
+                android:textSize="11sp"
+                android:textStyle="bold"
+                android:textColor="@color/textMuted"
+                android:gravity="center"
                 android:id="@+id/nav_home"
+                android:background="@drawable/ripple_nav_tab"
+                android:paddingTop="10dp"
+                android:paddingBottom="8dp"
+                android:focusable="true"
+                android:clickable="true"
                 android:layout_width="0dp"
                 android:layout_height="match_parent"
-                android:layout_weight="1"
-                android:drawableTop="@drawable/ic_nav_home"
-                android:drawablePadding="-6dp"
-                android:gravity="center"
-                android:paddingTop="16dp"
                 android:text="@string/nav_home"
-                android:textColor="@color/textMuted"
-                android:textSize="11sp"
-                android:textStyle="bold"
-                android:includeFontPadding="false" />
+                android:includeFontPadding="false"
+                android:drawableTop="@drawable/ic_nav_home"
+                android:drawablePadding="2dp"
+                android:layout_weight="1"
+                android:letterSpacing="0.01" />
 
             <TextView
+                android:textSize="11sp"
+                android:textStyle="bold"
+                android:textColor="@color/textMuted"
+                android:gravity="center"
                 android:id="@+id/nav_order"
+                android:background="@drawable/ripple_nav_tab"
+                android:paddingTop="10dp"
+                android:paddingBottom="8dp"
+                android:focusable="true"
+                android:clickable="true"
                 android:layout_width="0dp"
                 android:layout_height="match_parent"
-                android:layout_weight="1"
-                android:drawableTop="@drawable/ic_nav_order"
-                android:drawablePadding="-6dp"
-                android:gravity="center"
-                android:paddingTop="16dp"
                 android:text="@string/nav_order"
-                android:textColor="@color/textMuted"
-                android:textSize="11sp"
-                android:textStyle="bold"
-                android:includeFontPadding="false" />
+                android:includeFontPadding="false"
+                android:drawableTop="@drawable/ic_nav_order"
+                android:drawablePadding="2dp"
+                android:layout_weight="1"
+                android:letterSpacing="0.01" />
 
             <TextView
+                android:textSize="11sp"
+                android:textStyle="bold"
+                android:textColor="@color/textMuted"
+                android:gravity="center"
                 android:id="@+id/nav_chat"
+                android:background="@drawable/ripple_nav_tab"
+                android:paddingTop="10dp"
+                android:paddingBottom="8dp"
+                android:focusable="true"
+                android:clickable="true"
                 android:layout_width="0dp"
                 android:layout_height="match_parent"
-                android:layout_weight="1"
-                android:drawableTop="@drawable/ic_nav_chat"
-                android:drawablePadding="-6dp"
-                android:gravity="center"
-                android:paddingTop="16dp"
                 android:text="@string/nav_chat"
-                android:textColor="@color/textMuted"
-                android:textSize="11sp"
-                android:textStyle="bold"
-                android:includeFontPadding="false" />
+                android:includeFontPadding="false"
+                android:drawableTop="@drawable/ic_nav_chat"
+                android:drawablePadding="2dp"
+                android:layout_weight="1"
+                android:letterSpacing="0.01" />
 
             <TextView
-                android:id="@+id/nav_profile"
-                android:layout_width="0dp"
-                android:layout_height="match_parent"
-                android:layout_weight="1"
-                android:drawableTop="@drawable/ic_nav_profile"
-                android:drawablePadding="-6dp"
-                android:gravity="center"
-                android:paddingTop="16dp"
-                android:text="@string/nav_profile"
-                android:textColor="@color/textMuted"
                 android:textSize="11sp"
                 android:textStyle="bold"
-                android:includeFontPadding="false" />
+                android:textColor="@color/textMuted"
+                android:gravity="center"
+                android:id="@+id/nav_profile"
+                android:background="@drawable/ripple_nav_tab"
+                android:paddingTop="10dp"
+                android:paddingBottom="8dp"
+                android:focusable="true"
+                android:clickable="true"
+                android:layout_width="0dp"
+                android:layout_height="match_parent"
+                android:text="@string/nav_profile"
+                android:includeFontPadding="false"
+                android:drawableTop="@drawable/ic_nav_profile"
+                android:drawablePadding="2dp"
+                android:layout_weight="1"
+                android:letterSpacing="0.01" />
         </LinearLayout>
     </FrameLayout>
 </FrameLayout>

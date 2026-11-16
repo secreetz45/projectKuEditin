@@ -1,31 +1,51 @@
 <?xml version="1.0" encoding="utf-8"?>
 <resources>
-    <!-- Brand Colors (Brightened Violet for Dark Backgrounds) -->
-    <color name="colorPrimary">#818CF8</color>
-    <color name="colorPrimaryDark">#5D63FF</color>
-    <color name="colorPrimaryLight">#1E1B4B</color>
-    <color name="colorSecondary">#A855F7</color>
-    <color name="colorAccent">#A855F7</color>
-
-    <!-- Neutral Palette for Dark Mode (Deep Dark Slate) -->
-    <color name="colorSurface">#0F172A</color>
-    <color name="cardSurface">#1E293B</color>
-    <color name="textPrimary">#F8FAFC</color>
-    <color name="textSecondary">#CBD5E1</color>
-    <color name="textMuted">#94A3B8</color>
-    <color name="borderLight">#334155</color>
-    <color name="borderFocus">#64748B</color>
-
-    <!-- State Colors -->
-    <color name="success">#34D399</color>
-    <color name="error">#F87171</color>
-    <color name="warning">#FBBF24</color>
-
-    <!-- PURE WHITE MUST ALWAYS BE #FFFFFF -->
-    <color name="white">#FFFFFF</color>
-    <color name="icon_background">#1E293B</color>
-    <color name="hint_color">#64748B</color>
-    <color name="colorBrand">#818CF8</color>
-    <color name="bg_soft_blue">#1E1B4B</color>
-    <color name="star_gold">#FBBF24</color>
+    <color name="bg_soft_blue">#FF30121E</color>
+    <color name="borderFocus">#FF734D5D</color>
+    <color name="borderLight">#FF38242D</color>
+    <color name="cardSurface">#FF1F151A</color>
+    <color name="chipPendingBg">#FF332512</color>
+    <color name="chipPendingText">#FFFBBF24</color>
+    <color name="chipSuccessBg">#FF064E3B</color>
+    <color name="chipSuccessText">#FF34D399</color>
+    <color name="colorAccent">#FFF47292</color>
+    <color name="colorBackground">#FF100B0D</color>
+    <color name="colorBrand">#FFF47292</color>
+    <color name="colorCta">#FF9F1239</color>
+    <color name="colorPrimary">#FFF47292</color>
+    <color name="colorPrimaryDark">#FF9F1239</color>
+    <color name="colorPrimaryLight">#FF30121E</color>
+    <color name="colorSecondary">#FFFB7185</color>
+    <color name="colorSurface">#FF150E11</color>
+    <color name="colorSurfaceContainer">#FF291C22</color>
+    <color name="colorSurfaceContainerHigh">#FF38242D</color>
+    <color name="colorSurfaceContainerLow">#FF181114</color>
+    <color name="colorTertiary">#FFFDA4AF</color>
+    <color name="error">#FFF87171</color>
+    <color name="escrowBg">#FF2B131D</color>
+    <color name="escrowText">#FFF47292</color>
+    <color name="hint_color">#FF806671</color>
+    <color name="icon_background">#FF1F151A</color>
+    <color name="keyframe_gold">#FFFBBF24</color>
+    <color name="neon_cyan">#FF38BDF8</color>
+    <color name="neon_cyan_glow">#4D38BDF8</color>
+    <color name="neon_indigo">#FFF47292</color>
+    <color name="neon_purple">#FFF472B6</color>
+    <color name="rec_red">#FFF87171</color>
+    <color name="render_green">#FF34D399</color>
+    <color name="star_gold">#FFFBBF24</color>
+    <color name="studio_border">#FF38222C</color>
+    <color name="studio_border_subtle">#FF291820</color>
+    <color name="studio_card">#FF1E1318</color>
+    <color name="studio_dark_bg">#FF0D080A</color>
+    <color name="studio_surface">#FF160E12</color>
+    <color name="success">#FF34D399</color>
+    <color name="textMuted">#FFB59CA7</color>
+    <color name="textPrimary">#FFFDF8FA</color>
+    <color name="textSecondary">#FFE8DCE1</color>
+    <color name="timecode_bg">#FF080506</color>
+    <color name="track_a1">#FF2DD4BF</color>
+    <color name="track_fx">#FFF472B6</color>
+    <color name="track_v1">#FFF47292</color>
+    <color name="warning">#FFFBBF24</color>
 </resources>

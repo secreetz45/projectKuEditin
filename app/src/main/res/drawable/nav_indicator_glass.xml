@@ -1,8 +1,33 @@
 <?xml version="1.0" encoding="utf-8"?>
-<shape xmlns:android="http://schemas.android.com/apk/res/android">
-    <gradient
-        android:angle="0"
-        android:startColor="#5D63FF"
-        android:endColor="#7334FF" />
-    <corners android:radius="24dp" />
-</shape>
+<layer-list xmlns:android="http://schemas.android.com/apk/res/android">
+    <!-- Soft Accent Shadow under active capsule -->
+    <item
+        android:left="0dp"
+        android:top="2dp"
+        android:right="0dp"
+        android:bottom="0dp">
+        <shape>
+            <corners android:radius="22dp" />
+            <gradient
+                android:startColor="#337F1D3A"
+                android:endColor="#147F1D3A"
+                android:angle="270" />
+        </shape>
+    </item>
+
+    <!-- Vibrant Dual-Tone Saturated Gradient Capsule -->
+    <item
+        android:left="0dp"
+        android:top="0dp"
+        android:right="0dp"
+        android:bottom="2dp">
+        <shape>
+            <corners android:radius="22dp" />
+            <gradient
+                android:angle="135"
+                android:startColor="#FFB91C4B"
+                android:centerColor="#FF9F1239"
+                android:endColor="#FF7F1D3A" />
+        </shape>
+    </item>
+</layer-list>

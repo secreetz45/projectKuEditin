@@ -32,7 +32,7 @@ public class SettingsActivity extends AppCompatActivity {
 
         if (content != null) {
             content.addView(section("Keamanan & Akun"));
-            rowIcon(content, 0, "Keamanan & Ubah Password", "Ganti kata sandi login akun kamu", () -> {
+            rowIcon(content, 0, "Keamanan & Ubah Password", "Ganti kata sandi login akun Anda", () -> {
                 startActivity(new Intent(this, ChangePasswordActivity.class));
                 TransitionUtil.slideRight(this);
             });

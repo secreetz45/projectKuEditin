@@ -35,6 +35,7 @@ public class NotificationsActivity extends Activity {
 
     @Override
     protected void onCreate(Bundle b) {
+        ThemeUtil.applyTheme(this);
         super.onCreate(b);
         setContentView(R.layout.activity_notifications);
 
@@ -152,10 +153,10 @@ public class NotificationsActivity extends Activity {
         String timeStr = new SimpleDateFormat("dd MMM HH:mm", new Locale("id", "ID")).format(updatedAt);
 
         MaterialCardView card = new MaterialCardView(this);
-        card.setCardBackgroundColor(Color.WHITE);
-        card.setRadius(dp(20));
-        card.setCardElevation(dp(3));
-        card.setStrokeColor(Color.parseColor("#F1F5F9"));
+        card.setCardBackgroundColor(getResources().getColor(R.color.cardSurface));
+        card.setRadius(dp(12));
+        card.setCardElevation(dp(0));
+        card.setStrokeColor(getResources().getColor(R.color.borderLight));
         card.setStrokeWidth(dp(1));
         card.setClickable(true);
         card.setFocusable(true);
@@ -181,18 +182,20 @@ public class NotificationsActivity extends Activity {
         statusBadge.setTypeface(null, android.graphics.Typeface.BOLD);
         statusBadge.setPadding(dp(10), dp(4), dp(10), dp(4));
 
+        boolean isNight = (getResources().getConfiguration().uiMode
+                & android.content.res.Configuration.UI_MODE_NIGHT_MASK) == android.content.res.Configuration.UI_MODE_NIGHT_YES;
         String lowerStatus = status.toLowerCase();
         if (lowerStatus.contains("selesai") || lowerStatus.contains("done")) {
-            statusBadge.setTextColor(Color.parseColor("#166534"));
+            statusBadge.setTextColor(Color.parseColor(isNight ? "#86EFAC" : "#166534"));
             statusBadge.setBackgroundResource(R.drawable.bg_badge_online);
         } else if (lowerStatus.contains("batal")) {
-            statusBadge.setTextColor(Color.parseColor("#991B1B"));
+            statusBadge.setTextColor(Color.parseColor(isNight ? "#FCA5A5" : "#991B1B"));
             statusBadge.setBackgroundResource(R.drawable.bg_badge_canceled);
         } else if (lowerStatus.contains("review") || lowerStatus.contains("proses") || lowerStatus.contains("bayar")) {
-            statusBadge.setTextColor(Color.parseColor("#92400E"));
+            statusBadge.setTextColor(Color.parseColor(isNight ? "#FCD34D" : "#92400E"));
             statusBadge.setBackgroundResource(R.drawable.bg_badge_working);
         } else {
-            statusBadge.setTextColor(Color.parseColor("#5D63FF"));
+            statusBadge.setTextColor(getResources().getColor(R.color.colorPrimary));
             statusBadge.setBackgroundResource(R.drawable.bg_badge_pending);
         }
 
@@ -205,14 +208,14 @@ public class NotificationsActivity extends Activity {
 
         TextView timeTv = new TextView(this);
         timeTv.setText(timeStr);
-        timeTv.setTextColor(Color.parseColor("#94A3B8"));
+        timeTv.setTextColor(getResources().getColor(R.color.textMuted));
         timeTv.setTextSize(11);
         topRow.addView(timeTv);
 
         // Title Row
         TextView titleTv = new TextView(this);
         titleTv.setText(isEditor ? "Order dari " + otherName : "Update Order bersama " + otherName);
-        titleTv.setTextColor(Color.parseColor("#0F172A"));
+        titleTv.setTextColor(getResources().getColor(R.color.textPrimary));
         titleTv.setTextSize(15);
         titleTv.setTypeface(null, android.graphics.Typeface.BOLD);
         titleTv.setPadding(0, dp(10), 0, 0);
@@ -221,7 +224,7 @@ public class NotificationsActivity extends Activity {
         // Subtitle Message
         TextView msgTv = new TextView(this);
         msgTv.setText("Proyek \"" + title + "\" berstatus: " + status);
-        msgTv.setTextColor(Color.parseColor("#475569"));
+        msgTv.setTextColor(getResources().getColor(R.color.textSecondary));
         msgTv.setTextSize(13);
         msgTv.setPadding(0, dp(4), 0, 0);
         box.addView(msgTv);
@@ -238,14 +241,15 @@ public class NotificationsActivity extends Activity {
 
     private View createLoadingCard() {
         MaterialCardView card = new MaterialCardView(this);
-        card.setCardBackgroundColor(Color.WHITE);
+        card.setCardBackgroundColor(getResources().getColor(R.color.cardSurface));
         card.setRadius(dp(20));
         card.setCardElevation(dp(2));
-        card.setStrokeColor(Color.parseColor("#F1F5F9"));
+        card.setStrokeColor(getResources().getColor(R.color.borderLight));
+        card.setStrokeWidth(dp(1));
 
         TextView tv = new TextView(this);
-        tv.setText("⏳ Memuat notifikasi real-time...");
-        tv.setTextColor(Color.parseColor("#5D63FF"));
+        tv.setText("Memuat notifikasi...");
+        tv.setTextColor(getResources().getColor(R.color.colorPrimary));
         tv.setTextSize(14);
         tv.setGravity(Gravity.CENTER);
         tv.setPadding(dp(20), dp(30), dp(20), dp(30));
@@ -262,10 +266,11 @@ public class NotificationsActivity extends Activity {
         }
 
         MaterialCardView card = new MaterialCardView(this);
-        card.setCardBackgroundColor(Color.WHITE);
+        card.setCardBackgroundColor(getResources().getColor(R.color.cardSurface));
         card.setRadius(dp(24));
         card.setCardElevation(dp(3));
-        card.setStrokeColor(Color.parseColor("#F1F5F9"));
+        card.setStrokeColor(getResources().getColor(R.color.borderLight));
+        card.setStrokeWidth(dp(1));
 
         LinearLayout box = new LinearLayout(this);
         box.setOrientation(LinearLayout.VERTICAL);
@@ -273,15 +278,17 @@ public class NotificationsActivity extends Activity {
         box.setPadding(dp(24), dp(40), dp(24), dp(40));
         card.addView(box);
 
-        TextView icon = new TextView(this);
-        icon.setText("🔔");
-        icon.setTextSize(36);
-        icon.setGravity(Gravity.CENTER);
+        ImageView icon = new ImageView(this);
+        icon.setImageResource(R.drawable.ic_notification_bell);
+        icon.setColorFilter(Color.parseColor("#94A3B8"));
+        LinearLayout.LayoutParams iconLp = new LinearLayout.LayoutParams(dp(36), dp(36));
+        iconLp.gravity = Gravity.CENTER;
+        icon.setLayoutParams(iconLp);
         box.addView(icon);
 
         TextView titleTv = new TextView(this);
         titleTv.setText(title);
-        titleTv.setTextColor(Color.parseColor("#0F172A"));
+        titleTv.setTextColor(getResources().getColor(R.color.textPrimary));
         titleTv.setTextSize(17);
         titleTv.setTypeface(null, android.graphics.Typeface.BOLD);
         titleTv.setGravity(Gravity.CENTER);
@@ -290,7 +297,7 @@ public class NotificationsActivity extends Activity {
 
         TextView msgTv = new TextView(this);
         msgTv.setText(message);
-        msgTv.setTextColor(Color.parseColor("#64748B"));
+        msgTv.setTextColor(getResources().getColor(R.color.textMuted));
         msgTv.setTextSize(13);
         msgTv.setGravity(Gravity.CENTER);
         msgTv.setPadding(0, dp(6), 0, 0);

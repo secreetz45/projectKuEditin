@@ -134,10 +134,10 @@ public class PresenceUtil {
         long diff = Math.max(0, System.currentTimeMillis() - last);
         long min = diff / 60000;
         if (min < 1) return "Offline";
-        if (min < 60) return "Offline • " + min + " menit lalu";
+        if (min < 60) return "Aktif " + min + " menit lalu";
         long hour = min / 60;
-        if (hour < 24) return "Offline • " + hour + " jam lalu";
+        if (hour < 24) return "Aktif " + hour + " jam lalu";
         long day = hour / 24;
-        return "Offline • " + day + " hari lalu";
+        return "Aktif " + day + " hari lalu";
     }
 }

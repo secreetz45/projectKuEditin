@@ -1,251 +1,666 @@
 <?xml version="1.0" encoding="utf-8"?>
-<FrameLayout xmlns:android="http://schemas.android.com/apk/res/android"
-    xmlns:app="http://schemas.android.com/apk/res-auto"
+<LinearLayout xmlns:app="http://schemas.android.com/apk/res-auto" xmlns:android="http://schemas.android.com/apk/res/android"
+    android:orientation="vertical"
+    android:background="@color/colorBackground"
+    android:fitsSystemWindows="true"
     android:layout_width="match_parent"
-    android:layout_height="match_parent"
-    android:background="@color/colorSurface">
-
-    <!-- Dedicated Background Mesh View (Login Style) -->
-    <View
+    android:layout_height="match_parent">
+    <RelativeLayout
+        android:background="@color/colorSurface"
+        android:paddingLeft="16dp"
+        android:paddingRight="16dp"
         android:layout_width="match_parent"
-        android:layout_height="match_parent"
-        android:background="@drawable/bg_mesh_blur" />
-
-    <!-- Subtle Texture Overlay -->
-    <View
-        android:layout_width="match_parent"
-        android:layout_height="match_parent"
-        android:background="@drawable/bg_dot_pattern"
-        android:alpha="0.08" />
-
-    <ScrollView
-        android:layout_width="match_parent"
-        android:layout_height="match_parent"
-        android:clipToPadding="false"
-        android:paddingBottom="60dp"
-        android:scrollbars="none">
-
+        android:layout_height="60dp">
+        <ImageView
+            android:id="@+id/btn_back"
+            android:background="?attr/selectableItemBackgroundBorderless"
+            android:padding="10dp"
+            android:focusable="true"
+            android:clickable="true"
+            android:layout_width="40dp"
+            android:layout_height="40dp"
+            android:src="@drawable/ic_back_ios"
+            android:layout_centerVertical="true"
+            android:contentDescription="Kembali"
+            android:layout_alignParentStart="true"
+            app:tint="@color/textPrimary" />
         <LinearLayout
-            android:layout_width="match_parent"
+            android:gravity="center"
+            android:orientation="vertical"
+            android:layout_width="wrap_content"
             android:layout_height="wrap_content"
-            android:orientation="vertical">
-
-            <!-- Premium Gradient Header Banner -->
-            <FrameLayout
-                android:layout_width="match_parent"
-                android:layout_height="220dp"
-                android:background="@drawable/bg_home_header"
-                android:clipChildren="false">
-
-                <!-- Decorative Background Glow Circle -->
-                <View
-                    android:layout_width="170dp"
-                    android:layout_height="170dp"
-                    android:layout_gravity="top|end"
-                    android:layout_marginTop="-40dp"
-                    android:layout_marginRight="-40dp"
-                    android:alpha="0.15"
-                    android:background="@drawable/circle_blue_soft" />
-
-                <LinearLayout
-                    android:layout_width="match_parent"
-                    android:layout_height="wrap_content"
-                    android:orientation="vertical"
-                    android:paddingLeft="20dp"
-                    android:paddingRight="20dp"
-                    android:paddingTop="48dp">
-
-                    <RelativeLayout
-                        android:layout_width="match_parent"
-                        android:layout_height="44dp">
-
-                        <ImageView
-                            android:id="@+id/btn_back"
-                            android:layout_width="40dp"
-                            android:layout_height="40dp"
-                            android:layout_alignParentStart="true"
-                            android:layout_centerVertical="true"
-                            android:background="@drawable/circle_white_elevated"
-                            android:clickable="true"
-                            android:focusable="true"
-                            android:padding="10dp"
-                            android:src="@drawable/ic_back_ios"
-                            app:tint="@color/colorPrimary" />
-
-                        <TextView
-                            android:layout_width="wrap_content"
-                            android:layout_height="wrap_content"
-                            android:layout_alignParentEnd="true"
-                            android:layout_centerVertical="true"
-                            android:background="@drawable/bg_badge_skill"
-                            android:paddingLeft="12dp"
-                            android:paddingRight="12dp"
-                            android:paddingTop="5dp"
-                            android:paddingBottom="5dp"
-                            android:text="Pembayaran"
-                            android:textColor="#5D63FF"
-                            android:textSize="11sp"
-                            android:textStyle="bold" />
-                    </RelativeLayout>
-
-                    <TextView
-                        android:layout_width="match_parent"
-                        android:layout_height="wrap_content"
-                        android:layout_marginTop="14dp"
-                        android:text="Pembayaran Order"
-                        android:textColor="@color/white"
-                        android:textSize="26sp"
-                        android:textStyle="bold" />
-
-                    <TextView
-                        android:layout_width="match_parent"
-                        android:layout_height="wrap_content"
-                        android:layout_marginTop="4dp"
-                        android:text="Selesaikan pembayaran untuk meneruskan order ke editor"
-                        android:textColor="#DBEAFE"
-                        android:textSize="13sp" />
-                </LinearLayout>
-            </FrameLayout>
-
-            <!-- Card 1: Payment Details & QR Code -->
-            <com.google.android.material.card.MaterialCardView
-                android:layout_width="match_parent"
-                android:layout_height="wrap_content"
-                android:layout_marginLeft="20dp"
-                android:layout_marginRight="20dp"
-                android:layout_marginTop="-40dp"
-                android:outlineAmbientShadowColor="#1A000000"
-                android:outlineSpotShadowColor="#1A000000"
-                android:translationZ="4dp"
-                app:cardBackgroundColor="@color/cardSurface"
-                app:cardCornerRadius="24dp"
-                app:cardElevation="6dp"
-                app:strokeWidth="0dp">
-
-                <LinearLayout
-                    android:layout_width="match_parent"
-                    android:layout_height="wrap_content"
-                    android:gravity="center_horizontal"
-                    android:orientation="vertical"
-                    android:padding="22dp">
-
-                    <TextView
-                        android:id="@+id/txt_payment_package"
-                        android:layout_width="wrap_content"
-                        android:layout_height="wrap_content"
-                        android:text="Paket Jasa"
-                        android:textColor="@color/textPrimary"
-                        android:textSize="20sp"
-                        android:textStyle="bold" />
-
-                    <TextView
-                        android:id="@+id/txt_payment_editor"
-                        android:layout_width="wrap_content"
-                        android:layout_height="wrap_content"
-                        android:layout_marginTop="4dp"
-                        android:text="Editor Pro"
-                        android:textColor="@color/textSecondary"
-                        android:textSize="14sp" />
-
-                    <View
-                        android:layout_width="match_parent"
-                        android:layout_height="1dp"
-                        android:layout_marginTop="14dp"
-                        android:layout_marginBottom="14dp"
-                        android:background="@color/borderLight" />
-
-                    <TextView
-                        android:layout_width="wrap_content"
-                        android:layout_height="wrap_content"
-                        android:text="Total Pembayaran"
-                        android:textColor="@color/textMuted"
-                        android:textSize="13sp" />
-
-                    <TextView
-                        android:id="@+id/txt_payment_price"
-                        android:layout_width="wrap_content"
-                        android:layout_height="wrap_content"
-                        android:layout_marginTop="2dp"
-                        android:text="Rp0"
-                        android:textColor="@color/colorPrimary"
-                        android:textSize="28sp"
-                        android:textStyle="bold" />
-
-                    <!-- QR Code Frame -->
-                    <com.google.android.material.card.MaterialCardView
-                        android:layout_width="220dp"
-                        android:layout_height="220dp"
-                        android:layout_marginTop="16dp"
-                        app:cardBackgroundColor="@color/cardSurface"
-                        app:cardCornerRadius="16dp"
-                        app:cardElevation="2dp"
-                        app:strokeColor="#E2E8F0"
-                        app:strokeWidth="1dp">
-
-                        <ImageView
-                            android:id="@+id/img_payment_qr"
-                            android:layout_width="match_parent"
-                            android:layout_height="match_parent"
-                            android:contentDescription="QR Code Pembayaran"
-                            android:padding="12dp"
-                            android:scaleType="fitCenter" />
-                    </com.google.android.material.card.MaterialCardView>
-
-                    <TextView
-                        android:layout_width="wrap_content"
-                        android:layout_height="wrap_content"
-                        android:layout_marginTop="14dp"
-                        android:gravity="center"
-                        android:text="Scan QR di atas lalu tekan 'Saya Sudah Bayar'"
-                        android:textColor="@color/textMuted"
-                        android:textSize="12sp" />
-                </LinearLayout>
-            </com.google.android.material.card.MaterialCardView>
-
-            <!-- Paid Confirmation Button -->
-            <com.google.android.material.card.MaterialCardView
-                android:layout_width="match_parent"
-                android:layout_height="56dp"
-                android:layout_marginLeft="20dp"
-                android:layout_marginRight="20dp"
-                android:layout_marginTop="24dp"
-                android:outlineAmbientShadowColor="#5D63FF"
-                android:outlineSpotShadowColor="#5D63FF"
-                android:translationZ="4dp"
-                app:cardBackgroundColor="@color/colorPrimary"
-                app:cardCornerRadius="28dp"
-                app:cardElevation="6dp"
-                app:strokeWidth="0dp">
-
-                <TextView
-                    android:id="@+id/btn_paid_confirm"
-                    android:layout_width="match_parent"
-                    android:layout_height="match_parent"
-                    android:background="?attr/selectableItemBackground"
-                    android:clickable="true"
-                    android:focusable="true"
-                    android:gravity="center"
-                    android:letterSpacing="0.02"
-                    android:text="Saya Sudah Bayar (Konfirmasi)"
-                    android:textColor="@color/white"
-                    android:textSize="15sp"
-                    android:textStyle="bold" />
-            </com.google.android.material.card.MaterialCardView>
-
-            <!-- Cancel Button -->
+            android:layout_centerInParent="true">
             <TextView
-                android:id="@+id/btn_cancel_payment"
+                android:textSize="17sp"
+                android:textStyle="bold"
+                android:textColor="@color/textPrimary"
                 android:layout_width="wrap_content"
                 android:layout_height="wrap_content"
-                android:layout_gravity="center_horizontal"
-                android:layout_marginTop="16dp"
-                android:layout_marginBottom="40dp"
-                android:padding="10dp"
-                android:text="Batalkan Pembayaran"
-                android:textColor="#EF4444"
-                android:textSize="14sp"
-                android:textStyle="bold" />
-
+                android:text="Pembayaran Escrow" />
+            <TextView
+                android:textSize="11sp"
+                android:textColor="@color/textMuted"
+                android:layout_width="wrap_content"
+                android:layout_height="wrap_content"
+                android:layout_marginTop="1dp"
+                android:text="KuEditin Secure Checkout" />
+        </LinearLayout>
+    </RelativeLayout>
+    <View
+        android:background="@color/borderLight"
+        android:layout_width="match_parent"
+        android:layout_height="1dp" />
+    <ScrollView
+        android:scrollbars="none"
+        android:clipToPadding="false"
+        android:layout_width="match_parent"
+        android:layout_height="0dp"
+        android:fillViewport="true"
+        android:layout_weight="1">
+        <LinearLayout
+            android:orientation="vertical"
+            android:paddingLeft="18dp"
+            android:paddingTop="16dp"
+            android:paddingRight="18dp"
+            android:paddingBottom="36dp"
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content">
+            <LinearLayout
+                android:gravity="center_vertical"
+                android:orientation="horizontal"
+                android:paddingLeft="4dp"
+                android:paddingRight="4dp"
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:layout_marginBottom="16dp">
+                <LinearLayout
+                    android:gravity="center_vertical"
+                    android:orientation="horizontal"
+                    android:background="@drawable/bg_step_done"
+                    android:paddingLeft="8dp"
+                    android:paddingTop="4dp"
+                    android:paddingRight="10dp"
+                    android:paddingBottom="4dp"
+                    android:layout_width="wrap_content"
+                    android:layout_height="wrap_content">
+                    <ImageView
+                        android:layout_width="12dp"
+                        android:layout_height="12dp"
+                        android:src="@drawable/ic_check_circle"
+                        app:tint="#FF059669" />
+                    <TextView
+                        android:textSize="11sp"
+                        android:textStyle="bold"
+                        android:textColor="#FF059669"
+                        android:layout_width="wrap_content"
+                        android:layout_height="wrap_content"
+                        android:text="1. Brief"
+                        android:layout_marginStart="4dp" />
+                </LinearLayout>
+                <View
+                    android:background="@color/colorPrimary"
+                    android:layout_width="0dp"
+                    android:layout_height="2dp"
+                    android:layout_weight="1"
+                    android:layout_marginStart="6dp"
+                    android:layout_marginEnd="6dp" />
+                <LinearLayout
+                    android:gravity="center_vertical"
+                    android:orientation="horizontal"
+                    android:background="@drawable/bg_step_active"
+                    android:paddingLeft="10dp"
+                    android:paddingTop="4dp"
+                    android:paddingRight="10dp"
+                    android:paddingBottom="4dp"
+                    android:layout_width="wrap_content"
+                    android:layout_height="wrap_content">
+                    <TextView
+                        android:textSize="11sp"
+                        android:textStyle="bold"
+                        android:textColor="@color/white"
+                        android:layout_width="wrap_content"
+                        android:layout_height="wrap_content"
+                        android:text="2. Bayar QRIS" />
+                </LinearLayout>
+                <View
+                    android:background="@color/borderLight"
+                    android:layout_width="0dp"
+                    android:layout_height="2dp"
+                    android:layout_weight="1"
+                    android:layout_marginStart="6dp"
+                    android:layout_marginEnd="6dp" />
+                <LinearLayout
+                    android:gravity="center_vertical"
+                    android:orientation="horizontal"
+                    android:background="@drawable/bg_step_todo"
+                    android:paddingLeft="8dp"
+                    android:paddingTop="4dp"
+                    android:paddingRight="8dp"
+                    android:paddingBottom="4dp"
+                    android:layout_width="wrap_content"
+                    android:layout_height="wrap_content">
+                    <TextView
+                        android:textSize="11sp"
+                        android:textColor="@color/textMuted"
+                        android:layout_width="wrap_content"
+                        android:layout_height="wrap_content"
+                        android:text="3. Produksi" />
+                </LinearLayout>
+            </LinearLayout>
+            <LinearLayout
+                android:orientation="vertical"
+                android:background="@drawable/bg_payment_card"
+                android:padding="16dp"
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:layout_marginTop="16dp">
+                <RelativeLayout
+                    android:layout_width="match_parent"
+                    android:layout_height="wrap_content">
+                    <TextView
+                        android:textSize="11sp"
+                        android:textStyle="bold"
+                        android:textColor="@color/colorPrimary"
+                        android:layout_width="wrap_content"
+                        android:layout_height="wrap_content"
+                        android:text="RINGKASAN PESANAN"
+                        android:layout_centerVertical="true"
+                        android:layout_alignParentStart="true" />
+                    <TextView
+                        android:textSize="11sp"
+                        android:textStyle="bold"
+                        android:textColor="@color/colorPrimary"
+                        android:id="@+id/txt_payment_package"
+                        android:background="@drawable/bg_badge_skill"
+                        android:paddingLeft="9dp"
+                        android:paddingTop="3dp"
+                        android:paddingRight="9dp"
+                        android:paddingBottom="3dp"
+                        android:layout_width="wrap_content"
+                        android:layout_height="wrap_content"
+                        android:text="Paket Jasa Video"
+                        android:layout_centerVertical="true"
+                        android:layout_alignParentEnd="true" />
+                </RelativeLayout>
+                <TextView
+                    android:textSize="16sp"
+                    android:textStyle="bold"
+                    android:textColor="@color/textPrimary"
+                    android:id="@+id/txt_payment_title"
+                    android:layout_width="match_parent"
+                    android:layout_height="wrap_content"
+                    android:layout_marginTop="8dp"
+                    android:text="Proyek Editing Video Kreatif" />
+                <View
+                    android:background="@color/borderLight"
+                    android:layout_width="match_parent"
+                    android:layout_height="1dp"
+                    android:layout_marginTop="12dp"
+                    android:layout_marginBottom="12dp" />
+                <RelativeLayout
+                    android:layout_width="match_parent"
+                    android:layout_height="wrap_content">
+                    <LinearLayout
+                        android:gravity="center_vertical"
+                        android:orientation="horizontal"
+                        android:layout_width="wrap_content"
+                        android:layout_height="wrap_content"
+                        android:layout_centerVertical="true"
+                        android:layout_alignParentStart="true">
+                        <FrameLayout
+                            android:background="@drawable/circle_blue_soft"
+                            android:layout_width="38dp"
+                            android:layout_height="38dp">
+                            <ImageView
+                                android:layout_gravity="center"
+                                android:layout_width="20dp"
+                                android:layout_height="20dp"
+                                android:src="@drawable/ic_cat_video"
+                                app:tint="@color/colorPrimary" />
+                        </FrameLayout>
+                        <LinearLayout
+                            android:orientation="vertical"
+                            android:layout_width="wrap_content"
+                            android:layout_height="wrap_content"
+                            android:layout_marginStart="10dp">
+                            <TextView
+                                android:textSize="13.5sp"
+                                android:textStyle="bold"
+                                android:textColor="@color/textPrimary"
+                                android:id="@+id/txt_payment_editor"
+                                android:layout_width="wrap_content"
+                                android:layout_height="wrap_content"
+                                android:text="Editor: Kreator Pro" />
+                            <TextView
+                                android:textSize="11sp"
+                                android:textColor="@color/textMuted"
+                                android:layout_width="wrap_content"
+                                android:layout_height="wrap_content"
+                                android:layout_marginTop="1dp"
+                                android:text="Editor Rekanan KuEditin" />
+                        </LinearLayout>
+                    </LinearLayout>
+                </RelativeLayout>
+            </LinearLayout>
+            <LinearLayout
+                android:gravity="center_horizontal"
+                android:orientation="vertical"
+                android:background="@drawable/bg_payment_card"
+                android:padding="20dp"
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:layout_marginTop="16dp">
+                <RelativeLayout
+                    android:layout_width="match_parent"
+                    android:layout_height="wrap_content">
+                    <LinearLayout
+                        android:gravity="center_vertical"
+                        android:orientation="horizontal"
+                        android:layout_width="wrap_content"
+                        android:layout_height="wrap_content"
+                        android:layout_centerVertical="true"
+                        android:layout_alignParentStart="true">
+                        <TextView
+                            android:textSize="14sp"
+                            android:textStyle="bold"
+                            android:textColor="#FFDC2626"
+                            android:background="@drawable/bg_qris_logo_badge"
+                            android:paddingLeft="8dp"
+                            android:paddingTop="3dp"
+                            android:paddingRight="8dp"
+                            android:paddingBottom="3dp"
+                            android:layout_width="wrap_content"
+                            android:layout_height="wrap_content"
+                            android:text="QRIS" />
+                        <LinearLayout
+                            android:orientation="vertical"
+                            android:layout_width="wrap_content"
+                            android:layout_height="wrap_content"
+                            android:layout_marginStart="8dp">
+                            <TextView
+                                android:textSize="12sp"
+                                android:textStyle="bold"
+                                android:textColor="@color/textPrimary"
+                                android:layout_width="wrap_content"
+                                android:layout_height="wrap_content"
+                                android:text="Standar Nasional" />
+                            <TextView
+                                android:textSize="10.5sp"
+                                android:textColor="@color/textMuted"
+                                android:layout_width="wrap_content"
+                                android:layout_height="wrap_content"
+                                android:text="Bank Indonesia &amp; ASPI" />
+                        </LinearLayout>
+                    </LinearLayout>
+                    <LinearLayout
+                        android:gravity="center_vertical"
+                        android:orientation="horizontal"
+                        android:background="@drawable/bg_timer_pill"
+                        android:paddingLeft="9dp"
+                        android:paddingTop="4dp"
+                        android:paddingRight="9dp"
+                        android:paddingBottom="4dp"
+                        android:layout_width="wrap_content"
+                        android:layout_height="wrap_content"
+                        android:layout_centerVertical="true"
+                        android:layout_alignParentEnd="true">
+                        <ImageView
+                            android:layout_width="12dp"
+                            android:layout_height="12dp"
+                            android:src="@drawable/ic_time_clock" />
+                        <TextView
+                            android:textSize="11sp"
+                            android:textStyle="bold"
+                            android:textColor="@color/chipPendingText"
+                            android:id="@+id/txt_payment_countdown"
+                            android:layout_width="wrap_content"
+                            android:layout_height="wrap_content"
+                            android:text="14:59"
+                            android:layout_marginStart="4dp" />
+                    </LinearLayout>
+                </RelativeLayout>
+                <LinearLayout
+                    android:gravity="center"
+                    android:orientation="horizontal"
+                    android:layout_width="match_parent"
+                    android:layout_height="wrap_content"
+                    android:layout_marginTop="12dp">
+                    <TextView
+                        android:textSize="10sp"
+                        android:textStyle="bold"
+                        android:textColor="@color/textSecondary"
+                        android:background="@drawable/bg_bank_chip"
+                        android:paddingLeft="7dp"
+                        android:paddingTop="3dp"
+                        android:paddingRight="7dp"
+                        android:paddingBottom="3dp"
+                        android:layout_width="wrap_content"
+                        android:layout_height="wrap_content"
+                        android:text="BCA" />
+                    <TextView
+                        android:textSize="10sp"
+                        android:textStyle="bold"
+                        android:textColor="@color/textSecondary"
+                        android:background="@drawable/bg_bank_chip"
+                        android:paddingLeft="7dp"
+                        android:paddingTop="3dp"
+                        android:paddingRight="7dp"
+                        android:paddingBottom="3dp"
+                        android:layout_width="wrap_content"
+                        android:layout_height="wrap_content"
+                        android:text="Mandiri"
+                        android:layout_marginStart="4dp" />
+                    <TextView
+                        android:textSize="10sp"
+                        android:textStyle="bold"
+                        android:textColor="@color/textSecondary"
+                        android:background="@drawable/bg_bank_chip"
+                        android:paddingLeft="7dp"
+                        android:paddingTop="3dp"
+                        android:paddingRight="7dp"
+                        android:paddingBottom="3dp"
+                        android:layout_width="wrap_content"
+                        android:layout_height="wrap_content"
+                        android:text="BRI"
+                        android:layout_marginStart="4dp" />
+                    <TextView
+                        android:textSize="10sp"
+                        android:textStyle="bold"
+                        android:textColor="@color/textSecondary"
+                        android:background="@drawable/bg_bank_chip"
+                        android:paddingLeft="7dp"
+                        android:paddingTop="3dp"
+                        android:paddingRight="7dp"
+                        android:paddingBottom="3dp"
+                        android:layout_width="wrap_content"
+                        android:layout_height="wrap_content"
+                        android:text="GoPay"
+                        android:layout_marginStart="4dp" />
+                    <TextView
+                        android:textSize="10sp"
+                        android:textStyle="bold"
+                        android:textColor="@color/textSecondary"
+                        android:background="@drawable/bg_bank_chip"
+                        android:paddingLeft="7dp"
+                        android:paddingTop="3dp"
+                        android:paddingRight="7dp"
+                        android:paddingBottom="3dp"
+                        android:layout_width="wrap_content"
+                        android:layout_height="wrap_content"
+                        android:text="OVO"
+                        android:layout_marginStart="4dp" />
+                    <TextView
+                        android:textSize="10sp"
+                        android:textStyle="bold"
+                        android:textColor="@color/textSecondary"
+                        android:background="@drawable/bg_bank_chip"
+                        android:paddingLeft="7dp"
+                        android:paddingTop="3dp"
+                        android:paddingRight="7dp"
+                        android:paddingBottom="3dp"
+                        android:layout_width="wrap_content"
+                        android:layout_height="wrap_content"
+                        android:text="Dana"
+                        android:layout_marginStart="4dp" />
+                </LinearLayout>
+                <LinearLayout
+                    android:gravity="center"
+                    android:background="@drawable/bg_payment_qr_container"
+                    android:padding="12dp"
+                    android:layout_width="wrap_content"
+                    android:layout_height="wrap_content"
+                    android:layout_marginTop="16dp">
+                    <ImageView
+                        android:id="@+id/img_payment_qr"
+                        android:background="@color/white"
+                        android:layout_width="220dp"
+                        android:layout_height="220dp"
+                        android:scaleType="fitCenter"
+                        android:contentDescription="QR Code Pembayaran Escrow" />
+                </LinearLayout>
+                <LinearLayout
+                    android:gravity="center_vertical"
+                    android:orientation="horizontal"
+                    android:layout_width="wrap_content"
+                    android:layout_height="wrap_content"
+                    android:layout_marginTop="12dp">
+                    <TextView
+                        android:textSize="11.5sp"
+                        android:textColor="@color/textMuted"
+                        android:layout_width="wrap_content"
+                        android:layout_height="wrap_content"
+                        android:text="Pindai QR di atas menggunakan aplikasi perbankan Anda" />
+                </LinearLayout>
+                <LinearLayout
+                    android:orientation="vertical"
+                    android:background="@drawable/bg_amount_container"
+                    android:padding="16dp"
+                    android:layout_width="match_parent"
+                    android:layout_height="wrap_content"
+                    android:layout_marginTop="18dp">
+                    <RelativeLayout
+                        android:layout_width="match_parent"
+                        android:layout_height="wrap_content">
+                        <LinearLayout
+                            android:orientation="vertical"
+                            android:layout_width="wrap_content"
+                            android:layout_height="wrap_content"
+                            android:layout_centerVertical="true"
+                            android:layout_alignParentStart="true">
+                            <TextView
+                                android:textSize="12sp"
+                                android:textColor="@color/textSecondary"
+                                android:layout_width="wrap_content"
+                                android:layout_height="wrap_content"
+                                android:text="Total Nominal Transfer" />
+                            <TextView
+                                android:textSize="26sp"
+                                android:textStyle="bold"
+                                android:textColor="@color/colorPrimary"
+                                android:id="@+id/txt_payment_price"
+                                android:layout_width="wrap_content"
+                                android:layout_height="wrap_content"
+                                android:layout_marginTop="2dp"
+                                android:text="Rp 0" />
+                        </LinearLayout>
+                        <LinearLayout
+                            android:gravity="center_vertical"
+                            android:orientation="horizontal"
+                            android:id="@+id/btn_copy_amount"
+                            android:background="@drawable/bg_copy_badge"
+                            android:paddingLeft="10dp"
+                            android:paddingTop="7dp"
+                            android:paddingRight="10dp"
+                            android:paddingBottom="7dp"
+                            android:focusable="true"
+                            android:clickable="true"
+                            android:layout_width="wrap_content"
+                            android:layout_height="wrap_content"
+                            android:layout_centerVertical="true"
+                            android:layout_alignParentEnd="true">
+                            <ImageView
+                                android:layout_width="14dp"
+                                android:layout_height="14dp"
+                                android:src="@drawable/ic_copy_vector"
+                                app:tint="@color/colorPrimary" />
+                            <TextView
+                                android:textSize="12sp"
+                                android:textStyle="bold"
+                                android:textColor="@color/colorPrimary"
+                                android:layout_width="wrap_content"
+                                android:layout_height="wrap_content"
+                                android:text="Salin"
+                                android:layout_marginStart="4dp" />
+                        </LinearLayout>
+                    </RelativeLayout>
+                    <View
+                        android:background="@color/borderLight"
+                        android:layout_width="match_parent"
+                        android:layout_height="1dp"
+                        android:layout_marginTop="10dp"
+                        android:layout_marginBottom="10dp" />
+                    <LinearLayout
+                        android:gravity="center_vertical"
+                        android:orientation="horizontal"
+                        android:layout_width="match_parent"
+                        android:layout_height="wrap_content">
+                        <ImageView
+                            android:layout_width="14dp"
+                            android:layout_height="14dp"
+                            android:src="@drawable/ic_check_circle"
+                            app:tint="#FF10B981" />
+                        <TextView
+                            android:textSize="11.5sp"
+                            android:textStyle="bold"
+                            android:textColor="#FF10B981"
+                            android:layout_width="wrap_content"
+                            android:layout_height="wrap_content"
+                            android:text="Bebas Biaya Admin Escrow KuEditin (Rp 0)"
+                            android:layout_marginStart="5dp" />
+                    </LinearLayout>
+                </LinearLayout>
+            </LinearLayout>
+            <LinearLayout
+                android:orientation="vertical"
+                android:background="@drawable/bg_payment_card"
+                android:padding="16dp"
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:layout_marginTop="16dp">
+                <TextView
+                    android:textSize="13sp"
+                    android:textStyle="bold"
+                    android:textColor="@color/textPrimary"
+                    android:layout_width="wrap_content"
+                    android:layout_height="wrap_content"
+                    android:text="PANDUAN PEMBAYARAN" />
+                <LinearLayout
+                    android:gravity="top"
+                    android:orientation="horizontal"
+                    android:layout_width="match_parent"
+                    android:layout_height="wrap_content"
+                    android:layout_marginTop="12dp">
+                    <TextView
+                        android:textSize="11sp"
+                        android:textStyle="bold"
+                        android:textColor="@color/colorPrimary"
+                        android:gravity="center"
+                        android:background="@drawable/circle_blue_soft"
+                        android:layout_width="22dp"
+                        android:layout_height="22dp"
+                        android:text="1" />
+                    <TextView
+                        android:textSize="12sp"
+                        android:textColor="@color/textSecondary"
+                        android:layout_width="0dp"
+                        android:layout_height="wrap_content"
+                        android:text="Buka aplikasi m-Banking (BCA, Mandiri, BRI, BNI) atau E-Wallet (GoPay, OVO, Dana) Anda."
+                        android:layout_weight="1"
+                        android:lineSpacingExtra="2dp"
+                        android:layout_marginStart="10dp" />
+                </LinearLayout>
+                <LinearLayout
+                    android:gravity="top"
+                    android:orientation="horizontal"
+                    android:layout_width="match_parent"
+                    android:layout_height="wrap_content"
+                    android:layout_marginTop="10dp">
+                    <TextView
+                        android:textSize="11sp"
+                        android:textStyle="bold"
+                        android:textColor="@color/colorPrimary"
+                        android:gravity="center"
+                        android:background="@drawable/circle_blue_soft"
+                        android:layout_width="22dp"
+                        android:layout_height="22dp"
+                        android:text="2" />
+                    <TextView
+                        android:textSize="12sp"
+                        android:textColor="@color/textSecondary"
+                        android:layout_width="0dp"
+                        android:layout_height="wrap_content"
+                        android:text="Pilih menu Scan / QRIS dan arahkan kamera ke barcode QR di atas."
+                        android:layout_weight="1"
+                        android:lineSpacingExtra="2dp"
+                        android:layout_marginStart="10dp" />
+                </LinearLayout>
+                <LinearLayout
+                    android:gravity="top"
+                    android:orientation="horizontal"
+                    android:layout_width="match_parent"
+                    android:layout_height="wrap_content"
+                    android:layout_marginTop="10dp">
+                    <TextView
+                        android:textSize="11sp"
+                        android:textStyle="bold"
+                        android:textColor="@color/colorPrimary"
+                        android:gravity="center"
+                        android:background="@drawable/circle_blue_soft"
+                        android:layout_width="22dp"
+                        android:layout_height="22dp"
+                        android:text="3" />
+                    <TextView
+                        android:textSize="12sp"
+                        android:textColor="@color/textSecondary"
+                        android:layout_width="0dp"
+                        android:layout_height="wrap_content"
+                        android:text="Periksa nama merchant: KuEditin Official Escrow dan selesaikan transaksi."
+                        android:layout_weight="1"
+                        android:lineSpacingExtra="2dp"
+                        android:layout_marginStart="10dp" />
+                </LinearLayout>
+                <LinearLayout
+                    android:gravity="top"
+                    android:orientation="horizontal"
+                    android:layout_width="match_parent"
+                    android:layout_height="wrap_content"
+                    android:layout_marginTop="10dp">
+                    <TextView
+                        android:textSize="11sp"
+                        android:textStyle="bold"
+                        android:textColor="@color/colorPrimary"
+                        android:gravity="center"
+                        android:background="@drawable/circle_blue_soft"
+                        android:layout_width="22dp"
+                        android:layout_height="22dp"
+                        android:text="4" />
+                    <TextView
+                        android:textSize="12sp"
+                        android:textColor="@color/textSecondary"
+                        android:layout_width="0dp"
+                        android:layout_height="wrap_content"
+                        android:text="Tekan tombol 'Saya Sudah Bayar (Konfirmasi)' untuk memulai pengerjaan editor."
+                        android:layout_weight="1"
+                        android:lineSpacingExtra="2dp"
+                        android:layout_marginStart="10dp" />
+                </LinearLayout>
+            </LinearLayout>
+            <TextView
+                android:textSize="15sp"
+                android:textStyle="bold"
+                android:textColor="@color/white"
+                android:gravity="center"
+                android:id="@+id/btn_paid_confirm"
+                android:background="@drawable/bg_btn_pay_confirm"
+                android:focusable="true"
+                android:clickable="true"
+                android:layout_width="match_parent"
+                android:layout_height="52dp"
+                android:layout_marginTop="24dp"
+                android:text="Saya Sudah Bayar (Konfirmasi)" />
+            <TextView
+                android:textSize="13.5sp"
+                android:textStyle="bold"
+                android:textColor="#FFEF4444"
+                android:gravity="center"
+                android:id="@+id/btn_cancel_payment"
+                android:background="@drawable/bg_btn_cancel_soft"
+                android:focusable="true"
+                android:clickable="true"
+                android:layout_width="match_parent"
+                android:layout_height="44dp"
+                android:layout_marginTop="10dp"
+                android:text="Batalkan Pesanan Ini" />
         </LinearLayout>
     </ScrollView>
-</FrameLayout>
+</LinearLayout>

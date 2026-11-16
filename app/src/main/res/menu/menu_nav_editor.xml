@@ -1,0 +1,23 @@
+<?xml version="1.0" encoding="utf-8"?>
+<menu xmlns:android="http://schemas.android.com/apk/res/android">
+    <item
+        android:icon="@drawable/ic_nav_home"
+        android:id="@+id/nav_home_editor"
+        android:title="Beranda" />
+    <item
+        android:icon="@drawable/ic_nav_order"
+        android:id="@+id/nav_queue"
+        android:title="Antrean" />
+    <item
+        android:icon="@drawable/ic_wallet_outline"
+        android:id="@+id/nav_wallet"
+        android:title="Dompet" />
+    <item
+        android:icon="@drawable/ic_nav_chat"
+        android:id="@+id/nav_chat_editor"
+        android:title="Pesan" />
+    <item
+        android:icon="@drawable/ic_nav_profile"
+        android:id="@+id/nav_profile_editor"
+        android:title="Profil" />
+</menu>

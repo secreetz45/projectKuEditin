@@ -1,0 +1,23 @@
+<?xml version="1.0" encoding="utf-8"?>
+<menu xmlns:android="http://schemas.android.com/apk/res/android">
+    <item
+        android:icon="@drawable/ic_nav_home"
+        android:id="@+id/nav_home_client"
+        android:title="Beranda" />
+    <item
+        android:icon="@drawable/ic_search"
+        android:id="@+id/nav_explore"
+        android:title="Eksplor" />
+    <item
+        android:icon="@drawable/ic_nav_order"
+        android:id="@+id/nav_orders_client"
+        android:title="Pesanan" />
+    <item
+        android:icon="@drawable/ic_nav_chat"
+        android:id="@+id/nav_chat_client"
+        android:title="Pesan" />
+    <item
+        android:icon="@drawable/ic_nav_profile"
+        android:id="@+id/nav_profile_client"
+        android:title="Profil" />
+</menu>

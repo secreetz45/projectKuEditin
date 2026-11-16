@@ -1,463 +1,410 @@
 <?xml version="1.0" encoding="utf-8"?>
-<FrameLayout xmlns:android="http://schemas.android.com/apk/res/android"
-    xmlns:app="http://schemas.android.com/apk/res-auto"
+<FrameLayout xmlns:app="http://schemas.android.com/apk/res-auto" xmlns:android="http://schemas.android.com/apk/res/android"
+    android:background="@color/colorBackground"
+    android:fitsSystemWindows="true"
     android:layout_width="match_parent"
-    android:layout_height="match_parent"
-    android:background="@color/colorSurface">
-
-    <!-- Dedicated Background Mesh View (Login Style) -->
-    <View
+    android:layout_height="match_parent">
+    <ScrollView
+        android:paddingBottom="88dp"
+        android:scrollbars="none"
+        android:clipChildren="false"
+        android:clipToPadding="false"
         android:layout_width="match_parent"
-        android:layout_height="match_parent"
-        android:background="@drawable/bg_mesh_blur" />
-
-    <!-- Subtle Texture Overlay -->
-    <View
-        android:layout_width="match_parent"
-        android:layout_height="match_parent"
-        android:background="@drawable/bg_dot_pattern"
-        android:alpha="0.08" />
-
-    <LinearLayout
-        android:layout_width="match_parent"
-        android:layout_height="match_parent"
-        android:orientation="vertical">
-
-        <!-- 1. Header Background Banner -->
-        <FrameLayout
-            android:id="@+id/editor_header_bg"
+        android:layout_height="match_parent">
+        <LinearLayout
+            android:orientation="vertical"
             android:layout_width="match_parent"
-            android:layout_height="200dp"
-            android:background="@drawable/bg_home_header"
-            android:clipChildren="false">
-
-            <!-- Decorative Background Glow Circle -->
-            <View
-                android:layout_width="180dp"
-                android:layout_height="180dp"
-                android:layout_gravity="top|end"
-                android:layout_marginTop="-40dp"
-                android:layout_marginRight="-40dp"
-                android:alpha="0.15"
-                android:background="@drawable/circle_blue_soft" />
-
+            android:layout_height="wrap_content">
             <LinearLayout
-                android:layout_width="match_parent"
-                android:layout_height="wrap_content"
                 android:orientation="vertical"
+                android:background="@color/colorSurface"
                 android:paddingLeft="20dp"
+                android:paddingTop="14dp"
                 android:paddingRight="20dp"
-                android:paddingTop="48dp">
-
-                <!-- Top Bar: Logo & Logout -->
+                android:paddingBottom="16dp"
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content">
                 <RelativeLayout
                     android:layout_width="match_parent"
                     android:layout_height="wrap_content">
-
-                    <LinearLayout
-                        android:layout_width="wrap_content"
-                        android:layout_height="wrap_content"
-                        android:layout_alignParentStart="true"
+                    <ImageView
+                        android:layout_width="112dp"
+                        android:layout_height="32dp"
+                        android:src="@drawable/logo_brand_kueditin"
+                        android:scaleType="fitStart"
                         android:layout_centerVertical="true"
-                        android:background="@drawable/bg_logo_capsule"
-                        android:elevation="3dp"
-                        android:gravity="center"
-                        android:paddingLeft="7dp"
-                        android:paddingRight="7dp"
-                        android:paddingTop="4dp"
-                        android:paddingBottom="4dp">
-
-                        <ImageView
-                            android:layout_width="128dp"
-                            android:layout_height="34dp"
-                            android:contentDescription="KuEditin Logo"
-                            android:scaleType="fitCenter"
-                            android:src="@drawable/logo_brand_kueditin" />
-                    </LinearLayout>
-
-                    <TextView
-                        android:id="@+id/btn_logout_editor_home"
+                        android:layout_alignParentStart="true" />
+                    <LinearLayout
+                        android:gravity="center_vertical"
+                        android:orientation="horizontal"
                         android:layout_width="wrap_content"
-                        android:layout_height="36dp"
-                        android:layout_alignParentEnd="true"
+                        android:layout_height="wrap_content"
                         android:layout_centerVertical="true"
-                        android:background="@drawable/bg_chip"
-                        android:gravity="center"
-                        android:paddingLeft="14dp"
-                        android:paddingRight="14dp"
-                        android:text="@string/logout"
-                        android:textColor="@color/error"
-                        android:textSize="12sp"
-                        android:textStyle="bold"
-                        android:visibility="gone" />
-                </RelativeLayout>
-
-                <!-- Welcome Header & Working Switch Row -->
-                <LinearLayout
-                    android:layout_width="match_parent"
-                    android:layout_height="wrap_content"
-                    android:layout_marginTop="16dp"
-                    android:gravity="center_vertical"
-                    android:orientation="horizontal">
-
-                    <LinearLayout
-                        android:layout_width="0dp"
-                        android:layout_height="wrap_content"
-                        android:layout_weight="1"
-                        android:orientation="vertical">
-
+                        android:layout_alignParentEnd="true">
                         <TextView
-                            android:id="@+id/txt_editor_welcome"
-                            android:layout_width="match_parent"
-                            android:layout_height="wrap_content"
-                            android:text="Halo, Editor"
-                            android:textColor="@color/white"
-                            android:textSize="26sp"
-                            android:textStyle="bold" />
-
-                        <TextView
-                            android:layout_width="match_parent"
-                            android:layout_height="wrap_content"
-                            android:layout_marginTop="4dp"
-                            android:text="Dashboard &amp; Performa Kerja Editor"
-                            android:textColor="#DBEAFE"
-                            android:textSize="13sp" />
-                    </LinearLayout>
-
-                    <LinearLayout
-                        android:layout_width="wrap_content"
-                        android:layout_height="wrap_content"
-                        android:gravity="center_horizontal"
-                        android:orientation="vertical">
-
-                        <TextView
+                            android:textSize="12sp"
+                            android:textStyle="bold"
+                            android:textColor="@color/textSecondary"
                             android:layout_width="wrap_content"
                             android:layout_height="wrap_content"
                             android:text="Siap Order"
-                            android:textColor="#DBEAFE"
-                            android:textSize="11sp" />
-
+                            android:layout_marginEnd="6dp" />
                         <com.google.android.material.switchmaterial.SwitchMaterial
                             android:id="@+id/switch_is_working"
                             android:layout_width="wrap_content"
                             android:layout_height="wrap_content"
-                            android:thumbTint="@color/white"
-                            app:trackTint="@color/white" />
+                            app:useMaterialThemeColors="true" />
                     </LinearLayout>
+                </RelativeLayout>
+                <LinearLayout
+                    android:orientation="vertical"
+                    android:layout_width="match_parent"
+                    android:layout_height="wrap_content"
+                    android:layout_marginTop="12dp">
+                    <TextView
+                        android:textSize="20sp"
+                        android:textStyle="bold"
+                        android:textColor="@color/textPrimary"
+                        android:id="@+id/txt_editor_welcome"
+                        android:layout_width="wrap_content"
+                        android:layout_height="wrap_content"
+                        android:text="Selamat Datang, Editor" />
+                    <TextView
+                        android:textSize="12.5sp"
+                        android:textColor="@color/textSecondary"
+                        android:layout_width="wrap_content"
+                        android:layout_height="wrap_content"
+                        android:layout_marginTop="3dp"
+                        android:text="Kelola pesanan aktif dan pantau ringkasan pendapatan Anda" />
                 </LinearLayout>
             </LinearLayout>
-        </FrameLayout>
-
-        <!-- 2. Main Content Scroll Area -->
-        <ScrollView
-            android:layout_width="match_parent"
-            android:layout_height="0dp"
-            android:layout_weight="1"
-            android:clipToPadding="false"
-            android:paddingBottom="84dp"
-            android:scrollbars="none">
-
-            <LinearLayout
+            <View
+                android:background="@color/borderLight"
                 android:layout_width="match_parent"
-                android:layout_height="wrap_content"
+                android:layout_height="1dp" />
+            <LinearLayout
                 android:orientation="vertical"
                 android:paddingLeft="20dp"
+                android:paddingTop="18dp"
                 android:paddingRight="20dp"
-                android:paddingTop="16dp">
-
-                <!-- Flat Clean Dashboard Performance Card -->
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content">
                 <com.google.android.material.card.MaterialCardView
-                    android:id="@+id/editor_stats_card"
                     android:layout_width="match_parent"
                     android:layout_height="wrap_content"
                     app:cardBackgroundColor="@color/cardSurface"
-                    app:cardCornerRadius="24dp"
-                    app:cardElevation="3dp"
+                    app:cardCornerRadius="18dp"
+                    app:cardElevation="1dp"
                     app:strokeColor="@color/borderLight"
                     app:strokeWidth="1dp">
-
                     <LinearLayout
-                        android:layout_width="match_parent"
-                        android:layout_height="wrap_content"
                         android:orientation="vertical"
-                        android:padding="22dp">
-
-                        <!-- Revenue Row -->
-                        <TextView
+                        android:padding="20dp"
+                        android:layout_width="match_parent"
+                        android:layout_height="wrap_content">
+                        <RelativeLayout
                             android:layout_width="match_parent"
-                            android:layout_height="wrap_content"
-                            android:text="Estimasi Pendapatan Bersih (Net 90%)"
-                            android:textColor="@color/textMuted"
-                            android:textSize="12sp" />
-
+                            android:layout_height="wrap_content">
+                            <TextView
+                                android:textSize="13sp"
+                                android:textStyle="bold"
+                                android:textColor="@color/textSecondary"
+                                android:layout_width="wrap_content"
+                                android:layout_height="wrap_content"
+                                android:text="Total Pendapatan Selesai"
+                                android:layout_centerVertical="true"
+                                android:layout_alignParentStart="true" />
+                            <TextView
+                                android:textSize="10.5sp"
+                                android:textStyle="bold"
+                                android:textColor="@color/colorPrimary"
+                                android:background="@drawable/bg_badge_escrow"
+                                android:paddingLeft="8dp"
+                                android:paddingTop="3dp"
+                                android:paddingRight="8dp"
+                                android:paddingBottom="3dp"
+                                android:layout_width="wrap_content"
+                                android:layout_height="wrap_content"
+                                android:text="Net 90%"
+                                android:layout_centerVertical="true"
+                                android:layout_alignParentEnd="true" />
+                        </RelativeLayout>
                         <TextView
+                            android:textSize="26sp"
+                            android:textStyle="bold"
+                            android:textColor="@color/colorPrimary"
                             android:id="@+id/txt_revenue"
-                            android:layout_width="match_parent"
+                            android:layout_width="wrap_content"
+                            android:layout_height="wrap_content"
+                            android:layout_marginTop="8dp"
+                            android:text="Rp 0" />
+                        <TextView
+                            android:textSize="11.5sp"
+                            android:textColor="@color/textMuted"
+                            android:layout_width="wrap_content"
                             android:layout_height="wrap_content"
                             android:layout_marginTop="2dp"
-                            android:text="Rp0"
-                            android:textColor="@color/colorPrimary"
-                            android:textSize="28sp"
-                            android:textStyle="bold" />
-
+                            android:text="Diteruskan otomatis ke saldo setelah pesanan disetujui oleh klien" />
                         <View
+                            android:background="@color/borderLight"
                             android:layout_width="match_parent"
                             android:layout_height="1dp"
                             android:layout_marginTop="16dp"
-                            android:layout_marginBottom="16dp"
-                            android:background="@color/borderLight" />
-
-                        <!-- 3 Simple Metrics Row -->
+                            android:layout_marginBottom="16dp" />
                         <LinearLayout
+                            android:orientation="horizontal"
                             android:layout_width="match_parent"
-                            android:layout_height="wrap_content"
-                            android:gravity="center_vertical"
-                            android:orientation="horizontal">
-
-                            <!-- Metric 1: Total Proyek -->
+                            android:layout_height="wrap_content">
                             <LinearLayout
+                                android:gravity="center"
+                                android:orientation="vertical"
+                                android:background="@drawable/bg_input"
+                                android:padding="10dp"
                                 android:layout_width="0dp"
                                 android:layout_height="wrap_content"
                                 android:layout_weight="1"
-                                android:orientation="vertical">
-
+                                android:layout_marginEnd="6dp">
                                 <TextView
+                                    android:textSize="9.5sp"
+                                    android:textStyle="bold"
+                                    android:textColor="@color/textMuted"
+                                    android:layout_width="wrap_content"
+                                    android:layout_height="wrap_content"
+                                    android:text="TOTAL ORDER" />
+                                <TextView
+                                    android:textSize="18sp"
+                                    android:textStyle="bold"
+                                    android:textColor="@color/textPrimary"
                                     android:id="@+id/txt_total_order"
                                     android:layout_width="wrap_content"
                                     android:layout_height="wrap_content"
-                                    android:text="0"
-                                    android:textColor="@color/textPrimary"
-                                    android:textSize="22sp"
-                                    android:textStyle="bold" />
-
+                                    android:layout_marginTop="3dp"
+                                    android:text="0" />
                                 <TextView
+                                    android:textSize="11sp"
+                                    android:textColor="@color/textSecondary"
                                     android:layout_width="wrap_content"
                                     android:layout_height="wrap_content"
-                                    android:layout_marginTop="2dp"
-                                    android:text="Total Proyek"
-                                    android:textColor="@color/textMuted"
-                                    android:textSize="12sp" />
+                                    android:layout_marginTop="1dp"
+                                    android:text="Semua Proyek" />
                             </LinearLayout>
-
-                            <!-- Metric 2: Order Aktif -->
                             <LinearLayout
+                                android:gravity="center"
+                                android:orientation="vertical"
+                                android:background="@drawable/bg_input"
+                                android:padding="10dp"
                                 android:layout_width="0dp"
                                 android:layout_height="wrap_content"
                                 android:layout_weight="1"
-                                android:orientation="vertical">
-
+                                android:layout_marginStart="3dp"
+                                android:layout_marginEnd="3dp">
                                 <TextView
+                                    android:textSize="9.5sp"
+                                    android:textStyle="bold"
+                                    android:textColor="@color/colorPrimary"
+                                    android:layout_width="wrap_content"
+                                    android:layout_height="wrap_content"
+                                    android:text="DIKERJAKAN" />
+                                <TextView
+                                    android:textSize="18sp"
+                                    android:textStyle="bold"
+                                    android:textColor="@color/colorPrimary"
                                     android:id="@+id/txt_active_order"
                                     android:layout_width="wrap_content"
                                     android:layout_height="wrap_content"
-                                    android:text="0"
-                                    android:textColor="@color/colorPrimary"
-                                    android:textSize="22sp"
-                                    android:textStyle="bold" />
-
+                                    android:layout_marginTop="3dp"
+                                    android:text="0" />
                                 <TextView
+                                    android:textSize="11sp"
+                                    android:textColor="@color/textSecondary"
                                     android:layout_width="wrap_content"
                                     android:layout_height="wrap_content"
-                                    android:layout_marginTop="2dp"
-                                    android:text="Order Aktif"
-                                    android:textColor="@color/textMuted"
-                                    android:textSize="12sp" />
+                                    android:layout_marginTop="1dp"
+                                    android:text="Sedang Aktif" />
                             </LinearLayout>
-
-                            <!-- Metric 3: Selesai -->
                             <LinearLayout
+                                android:gravity="center"
+                                android:orientation="vertical"
+                                android:background="@drawable/bg_input"
+                                android:padding="10dp"
                                 android:layout_width="0dp"
                                 android:layout_height="wrap_content"
                                 android:layout_weight="1"
-                                android:orientation="vertical">
-
+                                android:layout_marginStart="6dp">
                                 <TextView
+                                    android:textSize="9.5sp"
+                                    android:textStyle="bold"
+                                    android:textColor="@color/success"
+                                    android:layout_width="wrap_content"
+                                    android:layout_height="wrap_content"
+                                    android:text="SELESAI" />
+                                <TextView
+                                    android:textSize="18sp"
+                                    android:textStyle="bold"
+                                    android:textColor="@color/success"
                                     android:id="@+id/txt_done_order"
                                     android:layout_width="wrap_content"
                                     android:layout_height="wrap_content"
-                                    android:text="0"
-                                    android:textColor="#166534"
-                                    android:textSize="22sp"
-                                    android:textStyle="bold" />
-
+                                    android:layout_marginTop="3dp"
+                                    android:text="0" />
                                 <TextView
+                                    android:textSize="11sp"
+                                    android:textColor="@color/textSecondary"
                                     android:layout_width="wrap_content"
                                     android:layout_height="wrap_content"
-                                    android:layout_marginTop="2dp"
-                                    android:text="Selesai"
-                                    android:textColor="@color/textMuted"
-                                    android:textSize="12sp" />
+                                    android:layout_marginTop="1dp"
+                                    android:text="Order Tuntas" />
                             </LinearLayout>
                         </LinearLayout>
                     </LinearLayout>
                 </com.google.android.material.card.MaterialCardView>
-
-                <!-- Quick Actions Section (Clean Pill Buttons) -->
-                <TextView
-                    android:layout_width="match_parent"
-                    android:layout_height="wrap_content"
-                    android:layout_marginTop="28dp"
-                    android:text="Shortcut"
-                    android:textColor="@color/textPrimary"
-                    android:textSize="17sp"
-                    android:textStyle="bold" />
-
                 <LinearLayout
+                    android:orientation="horizontal"
                     android:layout_width="match_parent"
                     android:layout_height="wrap_content"
-                    android:layout_marginTop="14dp"
-                    android:orientation="horizontal">
-
-                    <!-- Order Masuk Card -->
+                    android:layout_marginTop="16dp">
                     <com.google.android.material.card.MaterialCardView
-                        android:id="@+id/btn_editor_orders"
-                        android:layout_width="0dp"
-                        android:layout_height="56dp"
-                        android:layout_marginRight="6dp"
-                        android:layout_weight="1"
-                        android:clickable="true"
+                        android:id="@+id/btn_manage_service"
                         android:focusable="true"
-                        android:foreground="?attr/selectableItemBackground"
+                        android:clickable="true"
+                        android:layout_width="0dp"
+                        android:layout_height="72dp"
+                        android:layout_weight="1"
+                        android:layout_marginEnd="8dp"
                         app:cardBackgroundColor="@color/cardSurface"
-                        app:cardCornerRadius="18dp"
-                        app:cardElevation="3dp"
-                        app:strokeColor="@color/colorPrimary"
-                        app:strokeWidth="1.5dp">
-
+                        app:cardCornerRadius="14dp"
+                        app:cardElevation="1dp"
+                        app:strokeColor="@color/borderLight"
+                        app:strokeWidth="1dp">
                         <LinearLayout
+                            android:gravity="center"
+                            android:orientation="vertical"
+                            android:background="?attr/selectableItemBackground"
+                            android:padding="8dp"
                             android:layout_width="match_parent"
-                            android:layout_height="match_parent"
-                            android:gravity="center_vertical"
-                            android:orientation="horizontal"
-                            android:paddingLeft="16dp"
-                            android:paddingRight="16dp">
-
+                            android:layout_height="match_parent">
+                            <ImageView
+                                android:layout_width="22dp"
+                                android:layout_height="22dp"
+                                android:src="@drawable/ic_editor_manage_service"
+                                app:tint="@color/colorPrimary" />
                             <TextView
-                                android:layout_width="0dp"
-                                android:layout_height="wrap_content"
-                                android:layout_weight="1"
-                                android:text="Order Masuk"
+                                android:textSize="12sp"
+                                android:textStyle="bold"
                                 android:textColor="@color/textPrimary"
-                                android:textSize="14sp"
-                                android:textStyle="bold" />
-
-                            <TextView
                                 android:layout_width="wrap_content"
                                 android:layout_height="wrap_content"
-                                android:text="›"
-                                android:textColor="@color/colorPrimary"
-                                android:textSize="20sp"
-                                android:textStyle="bold" />
+                                android:layout_marginTop="4dp"
+                                android:text="Katalog Jasa" />
                         </LinearLayout>
                     </com.google.android.material.card.MaterialCardView>
-
-                    <!-- Pesan Client Card -->
                     <com.google.android.material.card.MaterialCardView
-                        android:id="@+id/btn_editor_chat"
-                        android:layout_width="0dp"
-                        android:layout_height="56dp"
-                        android:layout_marginLeft="6dp"
-                        android:layout_weight="1"
-                        android:clickable="true"
+                        android:id="@+id/btn_editor_orders"
                         android:focusable="true"
-                        android:foreground="?attr/selectableItemBackground"
+                        android:clickable="true"
+                        android:layout_width="0dp"
+                        android:layout_height="72dp"
+                        android:layout_weight="1"
+                        android:layout_marginStart="4dp"
+                        android:layout_marginEnd="4dp"
                         app:cardBackgroundColor="@color/cardSurface"
-                        app:cardCornerRadius="18dp"
-                        app:cardElevation="3dp"
-                        app:strokeColor="@color/colorPrimary"
-                        app:strokeWidth="1.5dp">
-
+                        app:cardCornerRadius="14dp"
+                        app:cardElevation="1dp"
+                        app:strokeColor="@color/borderLight"
+                        app:strokeWidth="1dp">
                         <LinearLayout
+                            android:gravity="center"
+                            android:orientation="vertical"
+                            android:background="?attr/selectableItemBackground"
+                            android:padding="8dp"
                             android:layout_width="match_parent"
-                            android:layout_height="match_parent"
-                            android:gravity="center_vertical"
-                            android:orientation="horizontal"
-                            android:paddingLeft="16dp"
-                            android:paddingRight="16dp">
-
+                            android:layout_height="match_parent">
+                            <ImageView
+                                android:layout_width="22dp"
+                                android:layout_height="22dp"
+                                android:src="@drawable/ic_nav_order"
+                                app:tint="@color/colorSecondary" />
                             <TextView
-                                android:layout_width="0dp"
-                                android:layout_height="wrap_content"
-                                android:layout_weight="1"
-                                android:text="Pesan Client"
+                                android:textSize="12sp"
+                                android:textStyle="bold"
                                 android:textColor="@color/textPrimary"
-                                android:textSize="14sp"
-                                android:textStyle="bold" />
-
-                            <TextView
                                 android:layout_width="wrap_content"
                                 android:layout_height="wrap_content"
-                                android:text="›"
-                                android:textColor="@color/colorPrimary"
-                                android:textSize="20sp"
-                                android:textStyle="bold" />
+                                android:layout_marginTop="4dp"
+                                android:text="Daftar Pesanan" />
+                        </LinearLayout>
+                    </com.google.android.material.card.MaterialCardView>
+                    <com.google.android.material.card.MaterialCardView
+                        android:id="@+id/btn_editor_chat"
+                        android:focusable="true"
+                        android:clickable="true"
+                        android:layout_width="0dp"
+                        android:layout_height="72dp"
+                        android:layout_weight="1"
+                        android:layout_marginStart="8dp"
+                        app:cardBackgroundColor="@color/cardSurface"
+                        app:cardCornerRadius="14dp"
+                        app:cardElevation="1dp"
+                        app:strokeColor="@color/borderLight"
+                        app:strokeWidth="1dp">
+                        <LinearLayout
+                            android:gravity="center"
+                            android:orientation="vertical"
+                            android:background="?attr/selectableItemBackground"
+                            android:padding="8dp"
+                            android:layout_width="match_parent"
+                            android:layout_height="match_parent">
+                            <ImageView
+                                android:layout_width="22dp"
+                                android:layout_height="22dp"
+                                android:src="@drawable/ic_editor_chat"
+                                app:tint="@color/colorPrimary" />
+                            <TextView
+                                android:textSize="12sp"
+                                android:textStyle="bold"
+                                android:textColor="@color/textPrimary"
+                                android:layout_width="wrap_content"
+                                android:layout_height="wrap_content"
+                                android:layout_marginTop="4dp"
+                                android:text="Chat Klien" />
                         </LinearLayout>
                     </com.google.android.material.card.MaterialCardView>
                 </LinearLayout>
-
-                <!-- Manage Services Quick Card -->
-                <com.google.android.material.card.MaterialCardView
-                    android:id="@+id/btn_manage_service"
-                    android:layout_width="match_parent"
-                    android:layout_height="56dp"
-                    android:layout_marginTop="10dp"
-                    android:clickable="true"
-                    android:focusable="true"
-                    android:foreground="?attr/selectableItemBackground"
-                    app:cardBackgroundColor="@color/cardSurface"
-                    app:cardCornerRadius="18dp"
-                    app:cardElevation="3dp"
-                    app:strokeColor="@color/colorPrimary"
-                    app:strokeWidth="1.5dp">
-
-                    <LinearLayout
-                        android:layout_width="match_parent"
-                        android:layout_height="match_parent"
-                        android:gravity="center_vertical"
-                        android:orientation="horizontal"
-                        android:paddingLeft="20dp"
-                        android:paddingRight="20dp">
-
-                        <TextView
-                            android:layout_width="0dp"
-                            android:layout_height="wrap_content"
-                            android:layout_weight="1"
-                            android:text="Kelola Profil &amp; Paket Tarif Jasa"
-                            android:textColor="@color/textPrimary"
-                            android:textSize="14sp"
-                            android:textStyle="bold" />
-
-                        <TextView
-                            android:layout_width="wrap_content"
-                            android:layout_height="wrap_content"
-                            android:text="›"
-                            android:textColor="@color/colorPrimary"
-                            android:textSize="22sp"
-                            android:textStyle="bold" />
-                    </LinearLayout>
-                </com.google.android.material.card.MaterialCardView>
-
-                <!-- Order Terbaru Section -->
-                <TextView
+                <RelativeLayout
                     android:layout_width="match_parent"
                     android:layout_height="wrap_content"
-                    android:layout_marginTop="28dp"
-                    android:text="Order Proyek Terbaru"
-                    android:textColor="@color/textPrimary"
-                    android:textSize="17sp"
-                    android:textStyle="bold" />
-
-                <!-- Container for Recent Orders Cards -->
+                    android:layout_marginTop="22dp">
+                    <TextView
+                        android:textSize="16sp"
+                        android:textStyle="bold"
+                        android:textColor="@color/textPrimary"
+                        android:layout_width="wrap_content"
+                        android:layout_height="wrap_content"
+                        android:text="Pesanan Aktif Perlu Dikerjakan"
+                        android:layout_centerVertical="true"
+                        android:layout_alignParentStart="true" />
+                    <TextView
+                        android:textSize="13sp"
+                        android:textStyle="bold"
+                        android:textColor="@color/colorPrimary"
+                        android:id="@+id/txt_editor_see_orders"
+                        android:padding="4dp"
+                        android:layout_width="wrap_content"
+                        android:layout_height="wrap_content"
+                        android:text="Lihat Semua"
+                        android:layout_centerVertical="true"
+                        android:layout_alignParentEnd="true" />
+                </RelativeLayout>
                 <LinearLayout
+                    android:orientation="vertical"
                     android:id="@+id/editor_home_order_container"
+                    android:paddingBottom="24dp"
                     android:layout_width="match_parent"
                     android:layout_height="wrap_content"
-                    android:layout_marginTop="14dp"
-                    android:orientation="vertical" />
-
+                    android:layout_marginTop="12dp" />
             </LinearLayout>
-        </ScrollView>
-    </LinearLayout>
-
-    <include layout="@layout/layout_nav_animated" />
+        </LinearLayout>
+    </ScrollView>
+    <include
+        layout="@layout/layout_nav_animated" />
 </FrameLayout>

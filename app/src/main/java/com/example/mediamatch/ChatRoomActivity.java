@@ -56,6 +56,7 @@ public class ChatRoomActivity extends androidx.appcompat.app.AppCompatActivity {
     private EditText input;
     private ScrollView scroll;
     private CircleImageView imgOther;
+    private View onlineDot;
     private TextView title, status;
 
     // Attachment Preview Views
@@ -102,6 +103,7 @@ public class ChatRoomActivity extends androidx.appcompat.app.AppCompatActivity {
         input = findViewById(R.id.input_message);
         scroll = findViewById(R.id.message_scroll);
         imgOther = findViewById(R.id.img_other_profile);
+        onlineDot = findViewById(R.id.chat_online_dot);
         title = findViewById(R.id.chat_room_title);
         status = findViewById(R.id.chat_room_status);
 
@@ -112,6 +114,9 @@ public class ChatRoomActivity extends androidx.appcompat.app.AppCompatActivity {
         title.setText(getIntent().getStringExtra("otherName") == null ? "Chat" : getIntent().getStringExtra("otherName"));
         status.setText("Offline");
         status.setTextColor(Color.parseColor("#64748B"));
+        if (onlineDot != null) {
+            onlineDot.setBackgroundResource(R.drawable.circle_gray_dot);
+        }
 
         ImageView btnBack = findViewById(R.id.btn_back);
         if (btnBack != null) {
@@ -222,6 +227,7 @@ public class ChatRoomActivity extends androidx.appcompat.app.AppCompatActivity {
         if (uid == null || uid.trim().isEmpty() || uid.equals(myId)) {
             status.setText("Offline");
             status.setTextColor(Color.parseColor("#64748B"));
+            if (onlineDot != null) onlineDot.setBackgroundResource(R.drawable.circle_gray_dot);
             return;
         }
         FirebaseDatabase.getInstance().getReference("status").child(uid)
@@ -233,9 +239,11 @@ public class ChatRoomActivity extends androidx.appcompat.app.AppCompatActivity {
                         if (PresenceUtil.isFreshOnline(state, last)) {
                             status.setText("Online");
                             status.setTextColor(Color.parseColor("#22C55E"));
+                            if (onlineDot != null) onlineDot.setBackgroundResource(R.drawable.circle_green_dot);
                         } else {
                             status.setText(PresenceUtil.lastSeenText(last));
                             status.setTextColor(Color.parseColor("#64748B"));
+                            if (onlineDot != null) onlineDot.setBackgroundResource(R.drawable.circle_gray_dot);
                         }
                     }
 
@@ -293,11 +301,17 @@ public class ChatRoomActivity extends androidx.appcompat.app.AppCompatActivity {
                         String base64 = doc.getString("imageBase64");
 
                         boolean isMine = myId.equals(senderId);
+                        Boolean readObj = doc.getBoolean("isRead");
+                        boolean isRead = readObj != null && readObj;
+
+                        if (!isMine && !isRead) {
+                            doc.getReference().update("isRead", true);
+                        }
 
                         if ("image".equals(type) || (imageUrl != null && !imageUrl.isEmpty())) {
-                            messageContainer.addView(messageImage(imageUrl, base64, isMine, time, text));
+                            messageContainer.addView(messageImage(imageUrl, base64, isMine, time, text, isRead));
                         } else {
-                            messageContainer.addView(messageText(text, isMine, time));
+                            messageContainer.addView(messageText(text, isMine, time, isRead));
                         }
                     }
                     scroll.post(() -> scroll.fullScroll(ScrollView.FOCUS_DOWN));
@@ -364,7 +378,7 @@ public class ChatRoomActivity extends androidx.appcompat.app.AppCompatActivity {
 
         db.collection("chats").document(chatId).collection("messages").add(data).addOnSuccessListener(ref -> {
             Map<String, Object> upd = new HashMap<>();
-            upd.put("lastMessage", caption.isEmpty() ? "📷 Gambar" : "📷 " + caption);
+            upd.put("lastMessage", caption.isEmpty() ? "[Gambar]" : "[Gambar] " + caption);
             upd.put("lastSenderId", myId);
             upd.put("updatedAt", FieldValue.serverTimestamp());
             if (otherId != null && !otherId.trim().isEmpty() && !otherId.equals(myId)) {
@@ -453,12 +467,16 @@ public class ChatRoomActivity extends androidx.appcompat.app.AppCompatActivity {
     }
 
     private View messageText(String msg, boolean mine, String time) {
+        return messageText(msg, mine, time, false);
+    }
+
+    private View messageText(String msg, boolean mine, String time, boolean isRead) {
         MaterialCardView card = new MaterialCardView(this);
         card.setRadius(dp(18));
         card.setCardElevation(dp(mine ? 3 : 1));
-        card.setStrokeColor(mine ? Color.parseColor("#5D63FF") : getResources().getColor(R.color.borderLight));
+        card.setStrokeColor(mine ? getResources().getColor(R.color.colorCta) : getResources().getColor(R.color.borderLight));
         card.setStrokeWidth(dp(mine ? 0 : 1));
-        card.setCardBackgroundColor(mine ? Color.parseColor("#5D63FF") : getResources().getColor(R.color.cardSurface));
+        card.setCardBackgroundColor(mine ? getResources().getColor(R.color.colorCta) : getResources().getColor(R.color.cardSurface));
 
         LinearLayout box = new LinearLayout(this);
         box.setOrientation(LinearLayout.VERTICAL);
@@ -473,13 +491,27 @@ public class ChatRoomActivity extends androidx.appcompat.app.AppCompatActivity {
         box.addView(tv);
 
         if (!time.isEmpty()) {
+            LinearLayout timeRow = new LinearLayout(this);
+            timeRow.setOrientation(LinearLayout.HORIZONTAL);
+            timeRow.setGravity(Gravity.END | Gravity.CENTER_VERTICAL);
+            timeRow.setPadding(0, dp(4), 0, 0);
+
             TextView t = new TextView(this);
             t.setText(time);
             t.setTextSize(10);
-            t.setTextColor(mine ? Color.parseColor("#EEEEFF") : getResources().getColor(R.color.textMuted));
-            t.setGravity(Gravity.END);
-            t.setPadding(0, dp(4), 0, 0);
-            box.addView(t);
+            t.setTextColor(mine ? Color.parseColor("#FCE7EE") : getResources().getColor(R.color.textMuted));
+            timeRow.addView(t);
+
+            if (mine) {
+                TextView tick = new TextView(this);
+                tick.setText(isRead ? " | Dibaca" : " | Terkirim");
+                tick.setTextSize(10f);
+                tick.setTextColor(Color.parseColor(isRead ? "#67E8F9" : "#F5C2D1"));
+                tick.setTypeface(null, android.graphics.Typeface.BOLD);
+                timeRow.addView(tick);
+            }
+
+            box.addView(timeRow);
         }
 
         LinearLayout.LayoutParams lp = new LinearLayout.LayoutParams(-2, -2);
@@ -491,12 +523,16 @@ public class ChatRoomActivity extends androidx.appcompat.app.AppCompatActivity {
     }
 
     private View messageImage(String imageUrl, String base64, boolean mine, String time, String caption) {
+        return messageImage(imageUrl, base64, mine, time, caption, false);
+    }
+
+    private View messageImage(String imageUrl, String base64, boolean mine, String time, String caption, boolean isRead) {
         MaterialCardView card = new MaterialCardView(this);
         card.setRadius(dp(18));
         card.setCardElevation(dp(mine ? 3 : 1));
-        card.setStrokeColor(mine ? Color.parseColor("#5D63FF") : getResources().getColor(R.color.borderLight));
+        card.setStrokeColor(mine ? getResources().getColor(R.color.colorCta) : getResources().getColor(R.color.borderLight));
         card.setStrokeWidth(dp(mine ? 0 : 1));
-        card.setCardBackgroundColor(mine ? Color.parseColor("#5D63FF") : getResources().getColor(R.color.cardSurface));
+        card.setCardBackgroundColor(mine ? getResources().getColor(R.color.colorCta) : getResources().getColor(R.color.cardSurface));
         card.setClickable(true);
         card.setFocusable(true);
 
@@ -540,15 +576,29 @@ public class ChatRoomActivity extends androidx.appcompat.app.AppCompatActivity {
             box.addView(capTv);
         }
 
-        // Time stamp
+        // Time stamp + Read Receipt Ticks
         if (!time.isEmpty()) {
+            LinearLayout timeRow = new LinearLayout(this);
+            timeRow.setOrientation(LinearLayout.HORIZONTAL);
+            timeRow.setGravity(Gravity.END | Gravity.CENTER_VERTICAL);
+            timeRow.setPadding(0, dp(4), dp(6), 0);
+
             TextView t = new TextView(this);
             t.setText(time);
             t.setTextSize(10);
-            t.setTextColor(mine ? Color.parseColor("#EEEEFF") : getResources().getColor(R.color.textMuted));
-            t.setGravity(Gravity.END);
-            t.setPadding(0, dp(4), dp(6), 0);
-            box.addView(t);
+            t.setTextColor(mine ? Color.parseColor("#FCE7EE") : getResources().getColor(R.color.textMuted));
+            timeRow.addView(t);
+
+            if (mine) {
+                TextView tick = new TextView(this);
+                tick.setText(isRead ? " | Dibaca" : " | Terkirim");
+                tick.setTextSize(10f);
+                tick.setTextColor(Color.parseColor(isRead ? "#67E8F9" : "#F5C2D1"));
+                tick.setTypeface(null, android.graphics.Typeface.BOLD);
+                timeRow.addView(tick);
+            }
+
+            box.addView(timeRow);
         }
 
         LinearLayout.LayoutParams lp = new LinearLayout.LayoutParams(-2, -2);
@@ -594,7 +644,7 @@ public class ChatRoomActivity extends androidx.appcompat.app.AppCompatActivity {
         // Back Circle Button
         ImageView btnClose = new ImageView(this);
         btnClose.setImageResource(R.drawable.ic_back_ios);
-        btnClose.setColorFilter(Color.parseColor("#5D63FF"));
+        btnClose.setColorFilter(getResources().getColor(R.color.colorPrimary));
         btnClose.setPadding(dp(10), dp(10), dp(10), dp(10));
         btnClose.setBackgroundResource(R.drawable.circle_white_elevated);
         btnClose.setClickable(true);

@@ -29,7 +29,7 @@ public class ImageLoader {
             return;
         }
 
-        // Support raw base64 kalau suatu saat disimpan tanpa prefix data:image.
+        // Support raw base64 jika disimpan tanpa prefix data:image.
         if (!value.startsWith("http://") && !value.startsWith("https://")) {
             try {
                 byte[] bytes = Base64.decode(value, Base64.DEFAULT);

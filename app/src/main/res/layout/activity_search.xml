@@ -1,0 +1,319 @@
+<?xml version="1.0" encoding="utf-8"?>
+<LinearLayout xmlns:app="http://schemas.android.com/apk/res-auto" xmlns:android="http://schemas.android.com/apk/res/android"
+    android:orientation="vertical"
+    android:background="@color/colorBackground"
+    android:fitsSystemWindows="true"
+    android:layout_width="match_parent"
+    android:layout_height="match_parent">
+    <RelativeLayout
+        android:background="@color/colorSurface"
+        android:paddingLeft="12dp"
+        android:paddingRight="12dp"
+        android:layout_width="match_parent"
+        android:layout_height="64dp">
+        <ImageView
+            android:id="@+id/btn_back_search"
+            android:background="?attr/selectableItemBackgroundBorderless"
+            android:padding="10dp"
+            android:focusable="true"
+            android:clickable="true"
+            android:layout_width="40dp"
+            android:layout_height="40dp"
+            android:src="@drawable/ic_back_ios"
+            android:layout_centerVertical="true"
+            android:contentDescription="Kembali"
+            android:layout_alignParentStart="true"
+            app:tint="@color/textPrimary" />
+        <LinearLayout
+            android:gravity="center_vertical"
+            android:orientation="horizontal"
+            android:id="@+id/box_search_input"
+            android:background="@drawable/bg_payment_card"
+            android:paddingLeft="14dp"
+            android:paddingRight="12dp"
+            android:layout_width="match_parent"
+            android:layout_height="44dp"
+            android:layout_centerVertical="true"
+            android:layout_marginStart="6dp"
+            android:layout_marginEnd="8dp"
+            android:layout_toStartOf="@id/btn_filter_search"
+            android:layout_toEndOf="@id/btn_back_search">
+            <ImageView
+                android:layout_width="18dp"
+                android:layout_height="18dp"
+                android:src="@drawable/ic_search"
+                android:contentDescription="Search Icon"
+                android:layout_marginEnd="10dp"
+                app:tint="@color/colorPrimary" />
+            <EditText
+                android:textSize="13.5sp"
+                android:textColor="@color/textPrimary"
+                android:textColorHint="@color/textMuted"
+                android:id="@+id/input_search_query"
+                android:background="@null"
+                android:layout_width="0dp"
+                android:layout_height="match_parent"
+                android:hint="Cari jasa editing, kreator, paket..."
+                android:singleLine="true"
+                android:layout_weight="1"
+                android:inputType="text"
+                android:importantForAutofill="no" />
+            <ImageView
+                android:id="@+id/btn_clear_query"
+                android:background="?attr/selectableItemBackgroundBorderless"
+                android:padding="4dp"
+                android:focusable="true"
+                android:visibility="gone"
+                android:clickable="true"
+                android:layout_width="22dp"
+                android:layout_height="22dp"
+                android:src="@drawable/ic_close"
+                android:contentDescription="Hapus Pencarian"
+                app:tint="@color/textMuted" />
+        </LinearLayout>
+        <FrameLayout
+            android:id="@+id/btn_filter_search"
+            android:background="@drawable/bg_copy_badge"
+            android:focusable="true"
+            android:clickable="true"
+            android:layout_width="44dp"
+            android:layout_height="44dp"
+            android:layout_centerVertical="true"
+            android:layout_alignParentEnd="true">
+            <ImageView
+                android:layout_gravity="center"
+                android:layout_width="20dp"
+                android:layout_height="20dp"
+                android:src="@drawable/ic_tune"
+                app:tint="@color/colorPrimary" />
+            <View
+                android:layout_gravity="end|top"
+                android:id="@+id/filter_active_dot"
+                android:background="@drawable/circle_blue"
+                android:visibility="gone"
+                android:layout_width="9dp"
+                android:layout_height="9dp"
+                android:layout_marginTop="8dp"
+                android:layout_marginEnd="8dp" />
+        </FrameLayout>
+    </RelativeLayout>
+    <HorizontalScrollView
+        android:id="@+id/scroll_active_filters"
+        android:background="@color/colorSurface"
+        android:paddingLeft="14dp"
+        android:paddingTop="6dp"
+        android:paddingRight="14dp"
+        android:paddingBottom="8dp"
+        android:visibility="gone"
+        android:scrollbars="none"
+        android:layout_width="match_parent"
+        android:layout_height="wrap_content">
+        <LinearLayout
+            android:gravity="center_vertical"
+            android:orientation="horizontal"
+            android:id="@+id/container_active_filter_chips"
+            android:layout_width="wrap_content"
+            android:layout_height="wrap_content" />
+    </HorizontalScrollView>
+    <View
+        android:background="@color/borderLight"
+        android:layout_width="match_parent"
+        android:layout_height="1dp" />
+    <ScrollView
+        android:paddingBottom="40dp"
+        android:scrollbars="none"
+        android:clipToPadding="false"
+        android:layout_width="match_parent"
+        android:layout_height="0dp"
+        android:layout_weight="1">
+        <LinearLayout
+            android:orientation="vertical"
+            android:paddingLeft="18dp"
+            android:paddingTop="16dp"
+            android:paddingRight="18dp"
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content">
+            <HorizontalScrollView
+                android:scrollbars="none"
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content">
+                <LinearLayout
+                    android:orientation="horizontal"
+                    android:layout_width="wrap_content"
+                    android:layout_height="wrap_content">
+                    <TextView
+                        android:textSize="12.5sp"
+                        android:textStyle="bold"
+                        android:textColor="@color/colorPrimary"
+                        android:gravity="center"
+                        android:id="@+id/chip_cat_all"
+                        android:background="@drawable/bg_chip_selected"
+                        android:paddingLeft="16dp"
+                        android:paddingRight="16dp"
+                        android:focusable="true"
+                        android:clickable="true"
+                        android:layout_width="wrap_content"
+                        android:layout_height="38dp"
+                        android:text="Semua Jasa"
+                        android:layout_marginEnd="8dp" />
+                    <TextView
+                        android:textSize="12.5sp"
+                        android:textColor="@color/textSecondary"
+                        android:gravity="center"
+                        android:id="@+id/chip_cat_video"
+                        android:background="@drawable/bg_payment_card"
+                        android:paddingLeft="16dp"
+                        android:paddingRight="16dp"
+                        android:focusable="true"
+                        android:clickable="true"
+                        android:layout_width="wrap_content"
+                        android:layout_height="38dp"
+                        android:text="Video Editing"
+                        android:layout_marginEnd="8dp" />
+                    <TextView
+                        android:textSize="12.5sp"
+                        android:textColor="@color/textSecondary"
+                        android:gravity="center"
+                        android:id="@+id/chip_cat_foto"
+                        android:background="@drawable/bg_payment_card"
+                        android:paddingLeft="16dp"
+                        android:paddingRight="16dp"
+                        android:focusable="true"
+                        android:clickable="true"
+                        android:layout_width="wrap_content"
+                        android:layout_height="38dp"
+                        android:text="Fotografi &amp; Retouch"
+                        android:layout_marginEnd="8dp" />
+                    <TextView
+                        android:textSize="12.5sp"
+                        android:textColor="@color/textSecondary"
+                        android:gravity="center"
+                        android:id="@+id/chip_cat_uiux"
+                        android:background="@drawable/bg_payment_card"
+                        android:paddingLeft="16dp"
+                        android:paddingRight="16dp"
+                        android:focusable="true"
+                        android:clickable="true"
+                        android:layout_width="wrap_content"
+                        android:layout_height="38dp"
+                        android:text="UI/UX Design"
+                        android:layout_marginEnd="8dp" />
+                    <TextView
+                        android:textSize="12.5sp"
+                        android:textColor="@color/textSecondary"
+                        android:gravity="center"
+                        android:id="@+id/chip_cat_motion"
+                        android:background="@drawable/bg_payment_card"
+                        android:paddingLeft="16dp"
+                        android:paddingRight="16dp"
+                        android:focusable="true"
+                        android:clickable="true"
+                        android:layout_width="wrap_content"
+                        android:layout_height="38dp"
+                        android:text="Motion Graphics" />
+                </LinearLayout>
+            </HorizontalScrollView>
+            <TextView
+                android:textSize="15.5sp"
+                android:textStyle="bold"
+                android:textColor="@color/textPrimary"
+                android:id="@+id/txt_results_header"
+                android:visibility="gone"
+                android:layout_width="wrap_content"
+                android:layout_height="wrap_content"
+                android:layout_marginTop="18dp" />
+            <LinearLayout
+                android:orientation="vertical"
+                android:id="@+id/section_recent_searches"
+                android:background="@drawable/bg_payment_card"
+                android:padding="16dp"
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:layout_marginTop="18dp">
+                <RelativeLayout
+                    android:layout_width="match_parent"
+                    android:layout_height="wrap_content">
+                    <LinearLayout
+                        android:gravity="center_vertical"
+                        android:orientation="horizontal"
+                        android:layout_width="wrap_content"
+                        android:layout_height="wrap_content"
+                        android:layout_alignParentStart="true">
+                        <ImageView
+                            android:layout_width="16dp"
+                            android:layout_height="16dp"
+                            android:src="@drawable/ic_time_clock"
+                            app:tint="@color/textMuted" />
+                        <TextView
+                            android:textSize="14.5sp"
+                            android:textStyle="bold"
+                            android:textColor="@color/textPrimary"
+                            android:layout_width="wrap_content"
+                            android:layout_height="wrap_content"
+                            android:text="Pencarian Terakhir"
+                            android:layout_marginStart="6dp" />
+                    </LinearLayout>
+                    <TextView
+                        android:textSize="12sp"
+                        android:textStyle="bold"
+                        android:textColor="@color/colorPrimary"
+                        android:id="@+id/btn_clear_recent"
+                        android:background="?attr/selectableItemBackgroundBorderless"
+                        android:padding="4dp"
+                        android:focusable="true"
+                        android:clickable="true"
+                        android:layout_width="wrap_content"
+                        android:layout_height="wrap_content"
+                        android:text="Hapus Semua"
+                        android:layout_alignParentEnd="true" />
+                </RelativeLayout>
+                <LinearLayout
+                    android:orientation="vertical"
+                    android:id="@+id/container_recent_items"
+                    android:layout_width="match_parent"
+                    android:layout_height="wrap_content"
+                    android:layout_marginTop="10dp" />
+            </LinearLayout>
+            <LinearLayout
+                android:orientation="vertical"
+                android:id="@+id/section_popular_searches"
+                android:background="@drawable/bg_payment_card"
+                android:padding="16dp"
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:layout_marginTop="14dp">
+                <LinearLayout
+                    android:gravity="center_vertical"
+                    android:orientation="horizontal"
+                    android:layout_width="wrap_content"
+                    android:layout_height="wrap_content">
+                    <ImageView
+                        android:layout_width="16dp"
+                        android:layout_height="16dp"
+                        android:src="@drawable/ic_bolt"
+                        app:tint="@color/star_gold" />
+                    <TextView
+                        android:textSize="14.5sp"
+                        android:textStyle="bold"
+                        android:textColor="@color/textPrimary"
+                        android:layout_width="wrap_content"
+                        android:layout_height="wrap_content"
+                        android:text="Pencarian Populer di KuEditin"
+                        android:layout_marginStart="6dp" />
+                </LinearLayout>
+                <LinearLayout
+                    android:orientation="vertical"
+                    android:id="@+id/container_popular_tags"
+                    android:layout_width="match_parent"
+                    android:layout_height="wrap_content"
+                    android:layout_marginTop="12dp" />
+            </LinearLayout>
+            <LinearLayout
+                android:orientation="vertical"
+                android:id="@+id/search_results_container"
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:layout_marginTop="12dp" />
+        </LinearLayout>
+    </ScrollView>
+</LinearLayout>
