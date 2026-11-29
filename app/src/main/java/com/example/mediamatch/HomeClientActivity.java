@@ -103,13 +103,37 @@ public class HomeClientActivity extends androidx.appcompat.app.AppCompatActivity
         ChatUnreadUtil.listenUnreadBadge((TextView) findViewById(R.id.nav_chat), false);
 
         updateCategoryUI();
+        if (!cachedInterests.isEmpty()) {
+            userInterests.clear();
+            userInterests.addAll(cachedInterests);
+        }
+        if (!cachedEditors.isEmpty()) {
+            editors.clear();
+            editors.addAll(cachedEditors);
+            filterEditors();
+        }
         loadUserInterests();
+        loadEditorsFromFirebase();
     }
+
+    private static final List<EditorItem> cachedEditors = new ArrayList<>();
+    private static final List<String> cachedInterests = new ArrayList<>();
+    private String lastRenderSignature = "";
 
     @Override
     protected void onStart() {
         super.onStart();
         PresenceUtil.online();
+        AppNotificationUtil.start(this);
+    }
+
+    @Override
+    protected void onStop() {
+        super.onStop();
+        if (editorListener != null) {
+            editorListener.remove();
+            editorListener = null;
+        }
     }
 
     @Override
@@ -139,22 +163,34 @@ public class HomeClientActivity extends androidx.appcompat.app.AppCompatActivity
                             userInterests.add(String.valueOf(interest).toLowerCase().trim());
                         }
                     }
-                    loadEditorsFromFirebase();
+                    cachedInterests.clear();
+                    cachedInterests.addAll(userInterests);
+                    if (!editors.isEmpty()) {
+                        lastRenderSignature = "";
+                        filterEditors();
+                    }
                 })
-                .addOnFailureListener(e -> loadEditorsFromFirebase());
+                .addOnFailureListener(e -> {});
     }
 
     private void loadEditorsFromFirebase() {
-        editorContainer.removeAllViews();
-        editorContainer.addView(createLoadingState());
+        if (editors.isEmpty()) {
+            editorContainer.removeAllViews();
+            editorContainer.addView(createLoadingState());
+        }
 
         if (editorListener != null) editorListener.remove();
         editorListener = db.collection("user")
                 .whereEqualTo("role", "editor")
                 .addSnapshotListener((queryDocumentSnapshots, e) -> {
+                    if (isFinishing()) return;
                     if (e != null) {
                         editorContainer.removeAllViews();
                         editorContainer.addView(createMessageState("Gagal memuat editor: " + e.getMessage()));
+                        if (editors.isEmpty()) {
+                            editorContainer.removeAllViews();
+                            editorContainer.addView(createMessageState("Gagal memuat editor: " + e.getMessage()));
+                        }
                         return;
                     }
 
@@ -163,6 +199,8 @@ public class HomeClientActivity extends androidx.appcompat.app.AppCompatActivity
                         for (DocumentSnapshot doc : queryDocumentSnapshots.getDocuments()) {
                             editors.add(EditorItem.fromFirestore(doc));
                         }
+                        cachedEditors.clear();
+                        cachedEditors.addAll(editors);
                         filterEditors();
                     }
                 });
@@ -213,6 +251,20 @@ public class HomeClientActivity extends androidx.appcompat.app.AppCompatActivity
     private void filterEditors() {
         editorContainer.removeAllViews();
         String keyword = searchEditor.getText().toString().trim().toLowerCase();
+        int columns = getSharedPreferences("app_settings", MODE_PRIVATE).getInt("feed_grid_mode", 2);
+
+        StringBuilder sig = new StringBuilder();
+        sig.append(selectedCategory).append('|').append(keyword).append('|').append(currentPage).append('|').append(columns).append('|').append(editors.size());
+        for (EditorItem ed : editors) {
+            sig.append(';').append(ed.id).append(':').append(ed.name).append(':').append(ed.price).append(':').append(ed.rating).append(':').append(ed.isWorking).append(':').append(ed.isVerified).append(':').append(ed.statusStr);
+        }
+        String nextSig = sig.toString();
+        if (nextSig.equals(lastRenderSignature) && editorContainer.getChildCount() > 0) {
+            return;
+        }
+        lastRenderSignature = nextSig;
+
+        editorContainer.removeAllViews();
 
         List<EditorItem> filtered = new ArrayList<>();
 
@@ -246,8 +298,7 @@ public class HomeClientActivity extends androidx.appcompat.app.AppCompatActivity
             return;
         }
 
-        // Render Grid Mode (1 Column vs 2 Column) based on Setting
-        int columns = getSharedPreferences("app_settings", MODE_PRIVATE).getInt("feed_grid_mode", 2);
+        // Render Grid Mode (1 Column vs 2 Column) based on Setting (columns already loaded above)
 
         int totalItems = filtered.size();
         int maxItemsToShow = Math.min(currentPage * PAGE_SIZE, totalItems);
@@ -538,7 +589,7 @@ public class HomeClientActivity extends androidx.appcompat.app.AppCompatActivity
 
         TextView priceTv = new TextView(this);
         if (!item.isWorking) {
-            priceTv.setText("Sedang Sibuk");
+            priceTv.setText(getString(R.string.status_busy));
             priceTv.setTextColor(Color.parseColor("#D97706"));
         } else {
             String basePrice = item.price.equals("Rp0") ? "Hubungi" : item.price;
@@ -564,7 +615,7 @@ public class HomeClientActivity extends androidx.appcompat.app.AppCompatActivity
     }
 
     private View createLoadingState() {
-        return createMessageState("Memuat editor...");
+        return createMessageState(getString(R.string.loading_editors));
     }
 
     private View createMessageState(String message) {

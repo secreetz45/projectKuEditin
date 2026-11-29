@@ -107,7 +107,7 @@ public class EditServiceActivity extends androidx.appcompat.app.AppCompatActivit
                         renderSampleThumbnails();
                         if (btnUploadSample != null) {
                             btnUploadSample.setText("+ Tambah Foto Sampel Karya (" + sampleImagesList.size() + " Foto)");
-                            btnUploadSample.setTextColor(Color.parseColor("#166534"));
+                            btnUploadSample.setTextColor(getResources().getColor(R.color.success));
                         }
                         Toast.makeText(EditServiceActivity.this, "Foto portofolio berhasil ditambahkan", Toast.LENGTH_SHORT).show();
                     }

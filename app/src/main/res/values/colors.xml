@@ -53,7 +53,7 @@
     <color name="highlighted_text_material_dark">#66F47292</color>
     <color name="highlighted_text_material_light">#667F1D3A</color>
     <color name="hint_color">#FFA38C95</color>
-    <color name="icon_background">#FFFFFFFF</color>
+    <color name="icon_background">#FF7F1D3A</color>
     <color name="keyframe_gold">#FFF59E0B</color>
     <color name="neon_cyan">#FF0284C7</color>
     <color name="neon_cyan_glow">#200284C7</color>
@@ -92,4 +92,8 @@
     <color name="track_v1">#FF881337</color>
     <color name="warning">#FFF59E0B</color>
     <color name="white">#FFFFFFFF</color>
+    <color name="statusSuccessText">#FF059669</color>
+    <color name="statusInfoText">#FF0284C7</color>
+    <color name="statusPinkText">#FFDB2777</color>
+    <color name="statusErrorText">#FFDC2626</color>
 </resources>

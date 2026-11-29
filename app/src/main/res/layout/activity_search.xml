@@ -46,14 +46,14 @@
                 android:layout_marginEnd="10dp"
                 app:tint="@color/colorPrimary" />
             <EditText
-                android:textSize="13.5sp"
+                android:textSize="14sp"
                 android:textColor="@color/textPrimary"
                 android:textColorHint="@color/textMuted"
                 android:id="@+id/input_search_query"
                 android:background="@null"
                 android:layout_width="0dp"
                 android:layout_height="match_parent"
-                android:hint="Cari jasa editing, kreator, paket..."
+                android:hint="@string/hint_search_service"
                 android:singleLine="true"
                 android:layout_weight="1"
                 android:inputType="text"
@@ -142,7 +142,7 @@
                     android:layout_width="wrap_content"
                     android:layout_height="wrap_content">
                     <TextView
-                        android:textSize="12.5sp"
+                        android:textSize="13sp"
                         android:textStyle="bold"
                         android:textColor="@color/colorPrimary"
                         android:gravity="center"
@@ -157,7 +157,7 @@
                         android:text="Semua Jasa"
                         android:layout_marginEnd="8dp" />
                     <TextView
-                        android:textSize="12.5sp"
+                        android:textSize="13sp"
                         android:textColor="@color/textSecondary"
                         android:gravity="center"
                         android:id="@+id/chip_cat_video"
@@ -171,7 +171,7 @@
                         android:text="Video Editing"
                         android:layout_marginEnd="8dp" />
                     <TextView
-                        android:textSize="12.5sp"
+                        android:textSize="13sp"
                         android:textColor="@color/textSecondary"
                         android:gravity="center"
                         android:id="@+id/chip_cat_foto"
@@ -185,7 +185,7 @@
                         android:text="Fotografi &amp; Retouch"
                         android:layout_marginEnd="8dp" />
                     <TextView
-                        android:textSize="12.5sp"
+                        android:textSize="13sp"
                         android:textColor="@color/textSecondary"
                         android:gravity="center"
                         android:id="@+id/chip_cat_uiux"
@@ -199,7 +199,7 @@
                         android:text="UI/UX Design"
                         android:layout_marginEnd="8dp" />
                     <TextView
-                        android:textSize="12.5sp"
+                        android:textSize="13sp"
                         android:textColor="@color/textSecondary"
                         android:gravity="center"
                         android:id="@+id/chip_cat_motion"
@@ -214,7 +214,7 @@
                 </LinearLayout>
             </HorizontalScrollView>
             <TextView
-                android:textSize="15.5sp"
+                android:textSize="16sp"
                 android:textStyle="bold"
                 android:textColor="@color/textPrimary"
                 android:id="@+id/txt_results_header"
@@ -245,7 +245,7 @@
                             android:src="@drawable/ic_time_clock"
                             app:tint="@color/textMuted" />
                         <TextView
-                            android:textSize="14.5sp"
+                            android:textSize="15sp"
                             android:textStyle="bold"
                             android:textColor="@color/textPrimary"
                             android:layout_width="wrap_content"
@@ -293,7 +293,7 @@
                         android:src="@drawable/ic_bolt"
                         app:tint="@color/star_gold" />
                     <TextView
-                        android:textSize="14.5sp"
+                        android:textSize="15sp"
                         android:textStyle="bold"
                         android:textColor="@color/textPrimary"
                         android:layout_width="wrap_content"

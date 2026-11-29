@@ -19,7 +19,7 @@
             android:textColor="@color/textPrimary"
             android:layout_width="0dp"
             android:layout_height="wrap_content"
-            android:text="Pilih Peran Akun"
+            android:text="@string/form_dialog_role_title"
             android:layout_weight="1" />
         <LinearLayout
             android:gravity="center_vertical"
@@ -46,12 +46,12 @@
         </LinearLayout>
     </LinearLayout>
     <TextView
-        android:textSize="12.5sp"
+        android:textSize="13sp"
         android:textColor="@color/textMuted"
         android:layout_width="match_parent"
         android:layout_height="wrap_content"
         android:layout_marginTop="4dp"
-        android:text="Pilih peran Anda untuk melanjutkan pendaftaran di KuEditin."
+        android:text="@string/form_dialog_role_sub"
         android:lineSpacingExtra="1.5dp" />
     <com.google.android.material.card.MaterialCardView
         android:id="@+id/card_role_editor"
@@ -99,14 +99,14 @@
                     android:textColor="@color/textPrimary"
                     android:layout_width="wrap_content"
                     android:layout_height="wrap_content"
-                    android:text="Saya Editor" />
+                    android:text="@string/form_role_editor" />
                 <TextView
-                    android:textSize="11.5sp"
+                    android:textSize="12sp"
                     android:textColor="@color/textSecondary"
                     android:layout_width="wrap_content"
                     android:layout_height="wrap_content"
                     android:layout_marginTop="2dp"
-                    android:text="Terima order jasa &amp; kelola progres proyek"
+                    android:text="@string/form_dialog_editor_desc"
                     android:lineSpacingExtra="1dp" />
             </LinearLayout>
             <ImageView
@@ -162,14 +162,14 @@
                     android:textColor="@color/textPrimary"
                     android:layout_width="wrap_content"
                     android:layout_height="wrap_content"
-                    android:text="Saya Klien" />
+                    android:text="@string/form_role_client" />
                 <TextView
-                    android:textSize="11.5sp"
+                    android:textSize="12sp"
                     android:textColor="@color/textSecondary"
                     android:layout_width="wrap_content"
                     android:layout_height="wrap_content"
                     android:layout_marginTop="2dp"
-                    android:text="Cari editor profesional &amp; pesan paket jasa"
+                    android:text="@string/form_dialog_client_desc"
                     android:lineSpacingExtra="1dp" />
             </LinearLayout>
             <ImageView
@@ -191,5 +191,5 @@
         android:layout_width="match_parent"
         android:layout_height="40dp"
         android:layout_marginTop="12dp"
-        android:text="Batal" />
+        android:text="@string/common_cancel" />
 </LinearLayout>

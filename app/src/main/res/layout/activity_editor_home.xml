@@ -47,7 +47,7 @@
                             android:textColor="@color/textSecondary"
                             android:layout_width="wrap_content"
                             android:layout_height="wrap_content"
-                            android:text="Siap Order"
+                            android:text="@string/editor_ready"
                             android:layout_marginEnd="6dp" />
                         <com.google.android.material.switchmaterial.SwitchMaterial
                             android:id="@+id/switch_is_working"
@@ -68,14 +68,14 @@
                         android:id="@+id/txt_editor_welcome"
                         android:layout_width="wrap_content"
                         android:layout_height="wrap_content"
-                        android:text="Selamat Datang, Editor" />
+                        android:text="@string/editor_welcome" />
                     <TextView
-                        android:textSize="12.5sp"
+                        android:textSize="13sp"
                         android:textColor="@color/textSecondary"
                         android:layout_width="wrap_content"
                         android:layout_height="wrap_content"
                         android:layout_marginTop="3dp"
-                        android:text="Kelola pesanan aktif dan pantau ringkasan pendapatan Anda" />
+                        android:text="@string/editor_welcome_sub" />
                 </LinearLayout>
             </LinearLayout>
             <View
@@ -111,11 +111,11 @@
                                 android:textColor="@color/textSecondary"
                                 android:layout_width="wrap_content"
                                 android:layout_height="wrap_content"
-                                android:text="Total Pendapatan Selesai"
+                                android:text="@string/editor_total_income"
                                 android:layout_centerVertical="true"
                                 android:layout_alignParentStart="true" />
                             <TextView
-                                android:textSize="10.5sp"
+                                android:textSize="11sp"
                                 android:textStyle="bold"
                                 android:textColor="@color/colorPrimary"
                                 android:background="@drawable/bg_badge_escrow"
@@ -139,12 +139,12 @@
                             android:layout_marginTop="8dp"
                             android:text="Rp 0" />
                         <TextView
-                            android:textSize="11.5sp"
+                            android:textSize="12sp"
                             android:textColor="@color/textMuted"
                             android:layout_width="wrap_content"
                             android:layout_height="wrap_content"
                             android:layout_marginTop="2dp"
-                            android:text="Diteruskan otomatis ke saldo setelah pesanan disetujui oleh klien" />
+                            android:text="@string/editor_income_note" />
                         <View
                             android:background="@color/borderLight"
                             android:layout_width="match_parent"
@@ -165,12 +165,12 @@
                                 android:layout_weight="1"
                                 android:layout_marginEnd="6dp">
                                 <TextView
-                                    android:textSize="9.5sp"
+                                    android:textSize="10sp"
                                     android:textStyle="bold"
                                     android:textColor="@color/textMuted"
                                     android:layout_width="wrap_content"
                                     android:layout_height="wrap_content"
-                                    android:text="TOTAL ORDER" />
+                                    android:text="@string/editor_total_order" />
                                 <TextView
                                     android:textSize="18sp"
                                     android:textStyle="bold"
@@ -199,7 +199,7 @@
                                 android:layout_marginStart="3dp"
                                 android:layout_marginEnd="3dp">
                                 <TextView
-                                    android:textSize="9.5sp"
+                                    android:textSize="10sp"
                                     android:textStyle="bold"
                                     android:textColor="@color/colorPrimary"
                                     android:layout_width="wrap_content"
@@ -232,7 +232,7 @@
                                 android:layout_weight="1"
                                 android:layout_marginStart="6dp">
                                 <TextView
-                                    android:textSize="9.5sp"
+                                    android:textSize="10sp"
                                     android:textStyle="bold"
                                     android:textColor="@color/success"
                                     android:layout_width="wrap_content"

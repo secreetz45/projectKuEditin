@@ -133,7 +133,7 @@ public class EditorHomeActivity extends androidx.appcompat.app.AppCompatActivity
         String uid = auth.getCurrentUser().getUid();
         if (orderContainer != null) {
             orderContainer.removeAllViews();
-            orderContainer.addView(messageView("Memuat performa kerja..."));
+            orderContainer.addView(messageView(getString(R.string.loading_performance)));
         }
 
         if (dashboardListener != null) dashboardListener.remove();
@@ -181,7 +181,7 @@ public class EditorHomeActivity extends androidx.appcompat.app.AppCompatActivity
 
         if (performanceSummary != null) {
             if (total == 0) {
-                performanceSummary.setText("Belum ada order. Performa akan muncul setelah client memesan.");
+                performanceSummary.setText(getString(R.string.empty_performance_editor));
             } else {
                 int percent = (done * 100) / total;
                 performanceSummary.setText("Penyelesaian Proyek: " + percent + "% • Potongan Sistem 10%");
@@ -322,6 +322,7 @@ public class EditorHomeActivity extends androidx.appcompat.app.AppCompatActivity
     protected void onStart() {
         super.onStart();
         PresenceUtil.online();
+        AppNotificationUtil.start(this);
     }
 
     @Override

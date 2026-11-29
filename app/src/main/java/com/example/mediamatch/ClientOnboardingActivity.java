@@ -19,7 +19,7 @@ import java.util.HashMap;
 import java.util.List;
 import java.util.Map;
 
-public class ClientOnboardingActivity extends Activity {
+public class ClientOnboardingActivity extends androidx.appcompat.app.AppCompatActivity {
     private TextView txtStep, txtQuestion, btnPrev, btnNext;
     private LinearLayout optionContainer;
     private View progressBar;
@@ -37,6 +37,7 @@ public class ClientOnboardingActivity extends Activity {
 
     @Override
     protected void onCreate(Bundle b) {
+        ThemeUtil.applyTheme(this);
         super.onCreate(b);
         setContentView(R.layout.activity_client_onboarding);
 

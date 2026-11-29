@@ -313,7 +313,7 @@ public class DetailEditorActivity extends androidx.appcompat.app.AppCompatActivi
         if (btnOrder instanceof TextView) {
             TextView orderTv = (TextView) btnOrder;
             if (!editorIsWorking) {
-                orderTv.setText("Editor Sedang Sibuk");
+                orderTv.setText(getString(R.string.status_editor_busy));
                 orderTv.setTextColor(Color.parseColor("#64748B"));
                 orderTv.setBackgroundResource(R.drawable.bg_chip);
             } else {

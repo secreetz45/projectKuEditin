@@ -1,0 +1,467 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>KuEditin — Creative Marketplace & Escrow Platform</title>
+  <link rel="icon" type="image/png" href="assets/icon-kueditin.png" />
+  <link rel="stylesheet" href="css/web-app.css?v=5" />
+  <style>
+    .divider-or {
+      display: flex;
+      align-items: center;
+      gap: 12px;
+      margin: 16px 0;
+      color: var(--text-muted);
+      font-size: 12px;
+    }
+    .divider-or::before, .divider-or::after {
+      content: "";
+      flex: 1;
+      height: 1px;
+      background: var(--border);
+    }
+    .btn-google {
+      width: 100%;
+      background: var(--surface);
+      border: 1px solid var(--border);
+      color: var(--text);
+      border-radius: 10px;
+      height: 44px;
+      font-size: 13.5px;
+      font-weight: 700;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 10px;
+      cursor: pointer;
+    }
+    .btn-google:hover { border-color: var(--primary); background: var(--surface-alt); }
+    .role-choice-card {
+      border: 1.5px solid var(--border);
+      background: var(--surface-alt);
+      border-radius: 14px;
+      padding: 15px 16px;
+      cursor: pointer;
+      display: flex;
+      align-items: flex-start;
+      gap: 12px;
+      margin-bottom: 12px;
+      transition: border-color 0.15s ease, background 0.15s ease;
+    }
+    .role-choice-card:hover {
+      border-color: var(--primary);
+      background: var(--primary-soft);
+    }
+    .role-icon {
+      width: 40px;
+      height: 40px;
+      border-radius: 11px;
+      background: var(--primary-soft);
+      color: var(--primary);
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      flex-shrink: 0;
+      font-weight: 800;
+    }
+    .step-bar-wrap { margin-bottom: 16px; }
+    .step-label {
+      font-size: 12px;
+      font-weight: 700;
+      color: var(--primary);
+      margin-bottom: 6px;
+      display: flex;
+      justify-content: space-between;
+    }
+    .step-track {
+      height: 6px;
+      background: var(--surface-alt);
+      border-radius: 999px;
+      overflow: hidden;
+    }
+    .step-fill {
+      height: 100%;
+      background: #7F1D3A;
+      transition: width 0.2s ease;
+    }
+    .photo-picker {
+      display: flex;
+      align-items: center;
+      gap: 12px;
+      margin-bottom: 14px;
+    }
+    .photo-circle {
+      width: 56px;
+      height: 56px;
+      border-radius: 50%;
+      background: var(--primary-soft);
+      border: 1.5px dashed var(--primary);
+      color: var(--primary);
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      overflow: hidden;
+      flex-shrink: 0;
+      font-size: 11px;
+      font-weight: 700;
+    }
+    .photo-circle img { width: 100%; height: 100%; object-fit: cover; }
+    .skill-check-list {
+      display: flex;
+      flex-direction: column;
+      gap: 8px;
+      margin-bottom: 14px;
+    }
+    .skill-check-item {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      padding: 10px 12px;
+      border: 1px solid var(--border);
+      border-radius: 10px;
+      background: var(--surface-alt);
+      font-size: 13px;
+      cursor: pointer;
+    }
+    .skill-check-item input { accent-color: #7F1D3A; width: 16px; height: 16px; }
+    .check-row {
+      display: flex;
+      align-items: flex-start;
+      gap: 9px;
+      font-size: 12.5px;
+      color: var(--text-secondary);
+      margin: 12px 0 16px;
+      cursor: pointer;
+    }
+    .check-row input { accent-color: #7F1D3A; margin-top: 3px; }
+    .google-badge-bar {
+      background: var(--primary-soft);
+      color: var(--primary);
+      font-size: 12px;
+      font-weight: 700;
+      padding: 8px 12px;
+      border-radius: 9px;
+      margin-bottom: 12px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+    }
+  </style>
+</head>
+<body>
+  <div class="auth-shell">
+    <aside class="auth-brand-pane">
+      <div>
+        <img src="assets/logo-kueditin-light.png" alt="KuEditin" style="height: 36px;" onerror="this.style.display='none'" />
+        <h1 id="brandHeadline">Marketplace Jasa Editing Kreatif Berbasis Escrow</h1>
+        <p id="brandSub">Temukan editor video, desainer grafis, motion designer, dan UI/UX terverifikasi dengan perlindungan dana Rekening Bersama.</p>
+        <div class="feature-pills">
+          <div class="feature-pill" style="display:flex;align-items:center;gap:10px;"><svg width="18" height="18" viewBox="0 0 24 24" fill="currentColor"><path d="M12,1L3,5v6c0,5.55 3.84,10.74 9,12c5.16,-1.26 9,-6.45 9,-12V5l-9,-4zm-2,16l-4,-4l1.41,-1.41L10,14.17l6.59,-6.59L18,9l-8,8z"/></svg><span id="feat1"><strong>Perlindungan Escrow</strong> — Dana klien aman hingga hasil akhir disetujui.</span></div>
+          <div class="feature-pill" style="display:flex;align-items:center;gap:10px;"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" style="flex-shrink:0;"><rect x="5" y="2" width="14" height="20" rx="2"/><line x1="12" y1="18" x2="12.01" y2="18"/></svg><span id="feat2"><strong>Sinkron Web &amp; Android</strong> — Pesanan, chat real-time, dan saldo terhubung langsung.</span></div>
+          <div class="feature-pill" style="display:flex;align-items:center;gap:10px;"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" style="flex-shrink:0;"><path d="M17 21v-2a4 4 0 0 0-4-4H5a4 4 0 0 0-4 4v2"/><circle cx="9" cy="7" r="4"/><path d="M23 21v-2a4 4 0 0 0-3-3.87"/><path d="M16 3.13a4 4 0 0 1 0 7.75"/></svg><span id="feat3"><strong>Portal Klien &amp; Editor</strong> — Kelola proyek kreatif dari browser maupun aplikasi HP.</span></div>
+        </div>
+      </div>
+      <div style="font-size: 13px; opacity: 0.85;">
+        <a href="/guide" style="color: #FFFFFF; text-decoration: underline;" id="linkGuideHero">Baca Panduan Penggunaan KuEditin</a>
+      </div>
+    </aside>
+
+    <section class="auth-form-pane">
+      <div class="auth-topbar">
+        <a href="/guide" class="btn btn-outline btn-sm">
+          <svg width="15" height="15" viewBox="0 0 24 24" fill="currentColor"><path d="M11,7h2v2h-2zm0,4h2v6h-2zm1,-9C6.48,2 2,6.48 2,12s4.48,10 10,10 10,-4.48 10,-10S17.52,2 12,2zm0,18c-4.41,0 -8,-3.59 -8,-8s3.59,-8 8,-8 8,3.59 8,8 -3.59,8 -8,8z"/></svg>
+          <span id="btnGuideTop">Panduan</span>
+        </a>
+        <button class="icon-btn" id="themeToggle" type="button" title="Tema">
+          <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M21 12.79A9 9 0 1 1 11.21 3 7 7 0 0 0 21 12.79z"/></svg>
+        </button>
+        <div class="lang-switch">
+          <button class="lang-btn" data-lang="id" type="button">ID</button>
+          <button class="lang-btn" data-lang="en" type="button">EN</button>
+          <button class="lang-btn" data-lang="ms" type="button">MS</button>
+        </div>
+      </div>
+
+      <div class="auth-card" style="max-width: 460px;">
+        <div style="text-align: center; margin-bottom: 16px;">
+          <img class="brand-logo-img" src="assets/logo-kueditin.png" alt="KuEditin" style="height: 30px; margin-bottom: 6px;" onerror="this.style.display='none'" />
+          <h2 id="cardTitle" style="font-size: 20px; font-weight: 800;">Selamat Datang</h2>
+          <p id="cardSub" style="font-size: 12.5px; color: var(--text-muted);">Masuk untuk mengelola proyek dan pesanan multimedia Anda</p>
+        </div>
+
+        <div class="auth-tabs" id="mainAuthTabs">
+          <button class="auth-tab active" id="tabLogin" type="button">Masuk</button>
+          <button class="auth-tab" id="tabRegister" type="button">Daftar Sekarang</button>
+        </div>
+
+        <div id="googleConnectedBanner" class="google-badge-bar hidden">
+          <span id="txtGoogleConnected">Google Login Terhubung</span>
+          <button type="button" id="btnCancelGoogle" style="border:0; background:transparent; color:var(--primary); font-weight:700; cursor:pointer; font-size:11.5px;">Ganti Akun</button>
+        </div>
+
+        <!-- 1. LOGIN VIEW -->
+        <div id="viewLogin">
+          <form id="loginForm">
+            <div class="field">
+              <label for="loginEmail" id="lblLoginEmail">Alamat Email</label>
+              <input class="input" id="loginEmail" type="email" required placeholder="nama@email.com" />
+            </div>
+            <div class="field">
+              <label for="loginPass" id="lblLoginPass">Kata Sandi</label>
+              <input class="input" id="loginPass" type="password" required placeholder="Masukkan kata sandi" />
+            </div>
+            <div style="text-align:right; margin:-6px 0 12px;">
+              <button type="button" id="btnForgotPass" style="border:0; background:transparent; color:var(--primary); font-size:12.5px; font-weight:700; cursor:pointer;">Lupa Kata Sandi?</button>
+            </div>
+            <button class="btn btn-primary btn-block" id="btnLoginSubmit" type="submit">Masuk</button>
+          </form>
+
+          <div class="divider-or" id="txtOrWith">atau masuk dengan</div>
+
+          <button class="btn-google" id="btnGoogleSignIn" type="button">
+            <svg width="18" height="18" viewBox="0 0 48 48"><path fill="#EA4335" d="M24 9.5c3.54 0 6.71 1.22 9.21 3.6l6.85-6.85C35.9 2.38 30.47 0 24 0 14.62 0 6.51 5.38 2.56 13.22l7.98 6.19C12.43 13.72 17.74 9.5 24 9.5z"/><path fill="#4285F4" d="M46.98 24.55c0-1.57-.15-3.09-.38-4.55H24v9.02h12.94c-.58 2.96-2.26 5.48-4.78 7.18l7.73 6c4.51-4.18 7.09-10.36 7.09-17.65z"/><path fill="#FBBC05" d="M10.53 28.59c-.48-1.45-.76-2.99-.76-4.59s.27-3.14.76-4.59l-7.98-6.19C.92 16.46 0 20.12 0 24c0 3.88.92 7.54 2.56 10.78l7.97-6.19z"/><path fill="#34A853" d="M24 48c6.48 0 11.93-2.13 15.89-5.81l-7.73-6c-2.15 1.45-4.92 2.3-8.16 2.3-6.26 0-11.57-4.22-13.47-9.91l-7.98 6.19C6.51 42.62 14.62 48 24 48z"/></svg>
+            <span id="txtGoogleBtn">Lanjutkan dengan Google</span>
+          </button>
+        </div>
+
+        <!-- 2. CHOOSE ROLE VIEW (Matches RegisterRoleActivity) -->
+        <div id="viewChooseRole" class="hidden">
+          <div style="margin-bottom: 14px;">
+            <h3 id="roleHead" style="font-size: 16px; font-weight: 800; margin-bottom: 3px;">Bagaimana Anda ingin menggunakan KuEditin?</h3>
+            <p id="roleSub" style="font-size: 12.5px; color: var(--text-muted);">Pilih peran akun Anda untuk pengalaman yang sesuai</p>
+          </div>
+
+          <div class="role-choice-card" id="pickRoleClient">
+            <div class="role-icon">
+              <svg width="20" height="20" viewBox="0 0 24 24" fill="currentColor"><path d="M12 12c2.21 0 4-1.79 4-4s-1.79-4-4-4-4 1.79-4 4 1.79 4 4 4zm0 2c-2.67 0-8 1.34-8 4v2h16v-2c0-2.66-5.33-4-8-4z"/></svg>
+            </div>
+            <div>
+              <div style="font-weight: 800; font-size: 14.5px; color: var(--text);" id="roleClientTitle">Saya Klien</div>
+              <div style="font-size: 12.5px; color: var(--text-secondary); margin-top: 2px;" id="roleClientDesc">Cari dan pesan jasa video editing, photo retouch, serta visual kreatif.</div>
+            </div>
+          </div>
+
+          <div class="role-choice-card" id="pickRoleEditor">
+            <div class="role-icon">
+              <svg width="20" height="20" viewBox="0 0 24 24" fill="currentColor"><path d="M19.14,12.94c0.04,-0.3 0.06,-0.61 0.06,-0.94c0,-0.32 -0.02,-0.64 -0.07,-0.94l2.03,-1.58c0.18,-0.14 0.23,-0.41 0.12,-0.61l-1.92,-3.32c-0.12,-0.22 -0.37,-0.29 -0.59,-0.22l-2.39,0.96c-0.5,-0.38 -1.03,-0.7 -1.62,-0.94l-0.36,-2.54c-0.04,-0.24 -0.24,-0.41 -0.48,-0.41h-3.84c-0.24,0 -0.43,0.17 -0.47,0.41L8.85,5.35c-0.58,0.24 -1.12,0.56 -1.62,0.94L4.84,5.33c-0.22,-0.07 -0.47,0 -0.59,0.22L2.33,8.87c-0.11,0.2 -0.06,0.47 0.12,0.61l2.03,1.58c-0.05,0.3 -0.07,0.62 -0.07,0.94c0,0.32 0.02,0.64 0.07,0.94l-2.03,1.58c-0.18,0.14 -0.23,0.41 -0.12,0.61l1.92,3.32c0.12,0.22 0.37,0.29 0.59,0.22l2.39,-0.96c0.5,0.38 1.03,0.7 1.62,0.94l0.36,2.54c0.05,0.24 0.24,0.41 0.48,0.41h3.84c0.24,0 0.44,-0.17 0.47,-0.41l0.36,-2.54c0.59,-0.24 1.13,-0.56 1.62,-0.94l2.39,0.96c0.22,0.07 0.47,0 0.59,-0.22l1.92,-3.32c0.12,-0.2 0.07,-0.47 -0.12,-0.61l-2.01,-1.58zM12,15.6c-1.98,0 -3.6,-1.62 -3.6,-3.6s1.62,-3.6 3.6,-3.6s3.6,1.62 3.6,3.6s-1.62,3.6 -3.6,3.6z"/></svg>
+            </div>
+            <div>
+              <div style="font-weight: 800; font-size: 14.5px; color: var(--text);" id="roleEditorTitle">Saya Editor</div>
+              <div style="font-size: 12.5px; color: var(--text-secondary); margin-top: 2px;" id="roleEditorDesc">Tawarkan keahlian editing Anda, dapatkan proyek klien, dan raih penghasilan.</div>
+            </div>
+          </div>
+        </div>
+
+        <!-- 3. REGISTER CLIENT VIEW (Matches RegisterClientActivity) -->
+        <form id="viewRegClient" class="hidden">
+          <div style="display:flex; align-items:center; justify-content:space-between; margin-bottom:12px;">
+            <div>
+              <h3 id="regClientHead" style="font-size:16px; font-weight:800;">Buat Akun Klien</h3>
+              <p id="regClientSub" style="font-size:12px; color:var(--text-muted);">Daftar untuk memesan jasa multimedia secara aman</p>
+            </div>
+            <button type="button" class="btn btn-outline btn-sm" id="btnBackFromClient">Kembali</button>
+          </div>
+
+          <div class="photo-picker">
+            <div class="photo-circle" id="clientPhotoPreview">FOTO</div>
+            <div>
+              <label class="btn btn-outline btn-sm" style="cursor:pointer;">
+                <span id="lblClientPhoto">Foto Profil (Opsional)</span>
+                <input type="file" id="clientPhotoInput" accept="image/*" style="display:none;" />
+              </label>
+            </div>
+          </div>
+
+          <div class="field">
+            <label for="cName" id="lblCName">Nama Lengkap *</label>
+            <input class="input" id="cName" type="text" required placeholder="Nama lengkap Anda" />
+          </div>
+          <div class="field">
+            <label for="cEmail" id="lblCEmail">Alamat Email *</label>
+            <input class="input" id="cEmail" type="email" required placeholder="nama@email.com" />
+          </div>
+          <div class="field">
+            <label for="cPhone" id="lblCPhone">Nomor WhatsApp *</label>
+            <input class="input" id="cPhone" type="tel" required placeholder="Contoh: 081234567890" />
+          </div>
+          <div id="clientPassFields">
+            <div class="field">
+              <label for="cPass" id="lblCPass">Kata Sandi *</label>
+              <input class="input" id="cPass" type="password" minlength="6" placeholder="Minimal 6 karakter" />
+            </div>
+            <div class="field">
+              <label for="cPassConfirm" id="lblCPassConfirm">Konfirmasi Kata Sandi *</label>
+              <input class="input" id="cPassConfirm" type="password" minlength="6" placeholder="Ulangi kata sandi" />
+            </div>
+          </div>
+
+          <label class="check-row">
+            <input type="checkbox" id="cAgree" required />
+            <span id="lblCAgree">Saya menyetujui <a href="/guide" target="_blank">Syarat &amp; Ketentuan</a> KuEditin.</span>
+          </label>
+
+          <button class="btn btn-primary btn-block" id="btnSubmitClient" type="submit">Daftar Sekarang</button>
+        </form>
+
+        <!-- 4. REGISTER EDITOR 3-STEP VIEW (Matches RegisterEditorActivity) -->
+        <form id="viewRegEditor" class="hidden">
+          <div style="display:flex; align-items:center; justify-content:space-between; margin-bottom:10px;">
+            <h3 id="regEditorHead" style="font-size:16px; font-weight:800;">Pendaftaran Editor</h3>
+            <button type="button" class="btn btn-outline btn-sm" id="btnBackFromEditor">Kembali</button>
+          </div>
+
+          <div class="step-bar-wrap">
+            <div class="step-label">
+              <span id="edStepText">Langkah 1 dari 3: Data Diri</span>
+              <span id="edStepPct">33%</span>
+            </div>
+            <div class="step-track"><div class="step-fill" id="edStepFill" style="width: 33%;"></div></div>
+          </div>
+
+          <!-- Step 1: Data Diri -->
+          <div id="edStep1">
+            <div class="photo-picker">
+              <div class="photo-circle" id="editorPhotoPreview">FOTO</div>
+              <div>
+                <label class="btn btn-outline btn-sm" style="cursor:pointer;">
+                  <span id="lblEditorPhoto">Foto Profil (Opsional)</span>
+                  <input type="file" id="editorPhotoInput" accept="image/*" style="display:none;" />
+                </label>
+              </div>
+            </div>
+
+            <div class="field">
+              <label for="eName" id="lblEName">Nama Lengkap / Studio *</label>
+              <input class="input" id="eName" type="text" placeholder="Nama lengkap Anda" />
+            </div>
+            <div class="field">
+              <label for="eEmail" id="lblEEmail">Alamat Email *</label>
+              <input class="input" id="eEmail" type="email" placeholder="nama@email.com" />
+            </div>
+            <div class="field">
+              <label for="ePhone" id="lblEPhone">Nomor WhatsApp *</label>
+              <input class="input" id="ePhone" type="tel" placeholder="Contoh: 081234567890" />
+            </div>
+            <div id="editorPassFields">
+              <div class="field">
+                <label for="ePass" id="lblEPass">Kata Sandi *</label>
+                <input class="input" id="ePass" type="password" minlength="6" placeholder="Minimal 6 karakter" />
+              </div>
+              <div class="field">
+                <label for="ePassConfirm" id="lblEPassConfirm">Konfirmasi Kata Sandi *</label>
+                <input class="input" id="ePassConfirm" type="password" minlength="6" placeholder="Ulangi kata sandi" />
+              </div>
+            </div>
+          </div>
+
+          <!-- Step 2: Keahlian & Portofolio -->
+          <div id="edStep2" class="hidden">
+            <div class="field">
+              <label id="lblESkillCat">Kategori Keahlian (Pilih minimal satu) *</label>
+              <div class="skill-check-list">
+                <label class="skill-check-item"><input type="checkbox" name="edSkill" value="Video Editor" /> <span id="skVideo">Video Editing (Reels, TikTok, YouTube)</span></label>
+                <label class="skill-check-item"><input type="checkbox" name="edSkill" value="Graphic Design" /> <span id="skDesign">Desain Grafis &amp; Thumbnail YouTube</span></label>
+                <label class="skill-check-item"><input type="checkbox" name="edSkill" value="UI/UX Design" /> <span id="skUiux">UI/UX &amp; Desain Antarmuka</span></label>
+                <label class="skill-check-item"><input type="checkbox" name="edSkill" value="Motion Graphic" /> <span id="skMotion">Motion Graphics &amp; Animasi</span></label>
+              </div>
+            </div>
+            <div class="field">
+              <label for="ePortfolio" id="lblEPortfolio">Tautan Portofolio (Drive / YouTube / Behance) *</label>
+              <input class="input" id="ePortfolio" type="url" placeholder="https://drive.google.com/..." />
+            </div>
+            <div class="field">
+              <label for="eExp" id="lblEExp">Pengalaman Kerja / Proyek *</label>
+              <input class="input" id="eExp" type="text" placeholder="Contoh: 2 Tahun / 15+ Proyek Video Selesai" />
+            </div>
+          </div>
+
+          <!-- Step 3: Profil Profesional -->
+          <div id="edStep3" class="hidden">
+            <div class="field">
+              <label for="eTagline" id="lblETagline">Spesialisasi / Tagline *</label>
+              <input class="input" id="eTagline" type="text" placeholder="Contoh: Video Editor Reels & Colorist" />
+            </div>
+            <div class="field">
+              <label for="eGoals" id="lblEGoals">Deskripsi Keahlian &amp; Software *</label>
+              <textarea class="textarea" id="eGoals" placeholder="Tuliskan software yang Anda gunakan (Premiere Pro, After Effects, CapCut, dll) dan gaya kerja Anda..."></textarea>
+            </div>
+            <label class="check-row">
+              <input type="checkbox" id="eTerms" />
+              <span id="lblETerms">Saya bersedia mematuhi Kode Etik Editor dan Syarat Ketentuan KuEditin.</span>
+            </label>
+          </div>
+
+          <div style="display:flex; gap:10px; margin-top:10px;">
+            <button type="button" class="btn btn-outline hidden" id="btnEdPrev" style="flex:1;">Kembali</button>
+            <button type="button" class="btn btn-primary" id="btnEdNext" style="flex:1.4;">Lanjut</button>
+          </div>
+        </form>
+
+        <div id="authError" style="margin-top: 12px; font-size: 12.5px; color: var(--danger); text-align: center;"></div>
+      </div>
+    </section>
+  </div>
+
+  <!-- OTP Verification Modal (Matches RegisterClientActivity & RegisterEditorActivity) -->
+  <div class="modal-backdrop" id="otpModal">
+    <div class="modal-box" style="max-width: 400px; text-align: center;">
+      <h3 id="otpModalTitle" style="font-size: 18px; font-weight: 800; margin-bottom: 6px;">Verifikasi Kode OTP Email</h3>
+      <p id="otpModalSub" style="font-size: 12.5px; color: var(--text-muted); margin-bottom: 16px;">Masukkan 6-digit kode OTP yang dikirimkan ke email Anda</p>
+      <input class="input" id="otpCodeInput" type="text" maxlength="6" placeholder="0 0 0 0 0 0" style="text-align: center; font-size: 22px; font-weight: 800; letter-spacing: 6px; margin-bottom: 10px;" />
+      <div id="otpHintInfo" style="font-size: 11.5px; color: var(--primary); margin-bottom: 14px;"></div>
+      <div style="display: flex; gap: 8px;">
+        <button type="button" class="btn btn-outline" id="btnCancelOtp" style="flex: 1;">Batal</button>
+        <button type="button" class="btn btn-primary" id="btnVerifyOtp" style="flex: 1.4;">Verifikasi &amp; Daftar</button>
+      </div>
+      <button type="button" id="btnResendOtp" style="margin-top: 12px; border: 0; background: transparent; color: var(--primary); font-size: 12px; font-weight: 700; cursor: pointer;">Kirim Ulang Kode OTP</button>
+    </div>
+  </div>
+
+  <!-- Forgot Password Modal (Matches ForgotPasswordActivity) -->
+  <div class="modal-backdrop" id="forgotModal">
+    <div class="modal-box" style="max-width: 410px;">
+      <div class="modal-head">
+        <h3 style="font-size: 17px; font-weight: 800;">Pemulihan Kata Sandi</h3>
+        <button type="button" class="btn btn-outline btn-sm" id="btnCloseForgot">✕</button>
+      </div>
+      <p style="font-size: 12.5px; color: var(--text-muted); margin-bottom: 14px;">Masukkan email terdaftar Anda untuk menerima kode/tautan pemulihan kata sandi.</p>
+      <form id="forgotForm">
+        <div class="field">
+          <label for="forgotEmail">Email Terdaftar *</label>
+          <input class="input" id="forgotEmail" type="email" required placeholder="nama@email.com" />
+        </div>
+        <button type="submit" class="btn btn-primary btn-block" id="btnSendForgot">Kirim Pemulihan Kata Sandi</button>
+      </form>
+    </div>
+  </div>
+
+  <!-- 4-Step Client Onboarding Questionnaire Modal (Matches ClientOnboardingActivity) -->
+  <div class="modal-backdrop" id="onboardingModal">
+    <div class="modal-box" style="max-width: 480px;">
+      <div class="step-bar-wrap">
+        <div class="step-label">
+          <span id="obStepCounter">Langkah 1 dari 4</span>
+          <span id="obStepPct">25%</span>
+        </div>
+        <div class="step-track"><div class="step-fill" id="obStepFill" style="width: 25%;"></div></div>
+      </div>
+      <h3 id="obQuestionTitle" style="font-size: 19px; font-weight: 800; margin-bottom: 4px;">Pilih gaya visual karya yang Anda butuhkan</h3>
+      <p style="font-size: 12.5px; color: var(--text-muted); margin-bottom: 14px;">Pilih minimal satu kategori untuk menyesuaikan rekomendasi editor pada beranda Anda.</p>
+      <div id="obOptionsContainer" style="display: flex; flex-direction: column; gap: 9px; margin-bottom: 18px;"></div>
+      <div style="display: flex; justify-content: space-between; gap: 10px;">
+        <button type="button" class="btn btn-outline" id="btnObPrev" style="visibility: hidden;">Kembali</button>
+        <button type="button" class="btn btn-primary" id="btnObNext" style="min-width: 140px;">Lanjut</button>
+      </div>
+    </div>
+  </div>
+
+  <script src="https://www.gstatic.com/firebasejs/10.12.2/firebase-app-compat.js"></script>
+  <script src="https://www.gstatic.com/firebasejs/10.12.2/firebase-auth-compat.js"></script>
+  <script src="https://www.gstatic.com/firebasejs/10.12.2/firebase-firestore-compat.js"></script>
+  <script src="https://www.gstatic.com/firebasejs/10.12.2/firebase-functions-compat.js"></script>
+  <script src="js/firebase-config.js"></script>
+  <script src="js/web-common.js?v=5"></script>
+  <script src="js/web-index.js?v=1"></script>
+</body>
+</html>

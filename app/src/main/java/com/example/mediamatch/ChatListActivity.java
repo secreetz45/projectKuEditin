@@ -77,7 +77,7 @@ public class ChatListActivity extends androidx.appcompat.app.AppCompatActivity {
 
     private void loadChats() {
         if (myId == null) return;
-        showMessage("Memuat chat...");
+        showMessage(getString(R.string.loading_chats));
 
         if (chatListener != null) chatListener.remove();
         chatListener = db.collection("chats")

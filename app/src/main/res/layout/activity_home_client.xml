@@ -73,14 +73,14 @@
                         android:layout_marginEnd="10dp"
                         app:tint="@color/textMuted" />
                     <EditText
-                        android:textSize="13.5sp"
+                        android:textSize="14sp"
                         android:textColor="@color/textPrimary"
                         android:textColorHint="@color/textMuted"
                         android:id="@+id/search_editor"
                         android:background="@null"
                         android:layout_width="match_parent"
                         android:layout_height="match_parent"
-                        android:hint="Cari editor video, UI/UX, foto, animasi..."
+                        android:hint="@string/hint_search_home"
                         android:singleLine="true"
                         android:inputType="text"
                         android:importantForAutofill="no" />
@@ -133,7 +133,7 @@
                                 android:textColor="@color/textPrimary"
                                 android:layout_width="wrap_content"
                                 android:layout_height="wrap_content"
-                                android:text="Garansi Escrow"
+                                android:text="@string/badge_escrow"
                                 android:layout_marginStart="6dp" />
                         </LinearLayout>
                         <View
@@ -157,7 +157,7 @@
                                 android:textColor="@color/textPrimary"
                                 android:layout_width="wrap_content"
                                 android:layout_height="wrap_content"
-                                android:text="Terverifikasi"
+                                android:text="@string/badge_verified"
                                 android:layout_marginStart="6dp" />
                         </LinearLayout>
                         <View
@@ -181,7 +181,7 @@
                                 android:textColor="@color/textPrimary"
                                 android:layout_width="wrap_content"
                                 android:layout_height="wrap_content"
-                                android:text="Revisi Aman"
+                                android:text="@string/badge_safe_revision"
                                 android:layout_marginStart="6dp" />
                         </LinearLayout>
                     </LinearLayout>
@@ -299,7 +299,7 @@
                                             android:layout_height="22dp"
                                             android:src="@drawable/ic_cat_uiux"
                                             android:scaleType="fitCenter"
-                                            app:tint="#FF0284C7" />
+                                            app:tint="@color/colorPrimary" />
                                     </FrameLayout>
                                     <TextView
                                         android:textSize="12sp"
@@ -340,7 +340,7 @@
                                             android:layout_height="22dp"
                                             android:src="@drawable/ic_cat_photo"
                                             android:scaleType="fitCenter"
-                                            app:tint="#FF059669" />
+                                            app:tint="@color/colorPrimary" />
                                     </FrameLayout>
                                     <TextView
                                         android:textSize="12sp"
@@ -380,7 +380,7 @@
                                             android:layout_height="22dp"
                                             android:src="@drawable/ic_cat_motion"
                                             android:scaleType="fitCenter"
-                                            app:tint="#FFDB2777" />
+                                            app:tint="@color/colorPrimary" />
                                     </FrameLayout>
                                     <TextView
                                         android:textSize="12sp"

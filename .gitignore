@@ -13,3 +13,6 @@ captures/
 *.class
 *.pyc
 __pycache__/
+node_modules/
+web-admin/node_modules/
+.firebase/

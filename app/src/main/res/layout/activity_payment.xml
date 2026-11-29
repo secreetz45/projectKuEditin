@@ -36,7 +36,7 @@
                 android:textColor="@color/textPrimary"
                 android:layout_width="wrap_content"
                 android:layout_height="wrap_content"
-                android:text="Pembayaran Escrow" />
+                android:text="@string/form_payment_title" />
             <TextView
                 android:textSize="11sp"
                 android:textColor="@color/textMuted"
@@ -91,10 +91,10 @@
                     <TextView
                         android:textSize="11sp"
                         android:textStyle="bold"
-                        android:textColor="#FF059669"
+                        android:textColor="@color/statusSuccessText"
                         android:layout_width="wrap_content"
                         android:layout_height="wrap_content"
-                        android:text="1. Brief"
+                        android:text="@string/form_step_brief_short"
                         android:layout_marginStart="4dp" />
                 </LinearLayout>
                 <View
@@ -120,7 +120,7 @@
                         android:textColor="@color/white"
                         android:layout_width="wrap_content"
                         android:layout_height="wrap_content"
-                        android:text="2. Bayar QRIS" />
+                        android:text="@string/form_step_pay" />
                 </LinearLayout>
                 <View
                     android:background="@color/borderLight"
@@ -144,7 +144,7 @@
                         android:textColor="@color/textMuted"
                         android:layout_width="wrap_content"
                         android:layout_height="wrap_content"
-                        android:text="3. Produksi" />
+                        android:text="@string/form_step_prod" />
                 </LinearLayout>
             </LinearLayout>
             <LinearLayout
@@ -163,7 +163,7 @@
                         android:textColor="@color/colorPrimary"
                         android:layout_width="wrap_content"
                         android:layout_height="wrap_content"
-                        android:text="RINGKASAN PESANAN"
+                        android:text="@string/form_order_summary_cap"
                         android:layout_centerVertical="true"
                         android:layout_alignParentStart="true" />
                     <TextView
@@ -178,7 +178,7 @@
                         android:paddingBottom="3dp"
                         android:layout_width="wrap_content"
                         android:layout_height="wrap_content"
-                        android:text="Paket Jasa Video"
+                        android:text="@string/form_video_pkg_default"
                         android:layout_centerVertical="true"
                         android:layout_alignParentEnd="true" />
                 </RelativeLayout>
@@ -190,7 +190,7 @@
                     android:layout_width="match_parent"
                     android:layout_height="wrap_content"
                     android:layout_marginTop="8dp"
-                    android:text="Proyek Editing Video Kreatif" />
+                    android:text="@string/form_creative_proj_default" />
                 <View
                     android:background="@color/borderLight"
                     android:layout_width="match_parent"
@@ -224,7 +224,7 @@
                             android:layout_height="wrap_content"
                             android:layout_marginStart="10dp">
                             <TextView
-                                android:textSize="13.5sp"
+                                android:textSize="14sp"
                                 android:textStyle="bold"
                                 android:textColor="@color/textPrimary"
                                 android:id="@+id/txt_payment_editor"
@@ -237,7 +237,7 @@
                                 android:layout_width="wrap_content"
                                 android:layout_height="wrap_content"
                                 android:layout_marginTop="1dp"
-                                android:text="Editor Rekanan KuEditin" />
+                                android:text="@string/form_partner_editor_full" />
                         </LinearLayout>
                     </LinearLayout>
                 </RelativeLayout>
@@ -263,7 +263,7 @@
                         <TextView
                             android:textSize="14sp"
                             android:textStyle="bold"
-                            android:textColor="#FFDC2626"
+                            android:textColor="@color/statusErrorText"
                             android:background="@drawable/bg_qris_logo_badge"
                             android:paddingLeft="8dp"
                             android:paddingTop="3dp"
@@ -285,7 +285,7 @@
                                 android:layout_height="wrap_content"
                                 android:text="Standar Nasional" />
                             <TextView
-                                android:textSize="10.5sp"
+                                android:textSize="11sp"
                                 android:textColor="@color/textMuted"
                                 android:layout_width="wrap_content"
                                 android:layout_height="wrap_content"
@@ -425,11 +425,11 @@
                     android:layout_height="wrap_content"
                     android:layout_marginTop="12dp">
                     <TextView
-                        android:textSize="11.5sp"
+                        android:textSize="12sp"
                         android:textColor="@color/textMuted"
                         android:layout_width="wrap_content"
                         android:layout_height="wrap_content"
-                        android:text="Pindai QR di atas menggunakan aplikasi perbankan Anda" />
+                        android:text="@string/form_scan_qr_desc" />
                 </LinearLayout>
                 <LinearLayout
                     android:orientation="vertical"
@@ -452,7 +452,7 @@
                                 android:textColor="@color/textSecondary"
                                 android:layout_width="wrap_content"
                                 android:layout_height="wrap_content"
-                                android:text="Total Nominal Transfer" />
+                                android:text="@string/form_total_transfer" />
                             <TextView
                                 android:textSize="26sp"
                                 android:textStyle="bold"
@@ -489,7 +489,7 @@
                                 android:textColor="@color/colorPrimary"
                                 android:layout_width="wrap_content"
                                 android:layout_height="wrap_content"
-                                android:text="Salin"
+                                android:text="@string/form_copy"
                                 android:layout_marginStart="4dp" />
                         </LinearLayout>
                     </RelativeLayout>
@@ -510,12 +510,12 @@
                             android:src="@drawable/ic_check_circle"
                             app:tint="#FF10B981" />
                         <TextView
-                            android:textSize="11.5sp"
+                            android:textSize="12sp"
                             android:textStyle="bold"
-                            android:textColor="#FF10B981"
+                            android:textColor="@color/statusSuccessText"
                             android:layout_width="wrap_content"
                             android:layout_height="wrap_content"
-                            android:text="Bebas Biaya Admin Escrow KuEditin (Rp 0)"
+                            android:text="@string/form_zero_admin_fee"
                             android:layout_marginStart="5dp" />
                     </LinearLayout>
                 </LinearLayout>
@@ -533,7 +533,7 @@
                     android:textColor="@color/textPrimary"
                     android:layout_width="wrap_content"
                     android:layout_height="wrap_content"
-                    android:text="PANDUAN PEMBAYARAN" />
+                    android:text="@string/form_pay_guide_cap" />
                 <LinearLayout
                     android:gravity="top"
                     android:orientation="horizontal"
@@ -554,7 +554,7 @@
                         android:textColor="@color/textSecondary"
                         android:layout_width="0dp"
                         android:layout_height="wrap_content"
-                        android:text="Buka aplikasi m-Banking (BCA, Mandiri, BRI, BNI) atau E-Wallet (GoPay, OVO, Dana) Anda."
+                        android:text="@string/form_pay_step1"
                         android:layout_weight="1"
                         android:lineSpacingExtra="2dp"
                         android:layout_marginStart="10dp" />
@@ -579,7 +579,7 @@
                         android:textColor="@color/textSecondary"
                         android:layout_width="0dp"
                         android:layout_height="wrap_content"
-                        android:text="Pilih menu Scan / QRIS dan arahkan kamera ke barcode QR di atas."
+                        android:text="@string/form_pay_step2"
                         android:layout_weight="1"
                         android:lineSpacingExtra="2dp"
                         android:layout_marginStart="10dp" />
@@ -604,7 +604,7 @@
                         android:textColor="@color/textSecondary"
                         android:layout_width="0dp"
                         android:layout_height="wrap_content"
-                        android:text="Periksa nama merchant: KuEditin Official Escrow dan selesaikan transaksi."
+                        android:text="@string/form_pay_step3"
                         android:layout_weight="1"
                         android:lineSpacingExtra="2dp"
                         android:layout_marginStart="10dp" />
@@ -629,7 +629,7 @@
                         android:textColor="@color/textSecondary"
                         android:layout_width="0dp"
                         android:layout_height="wrap_content"
-                        android:text="Tekan tombol 'Saya Sudah Bayar (Konfirmasi)' untuk memulai pengerjaan editor."
+                        android:text="@string/form_pay_step4"
                         android:layout_weight="1"
                         android:lineSpacingExtra="2dp"
                         android:layout_marginStart="10dp" />
@@ -647,11 +647,11 @@
                 android:layout_width="match_parent"
                 android:layout_height="52dp"
                 android:layout_marginTop="24dp"
-                android:text="Saya Sudah Bayar (Konfirmasi)" />
+                android:text="@string/form_btn_paid_confirm" />
             <TextView
-                android:textSize="13.5sp"
+                android:textSize="14sp"
                 android:textStyle="bold"
-                android:textColor="#FFEF4444"
+                android:textColor="@color/statusErrorText"
                 android:gravity="center"
                 android:id="@+id/btn_cancel_payment"
                 android:background="@drawable/bg_btn_cancel_soft"
@@ -660,7 +660,7 @@
                 android:layout_width="match_parent"
                 android:layout_height="44dp"
                 android:layout_marginTop="10dp"
-                android:text="Batalkan Pesanan Ini" />
+                android:text="@string/form_btn_cancel_this_order" />
         </LinearLayout>
     </ScrollView>
 </LinearLayout>

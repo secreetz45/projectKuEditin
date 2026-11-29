@@ -29,7 +29,7 @@
             android:id="@+id/header_title"
             android:layout_width="wrap_content"
             android:layout_height="wrap_content"
-            android:text="Pendaftaran Editor"
+            android:text="@string/form_reg_editor_title"
             android:layout_centerInParent="true" />
     </RelativeLayout>
     <LinearLayout
@@ -69,7 +69,7 @@
                 android:id="@+id/txt_step_label"
                 android:layout_width="match_parent"
                 android:layout_height="wrap_content"
-                android:text="Langkah 1 dari 3: Data Diri" />
+                android:text="@string/form_reg_editor_step1" />
             <LinearLayout
                 android:orientation="vertical"
                 android:id="@+id/step_1_container"
@@ -83,14 +83,14 @@
                     android:textColor="@color/textPrimary"
                     android:layout_width="match_parent"
                     android:layout_height="wrap_content"
-                    android:text="Informasi Data Diri" />
+                    android:text="@string/form_personal_info" />
                 <TextView
                     android:textSize="13sp"
                     android:textColor="@color/textSecondary"
                     android:layout_width="match_parent"
                     android:layout_height="wrap_content"
                     android:layout_marginTop="4dp"
-                    android:text="Lengkapi informasi akun dan kontak editor Anda" />
+                    android:text="@string/form_personal_info_sub" />
                 <LinearLayout
                     android:gravity="center"
                     android:orientation="vertical"
@@ -131,7 +131,7 @@
                         android:layout_width="wrap_content"
                         android:layout_height="wrap_content"
                         android:layout_marginTop="6dp"
-                        android:text="Foto Profil (Opsional)" />
+                        android:text="@string/form_profile_photo_opt" />
                 </LinearLayout>
                 <TextView
                     android:textSize="13sp"
@@ -139,19 +139,19 @@
                     android:textColor="@color/textPrimary"
                     android:layout_width="match_parent"
                     android:layout_height="wrap_content"
-                    android:text="Nama Lengkap / Studio *" />
+                    android:text="@string/form_name_studio_req" />
                 <EditText
                     android:textSize="14sp"
                     android:textColor="@color/textPrimary"
                     android:textColorHint="@color/textMuted"
                     android:id="@+id/edt_name"
                     android:background="@drawable/bg_input"
-                    android:paddingLeft="14dp"
-                    android:paddingRight="14dp"
+                    android:paddingLeft="16dp"
+                    android:paddingRight="16dp"
                     android:layout_width="match_parent"
-                    android:layout_height="50dp"
+                    android:layout_height="52dp"
                     android:layout_marginTop="6dp"
-                    android:hint="Nama lengkap Anda"
+                    android:hint="@string/form_hint_your_full_name"
                     android:drawablePadding="12dp"
                     android:inputType="text|textEmailAddress"
                     android:drawableStart="@drawable/ic_person"
@@ -163,19 +163,19 @@
                     android:layout_width="match_parent"
                     android:layout_height="wrap_content"
                     android:layout_marginTop="16dp"
-                    android:text="Alamat Email *" />
+                    android:text="@string/form_email_req" />
                 <EditText
                     android:textSize="14sp"
                     android:textColor="@color/textPrimary"
                     android:textColorHint="@color/textMuted"
                     android:id="@+id/edt_email"
                     android:background="@drawable/bg_input"
-                    android:paddingLeft="14dp"
-                    android:paddingRight="14dp"
+                    android:paddingLeft="16dp"
+                    android:paddingRight="16dp"
                     android:layout_width="match_parent"
-                    android:layout_height="50dp"
+                    android:layout_height="52dp"
                     android:layout_marginTop="6dp"
-                    android:hint="nama@email.com"
+                    android:hint="@string/form_hint_email_example"
                     android:drawablePadding="12dp"
                     android:inputType="textEmailAddress"
                     android:drawableStart="@drawable/ic_email"
@@ -187,19 +187,19 @@
                     android:layout_width="match_parent"
                     android:layout_height="wrap_content"
                     android:layout_marginTop="16dp"
-                    android:text="Nomor WhatsApp *" />
+                    android:text="@string/form_wa_req" />
                 <EditText
                     android:textSize="14sp"
                     android:textColor="@color/textPrimary"
                     android:textColorHint="@color/textMuted"
                     android:id="@+id/edt_phone"
                     android:background="@drawable/bg_input"
-                    android:paddingLeft="14dp"
-                    android:paddingRight="14dp"
+                    android:paddingLeft="16dp"
+                    android:paddingRight="16dp"
                     android:layout_width="match_parent"
-                    android:layout_height="50dp"
+                    android:layout_height="52dp"
                     android:layout_marginTop="6dp"
-                    android:hint="Contoh: 081234567890"
+                    android:hint="@string/form_hint_wa_example"
                     android:drawablePadding="12dp"
                     android:inputType="phone"
                     android:drawableStart="@drawable/ic_phone"
@@ -211,19 +211,19 @@
                     android:layout_width="match_parent"
                     android:layout_height="wrap_content"
                     android:layout_marginTop="16dp"
-                    android:text="Kata Sandi *" />
+                    android:text="@string/form_password_req" />
                 <EditText
                     android:textSize="14sp"
                     android:textColor="@color/textPrimary"
                     android:textColorHint="@color/textMuted"
                     android:id="@+id/edt_pass"
                     android:background="@drawable/bg_input"
-                    android:paddingLeft="14dp"
-                    android:paddingRight="14dp"
+                    android:paddingLeft="16dp"
+                    android:paddingRight="16dp"
                     android:layout_width="match_parent"
-                    android:layout_height="50dp"
+                    android:layout_height="52dp"
                     android:layout_marginTop="6dp"
-                    android:hint="Minimal 6 karakter"
+                    android:hint="@string/form_hint_min_6_chars"
                     android:drawablePadding="12dp"
                     android:inputType="textPassword"
                     android:drawableStart="@drawable/ic_lock"
@@ -235,19 +235,19 @@
                     android:layout_width="match_parent"
                     android:layout_height="wrap_content"
                     android:layout_marginTop="16dp"
-                    android:text="Konfirmasi Kata Sandi *" />
+                    android:text="@string/form_confirm_pass_req" />
                 <EditText
                     android:textSize="14sp"
                     android:textColor="@color/textPrimary"
                     android:textColorHint="@color/textMuted"
                     android:id="@+id/edt_pass_confirm"
                     android:background="@drawable/bg_input"
-                    android:paddingLeft="14dp"
-                    android:paddingRight="14dp"
+                    android:paddingLeft="16dp"
+                    android:paddingRight="16dp"
                     android:layout_width="match_parent"
-                    android:layout_height="50dp"
+                    android:layout_height="52dp"
                     android:layout_marginTop="6dp"
-                    android:hint="Ulangi kata sandi"
+                    android:hint="@string/form_hint_repeat_pass"
                     android:drawablePadding="12dp"
                     android:inputType="textPassword"
                     android:drawableStart="@drawable/ic_lock"
@@ -266,14 +266,14 @@
                     android:textColor="@color/textPrimary"
                     android:layout_width="match_parent"
                     android:layout_height="wrap_content"
-                    android:text="Keahlian &amp; Portofolio" />
+                    android:text="@string/form_skills_portfolio" />
                 <TextView
                     android:textSize="13sp"
                     android:textColor="@color/textSecondary"
                     android:layout_width="match_parent"
                     android:layout_height="wrap_content"
                     android:layout_marginTop="4dp"
-                    android:text="Pilih bidang keahlian dan lampirkan link portofolio Anda" />
+                    android:text="@string/form_skills_portfolio_sub" />
                 <TextView
                     android:textSize="13sp"
                     android:textStyle="bold"
@@ -281,47 +281,47 @@
                     android:layout_width="match_parent"
                     android:layout_height="wrap_content"
                     android:layout_marginTop="20dp"
-                    android:text="Kategori Keahlian (Pilih minimal satu) *" />
+                    android:text="@string/form_skill_cat_req" />
                 <LinearLayout
                     android:orientation="vertical"
                     android:layout_width="match_parent"
                     android:layout_height="wrap_content"
                     android:layout_marginTop="8dp">
                     <CheckBox
-                        android:textSize="13.5sp"
+                        android:textSize="14sp"
                         android:textColor="@color/textPrimary"
                         android:id="@+id/skill_video"
                         android:padding="6dp"
                         android:layout_width="match_parent"
                         android:layout_height="wrap_content"
-                        android:text="Video Editing (Reels, TikTok, YouTube)" />
+                        android:text="@string/form_skill_video" />
                     <CheckBox
-                        android:textSize="13.5sp"
+                        android:textSize="14sp"
                         android:textColor="@color/textPrimary"
                         android:id="@+id/skill_design"
                         android:padding="6dp"
                         android:layout_width="match_parent"
                         android:layout_height="wrap_content"
                         android:layout_marginTop="4dp"
-                        android:text="Desain Grafis &amp; Thumbnail YouTube" />
+                        android:text="@string/form_skill_graphic" />
                     <CheckBox
-                        android:textSize="13.5sp"
+                        android:textSize="14sp"
                         android:textColor="@color/textPrimary"
                         android:id="@+id/skill_uiux"
                         android:padding="6dp"
                         android:layout_width="match_parent"
                         android:layout_height="wrap_content"
                         android:layout_marginTop="4dp"
-                        android:text="UI/UX &amp; Desain Antarmuka" />
+                        android:text="@string/form_skill_uiux" />
                     <CheckBox
-                        android:textSize="13.5sp"
+                        android:textSize="14sp"
                         android:textColor="@color/textPrimary"
                         android:id="@+id/skill_motion"
                         android:padding="6dp"
                         android:layout_width="match_parent"
                         android:layout_height="wrap_content"
                         android:layout_marginTop="4dp"
-                        android:text="Motion Graphics &amp; Animasi" />
+                        android:text="@string/form_skill_motion" />
                 </LinearLayout>
                 <TextView
                     android:textSize="13sp"
@@ -330,17 +330,17 @@
                     android:layout_width="match_parent"
                     android:layout_height="wrap_content"
                     android:layout_marginTop="20dp"
-                    android:text="Tautan Portofolio (Drive / YouTube / Behance) *" />
+                    android:text="@string/form_portfolio_link_req" />
                 <EditText
                     android:textSize="14sp"
                     android:textColor="@color/textPrimary"
                     android:textColorHint="@color/textMuted"
                     android:id="@+id/edt_portfolio"
                     android:background="@drawable/bg_input"
-                    android:paddingLeft="14dp"
-                    android:paddingRight="14dp"
+                    android:paddingLeft="16dp"
+                    android:paddingRight="16dp"
                     android:layout_width="match_parent"
-                    android:layout_height="50dp"
+                    android:layout_height="52dp"
                     android:layout_marginTop="6dp"
                     android:hint="https://drive.google.com/..."
                     android:drawablePadding="12dp"
@@ -354,19 +354,19 @@
                     android:layout_width="match_parent"
                     android:layout_height="wrap_content"
                     android:layout_marginTop="16dp"
-                    android:text="Pengalaman Kerja / Proyek *" />
+                    android:text="@string/form_exp_req" />
                 <EditText
                     android:textSize="14sp"
                     android:textColor="@color/textPrimary"
                     android:textColorHint="@color/textMuted"
                     android:id="@+id/edt_exp_years"
                     android:background="@drawable/bg_input"
-                    android:paddingLeft="14dp"
-                    android:paddingRight="14dp"
+                    android:paddingLeft="16dp"
+                    android:paddingRight="16dp"
                     android:layout_width="match_parent"
-                    android:layout_height="50dp"
+                    android:layout_height="52dp"
                     android:layout_marginTop="6dp"
-                    android:hint="Contoh: 2 Tahun / 15+ Proyek Video Selesai"
+                    android:hint="@string/form_hint_exp"
                     android:inputType="text" />
             </LinearLayout>
             <LinearLayout
@@ -382,14 +382,14 @@
                     android:textColor="@color/textPrimary"
                     android:layout_width="match_parent"
                     android:layout_height="wrap_content"
-                    android:text="Profil Profesional" />
+                    android:text="@string/form_pro_profile" />
                 <TextView
                     android:textSize="13sp"
                     android:textColor="@color/textSecondary"
                     android:layout_width="match_parent"
                     android:layout_height="wrap_content"
                     android:layout_marginTop="4dp"
-                    android:text="Jelaskan keahlian Anda agar klien dapat mempercayakan proyeknya" />
+                    android:text="@string/form_pro_profile_sub" />
                 <TextView
                     android:textSize="13sp"
                     android:textStyle="bold"
@@ -397,19 +397,19 @@
                     android:layout_width="match_parent"
                     android:layout_height="wrap_content"
                     android:layout_marginTop="20dp"
-                    android:text="Spesialisasi / Tagline *" />
+                    android:text="@string/form_tagline_req" />
                 <EditText
                     android:textSize="14sp"
                     android:textColor="@color/textPrimary"
                     android:textColorHint="@color/textMuted"
                     android:id="@+id/edt_editor_type"
                     android:background="@drawable/bg_input"
-                    android:paddingLeft="14dp"
-                    android:paddingRight="14dp"
+                    android:paddingLeft="16dp"
+                    android:paddingRight="16dp"
                     android:layout_width="match_parent"
-                    android:layout_height="50dp"
+                    android:layout_height="52dp"
                     android:layout_marginTop="6dp"
-                    android:hint="Contoh: Video Editor Reels &amp; Colorist"
+                    android:hint="@string/form_hint_tagline"
                     android:inputType="text" />
                 <TextView
                     android:textSize="13sp"
@@ -418,7 +418,7 @@
                     android:layout_width="match_parent"
                     android:layout_height="wrap_content"
                     android:layout_marginTop="16dp"
-                    android:text="Deskripsi Keahlian &amp; Software *" />
+                    android:text="@string/form_skills_desc_req" />
                 <EditText
                     android:textSize="14sp"
                     android:textColor="@color/textPrimary"
@@ -430,7 +430,7 @@
                     android:layout_width="match_parent"
                     android:layout_height="110dp"
                     android:layout_marginTop="6dp"
-                    android:hint="Tuliskan software yang Anda gunakan (Premiere Pro, After Effects, CapCut, dll) dan gaya kerja Anda..."
+                    android:hint="@string/form_hint_skills_desc"
                     android:inputType="text|textMultiLine" />
                 <LinearLayout
                     android:gravity="center_vertical"
@@ -447,7 +447,7 @@
                         android:textColor="@color/textPrimary"
                         android:layout_width="match_parent"
                         android:layout_height="wrap_content"
-                        android:text="Saya bersedia mematuhi Kode Etik Editor dan Syarat Ketentuan KuEditin."
+                        android:text="@string/form_editor_terms"
                         android:layout_marginStart="4dp" />
                 </LinearLayout>
             </LinearLayout>
@@ -477,7 +477,7 @@
                         android:clickable="true"
                         android:layout_width="match_parent"
                         android:layout_height="match_parent"
-                        android:text="Kembali" />
+                        android:text="@string/common_back" />
                 </FrameLayout>
                 <FrameLayout
                     android:id="@+id/btn_next_container"
@@ -499,7 +499,7 @@
                         android:clickable="true"
                         android:layout_width="match_parent"
                         android:layout_height="match_parent"
-                        android:text="Lanjut" />
+                        android:text="@string/form_next" />
                 </FrameLayout>
             </LinearLayout>
         </LinearLayout>

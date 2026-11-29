@@ -392,7 +392,7 @@ public class AllEditorsActivity extends androidx.appcompat.app.AppCompatActivity
 
         TextView priceTv = new TextView(this);
         if (!item.isWorking) {
-            priceTv.setText("Sedang Sibuk");
+            priceTv.setText(getString(R.string.status_busy));
             priceTv.setTextColor(Color.parseColor("#D97706"));
         } else {
             priceTv.setText(item.price.equals("Rp0") ? "Hubungi" : item.price);

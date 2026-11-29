@@ -1,0 +1,505 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>KuEditin — Panduan Penggunaan</title>
+  <link rel="icon" type="image/png" href="assets/icon-kueditin.png" />
+  <style>
+    :root {
+      --primary: #7F1D3A;
+      --primary-hover: #69162F;
+      --primary-dark: #581026;
+      --primary-soft: #FDF0F3;
+      --bg: #FAF7F8;
+      --surface: #FFFFFF;
+      --surface-alt: #F4ECEF;
+      --border: #EAE0E4;
+      --text: #1C1014;
+      --text-secondary: #47333A;
+      --text-muted: #755D66;
+      --success: #16A34A;
+      --success-soft: #DCFCE7;
+      --shadow-sm: 0 1px 2px rgba(28, 16, 20, 0.04);
+      --shadow-md: 0 6px 20px rgba(127, 29, 58, 0.07);
+    }
+    body.dark {
+      --primary: #F47292;
+      --primary-hover: #F78CA6;
+      --primary-dark: #FAD4DF;
+      --primary-soft: #2E1822;
+      --bg: #140B0F;
+      --surface: #1F1117;
+      --surface-alt: #2A1720;
+      --border: #381F2B;
+      --text: #FAF4F6;
+      --text-secondary: #D8C5CD;
+      --text-muted: #A98E99;
+      --success: #4ADE80;
+      --success-soft: #132D1E;
+      --shadow-sm: 0 1px 2px rgba(0, 0, 0, 0.25);
+      --shadow-md: 0 8px 24px rgba(0, 0, 0, 0.35);
+    }
+
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+    html { scroll-behavior: smooth; }
+    body {
+      font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Inter, sans-serif;
+      background: var(--bg);
+      color: var(--text);
+      line-height: 1.6;
+      -webkit-font-smoothing: antialiased;
+    }
+
+    /* Sticky Top Navigation */
+    header {
+      position: sticky;
+      top: 0;
+      z-index: 30;
+      background: var(--surface);
+      border-bottom: 1px solid var(--border);
+    }
+    .header-inner {
+      max-width: 960px;
+      margin: 0 auto;
+      padding: 12px 18px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+    }
+    .brand {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      text-decoration: none;
+      color: var(--text);
+    }
+    .brand img { height: 28px; width: auto; display: block; }
+    .brand-divider {
+      width: 1px;
+      height: 18px;
+      background: var(--border);
+    }
+    .brand-tag {
+      font-size: 12px;
+      font-weight: 700;
+      color: var(--primary);
+      letter-spacing: 0.02em;
+    }
+    .header-actions {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+    }
+    .theme-btn {
+      width: 34px;
+      height: 34px;
+      border-radius: 9px;
+      border: 1px solid var(--border);
+      background: var(--bg);
+      color: var(--text-secondary);
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      cursor: pointer;
+    }
+    .theme-btn:hover { border-color: var(--primary); color: var(--primary); }
+    .lang-switch {
+      display: inline-flex;
+      background: var(--bg);
+      border: 1px solid var(--border);
+      border-radius: 10px;
+      padding: 3px;
+      gap: 2px;
+    }
+    .lang-btn {
+      border: 0;
+      background: transparent;
+      color: var(--text-muted);
+      font-size: 11.5px;
+      font-weight: 700;
+      padding: 5px 9px;
+      border-radius: 7px;
+      cursor: pointer;
+    }
+    .lang-btn.active {
+      background: #7F1D3A;
+      color: #FFFFFF;
+    }
+
+    main {
+      max-width: 960px;
+      margin: 0 auto;
+      padding: 24px 18px 64px;
+    }
+
+    /* Editorial Hero */
+    .hero {
+      background: linear-gradient(135deg, #9F1239 0%, #7F1D3A 55%, #581026 100%);
+      color: #FFFFFF;
+      border-radius: 20px;
+      padding: 28px 24px;
+      margin-bottom: 20px;
+      box-shadow: var(--shadow-md);
+    }
+    .hero-top {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      flex-wrap: wrap;
+      gap: 10px;
+      margin-bottom: 10px;
+    }
+    .hero-badge {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      font-size: 11px;
+      font-weight: 700;
+      letter-spacing: 0.08em;
+      text-transform: uppercase;
+      background: rgba(255, 255, 255, 0.16);
+      padding: 5px 11px;
+      border-radius: 999px;
+    }
+    .hero h1 {
+      font-size: 26px;
+      line-height: 1.25;
+      font-weight: 800;
+      margin-bottom: 8px;
+      letter-spacing: -0.02em;
+    }
+    .hero p {
+      font-size: 14px;
+      opacity: 0.92;
+      max-width: 640px;
+      margin-bottom: 18px;
+    }
+
+    /* Search inside hero */
+    .search-box {
+      position: relative;
+      max-width: 480px;
+    }
+    .search-box svg {
+      position: absolute;
+      left: 14px;
+      top: 50%;
+      transform: translateY(-50%);
+      color: #755D66;
+      pointer-events: none;
+    }
+    .search-box input {
+      width: 100%;
+      height: 44px;
+      border: 0;
+      border-radius: 12px;
+      padding: 0 14px 0 42px;
+      font-size: 13.5px;
+      color: #1C1014;
+      background: #FFFFFF;
+      outline: none;
+    }
+    .search-box input::placeholder { color: #8A747D; }
+
+    /* Escrow Flow Strip */
+    .flow-strip {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 12px;
+      margin-bottom: 22px;
+    }
+    .flow-item {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: 14px;
+      padding: 14px 16px;
+      display: flex;
+      align-items: flex-start;
+      gap: 11px;
+      box-shadow: var(--shadow-sm);
+    }
+    .flow-num {
+      width: 28px;
+      height: 28px;
+      border-radius: 8px;
+      background: var(--primary-soft);
+      color: var(--primary);
+      font-size: 12.5px;
+      font-weight: 800;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      flex-shrink: 0;
+    }
+    .flow-item h3 {
+      font-size: 13px;
+      font-weight: 700;
+      color: var(--text);
+      margin-bottom: 2px;
+    }
+    .flow-item p {
+      font-size: 12px;
+      color: var(--text-muted);
+      line-height: 1.45;
+    }
+
+    /* Category Filter Tabs */
+    .filter-tabs {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 8px;
+      margin-bottom: 18px;
+    }
+    .filter-tab {
+      border: 1px solid var(--border);
+      background: var(--surface);
+      color: var(--text-secondary);
+      font-size: 12.5px;
+      font-weight: 700;
+      padding: 8px 14px;
+      border-radius: 999px;
+      cursor: pointer;
+    }
+    .filter-tab.active {
+      background: #7F1D3A;
+      border-color: #7F1D3A;
+      color: #FFFFFF;
+    }
+
+    /* Guide Cards Grid */
+    .guide-grid {
+      display: grid;
+      grid-template-columns: repeat(2, 1fr);
+      gap: 14px;
+      margin-bottom: 28px;
+    }
+    .guide-card {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: 16px;
+      padding: 20px;
+      box-shadow: var(--shadow-sm);
+      display: flex;
+      flex-direction: column;
+    }
+    .guide-head {
+      display: flex;
+      align-items: center;
+      gap: 12px;
+      margin-bottom: 12px;
+    }
+    .icon-box {
+      width: 38px;
+      height: 38px;
+      border-radius: 11px;
+      background: var(--primary-soft);
+      color: var(--primary);
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      flex-shrink: 0;
+    }
+    .guide-meta {
+      font-size: 10.5px;
+      font-weight: 700;
+      text-transform: uppercase;
+      letter-spacing: 0.06em;
+      color: var(--primary);
+      margin-bottom: 2px;
+    }
+    .guide-card h2 {
+      font-size: 15.5px;
+      font-weight: 700;
+      color: var(--text);
+      line-height: 1.3;
+    }
+    .step-list {
+      list-style: none;
+      display: flex;
+      flex-direction: column;
+      gap: 9px;
+      margin-top: 4px;
+    }
+    .step-list li {
+      display: flex;
+      align-items: flex-start;
+      gap: 9px;
+      font-size: 13.5px;
+      color: var(--text-secondary);
+    }
+    .step-dot {
+      width: 6px;
+      height: 6px;
+      border-radius: 50%;
+      background: var(--primary);
+      margin-top: 8px;
+      flex-shrink: 0;
+    }
+    .note-box {
+      margin-top: auto;
+      padding-top: 14px;
+    }
+    .note-inner {
+      padding: 11px 13px;
+      border-radius: 11px;
+      background: var(--primary-soft);
+      border-left: 3px solid var(--primary);
+      color: var(--primary-dark);
+      font-size: 12.5px;
+      font-weight: 500;
+    }
+    .empty-state {
+      grid-column: 1 / -1;
+      text-align: center;
+      padding: 36px 18px;
+      background: var(--surface);
+      border: 1px dashed var(--border);
+      border-radius: 16px;
+      color: var(--text-muted);
+      font-size: 14px;
+    }
+
+    /* FAQ Accordion */
+    .section-title {
+      font-size: 17px;
+      font-weight: 800;
+      color: var(--text);
+      margin-bottom: 12px;
+      letter-spacing: -0.01em;
+    }
+    .faq-list {
+      display: flex;
+      flex-direction: column;
+      gap: 10px;
+      margin-bottom: 28px;
+    }
+    .faq-item {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: 14px;
+      overflow: hidden;
+    }
+    .faq-q {
+      width: 100%;
+      border: 0;
+      background: transparent;
+      color: var(--text);
+      font-size: 14px;
+      font-weight: 700;
+      text-align: left;
+      padding: 15px 18px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+      cursor: pointer;
+    }
+    .faq-q span.chev {
+      font-size: 16px;
+      color: var(--text-muted);
+      transition: transform 0.2s ease;
+    }
+    .faq-item.open .faq-q span.chev { transform: rotate(180deg); color: var(--primary); }
+    .faq-a {
+      display: none;
+      padding: 0 18px 16px;
+      font-size: 13.5px;
+      color: var(--text-secondary);
+      border-top: 1px solid var(--border);
+      padding-top: 12px;
+    }
+    .faq-item.open .faq-a { display: block; }
+
+    /* Support Footer Card */
+    .support-bar {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: 16px;
+      padding: 18px 20px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      flex-wrap: wrap;
+      gap: 12px;
+    }
+    .support-bar h3 { font-size: 14.5px; color: var(--text); margin-bottom: 2px; }
+    .support-bar p { font-size: 12.5px; color: var(--text-muted); }
+    .support-email {
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      text-decoration: none;
+      background: #7F1D3A;
+      color: #FFFFFF;
+      font-size: 12.5px;
+      font-weight: 700;
+      padding: 10px 16px;
+      border-radius: 10px;
+    }
+    .support-email:hover { background: #69162F; }
+
+    @media (max-width: 720px) {
+      .flow-strip { grid-template-columns: 1fr; }
+      .guide-grid { grid-template-columns: 1fr; }
+      .hero { padding: 22px 18px; }
+      .hero h1 { font-size: 22px; }
+      .brand-divider { display: none; }
+    }
+  </style>
+</head>
+<body>
+  <header>
+    <div class="header-inner">
+      <a class="brand" href="#">
+        <img id="brandLogo" src="assets/logo-kueditin.png" alt="KuEditin" onerror="this.style.display='none'" />
+        <span class="brand-divider"></span>
+        <span class="brand-tag" id="headerTag">Panduan</span>
+      </a>
+      <div class="header-actions">
+        <button class="theme-btn" id="themeToggle" type="button" title="Tema">
+          <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M21 12.79A9 9 0 1 1 11.21 3 7 7 0 0 0 21 12.79z"/></svg>
+        </button>
+        <div class="lang-switch" role="group" aria-label="Language">
+          <button class="lang-btn" data-lang="id" type="button">ID</button>
+          <button class="lang-btn" data-lang="en" type="button">EN</button>
+          <button class="lang-btn" data-lang="ms" type="button">MS</button>
+        </div>
+      </div>
+    </div>
+  </header>
+
+  <main>
+    <section class="hero">
+      <div class="hero-top">
+        <span class="hero-badge" id="heroKicker">PANDUAN RESMI KUEDITIN</span>
+      </div>
+      <h1 id="heroTitle">Panduan Penggunaan Aplikasi KuEditin</h1>
+      <p id="heroSub">Pelajari alur pemesanan jasa kreatif, keamanan pembayaran Escrow, revisi melalui chat, hingga mediasi sengketa bersama tim Admin.</p>
+      <div class="search-box">
+        <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><circle cx="11" cy="11" r="8"/><line x1="21" y1="21" x2="16.65" y2="16.65"/></svg>
+        <input id="searchInput" type="search" placeholder="Cari topik panduan (Escrow, revisi, saldo, sengketa)..." />
+      </div>
+    </section>
+
+    <section class="flow-strip" id="flowStrip"></section>
+
+    <div class="filter-tabs" id="filterTabs"></div>
+    <div class="guide-grid" id="guideSections"></div>
+
+    <h2 class="section-title" id="faqHeading">Pertanyaan yang Sering Ditanyakan</h2>
+    <div class="faq-list" id="faqList"></div>
+
+    <section class="support-bar">
+      <div>
+        <h3 id="supportTitle">Masih membutuhkan bantuan lebih lanjut?</h3>
+        <p id="supportDesc">Hubungi KuEditin Care langsung dari aplikasi atau kirim email resmi ke tim kami.</p>
+      </div>
+      <a class="support-email" href="mailto:kueditinmarketplace@gmail.com">kueditinmarketplace@gmail.com</a>
+    </section>
+  </main>
+
+  <script src="js/web-guide.js?v=1"></script>
+</body>
+</html>

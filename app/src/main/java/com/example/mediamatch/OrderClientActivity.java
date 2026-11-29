@@ -88,7 +88,7 @@ public class OrderClientActivity extends androidx.appcompat.app.AppCompatActivit
     private void loadOrders() {
         if (auth.getCurrentUser() == null) { showMessage("Silakan login untuk melihat order"); return; }
         String uid = auth.getCurrentUser().getUid();
-        showMessage("Memuat order...");
+        showMessage(getString(R.string.loading_orders));
         db.collection("orders")
                 .whereEqualTo("clientId", uid)
                 .get()
@@ -115,7 +115,7 @@ public class OrderClientActivity extends androidx.appcompat.app.AppCompatActivit
             boolean match = keyword.isEmpty() || order.editorName.toLowerCase().contains(keyword) || order.service.toLowerCase().contains(keyword) || order.status.toLowerCase().contains(keyword);
             if (tab && match) { orderContainer.addView(orderCard(order)); shown++; }
         }
-        if (orders.isEmpty()) { orderSummary.setText("Belum pernah order"); orderContainer.addView(messageView("Belum ada order. Pilih editor lalu tekan Pesan.")); }
+        if (orders.isEmpty()) { orderSummary.setText(getString(R.string.empty_orders_client_title)); orderContainer.addView(messageView(getString(R.string.empty_orders_client_desc))); }
         else { orderSummary.setText(shown + " order " + filter); if (shown == 0) orderContainer.addView(messageView("Tidak ada order " + filter)); }
     }
 
@@ -190,7 +190,7 @@ public class OrderClientActivity extends androidx.appcompat.app.AppCompatActivit
         }
         top.addView(status);
 
-        TextView progressLabel = text("Pantau Progres: " + item.progress + "%", 13, getResources().getColor(R.color.colorPrimary), true);
+        TextView progressLabel = text(getString(R.string.order_track_progress, (int) item.progress), 13, getResources().getColor(R.color.colorPrimary), true);
         progressLabel.setPadding(0, dp(12), 0, 0);
         box.addView(progressLabel);
 
@@ -204,7 +204,9 @@ public class OrderClientActivity extends androidx.appcompat.app.AppCompatActivit
         return card;
     }
 
-    private String statusShort(String s) { String v=s.toLowerCase(); if(v.contains("selesai"))return "Selesai"; if(v.contains("batal"))return "Batal"; if(v.contains("review"))return "Review"; return "Proses"; }
+    private String statusShort(String s) {
+        return LocaleUtil.localizeOrderStatus(this, s);
+    }
 
     private TextView text(String s, int size, int colorInt, boolean bold) {
         TextView tv = new TextView(this);

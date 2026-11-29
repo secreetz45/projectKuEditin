@@ -1,10 +1,8 @@
 <?xml version="1.0" encoding="utf-8"?>
 <shape xmlns:android="http://schemas.android.com/apk/res/android">
-    <solid
-        android:color="#FFFDF0F3" />
+    <solid android:color="@color/colorPrimaryLight" />
     <stroke
-        android:width="2dp"
-        android:color="#FF7F1D3A" />
-    <corners
-        android:radius="28dp" />
+        android:width="1.5dp"
+        android:color="@color/colorPrimary" />
+    <corners android:radius="16dp" />
 </shape>

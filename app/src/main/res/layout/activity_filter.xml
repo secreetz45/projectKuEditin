@@ -36,17 +36,17 @@
                 android:textColor="@color/textPrimary"
                 android:layout_width="wrap_content"
                 android:layout_height="wrap_content"
-                android:text="Filter Pencarian Jasa" />
+                android:text="@string/form_filter_title" />
             <TextView
                 android:textSize="11sp"
                 android:textColor="@color/textMuted"
                 android:layout_width="wrap_content"
                 android:layout_height="wrap_content"
                 android:layout_marginTop="1dp"
-                android:text="Temukan Editor Sesuai Kebutuhan" />
+                android:text="@string/form_filter_sub" />
         </LinearLayout>
         <TextView
-            android:textSize="12.5sp"
+            android:textSize="13sp"
             android:textStyle="bold"
             android:textColor="@color/colorPrimary"
             android:id="@+id/btn_reset_filter"
@@ -102,22 +102,22 @@
                             android:src="@drawable/ic_wallet_outline"
                             app:tint="@color/colorPrimary" />
                         <TextView
-                            android:textSize="14.5sp"
+                            android:textSize="15sp"
                             android:textStyle="bold"
                             android:textColor="@color/textPrimary"
                             android:layout_width="wrap_content"
                             android:layout_height="wrap_content"
-                            android:text="Rentang Tarif &amp; Budget"
+                            android:text="@string/form_filter_budget"
                             android:layout_marginStart="8dp" />
                     </LinearLayout>
                 </RelativeLayout>
                 <TextView
-                    android:textSize="11.5sp"
+                    android:textSize="12sp"
                     android:textColor="@color/textMuted"
                     android:layout_width="wrap_content"
                     android:layout_height="wrap_content"
                     android:layout_marginTop="3dp"
-                    android:text="Pilih kisaran budget per paket pengerjaan video" />
+                    android:text="@string/form_filter_budget_sub" />
                 <HorizontalScrollView
                     android:scrollbars="none"
                     android:layout_width="match_parent"
@@ -128,7 +128,7 @@
                         android:layout_width="wrap_content"
                         android:layout_height="wrap_content">
                         <TextView
-                            android:textSize="12.5sp"
+                            android:textSize="13sp"
                             android:textStyle="bold"
                             android:textColor="@color/colorPrimary"
                             android:gravity="center"
@@ -140,10 +140,10 @@
                             android:clickable="true"
                             android:layout_width="wrap_content"
                             android:layout_height="40dp"
-                            android:text="Semua Harga"
+                            android:text="@string/form_filter_all_price"
                             android:layout_marginEnd="8dp" />
                         <TextView
-                            android:textSize="12.5sp"
+                            android:textSize="13sp"
                             android:textColor="@color/textMuted"
                             android:gravity="center"
                             android:id="@+id/f_price_50k"
@@ -157,7 +157,7 @@
                             android:text="&lt; Rp50K"
                             android:layout_marginEnd="8dp" />
                         <TextView
-                            android:textSize="12.5sp"
+                            android:textSize="13sp"
                             android:textColor="@color/textMuted"
                             android:gravity="center"
                             android:id="@+id/f_price_100k"
@@ -171,7 +171,7 @@
                             android:text="Rp50K - Rp100K"
                             android:layout_marginEnd="8dp" />
                         <TextView
-                            android:textSize="12.5sp"
+                            android:textSize="13sp"
                             android:textColor="@color/textMuted"
                             android:gravity="center"
                             android:id="@+id/f_price_200k"
@@ -204,21 +204,21 @@
                         android:src="@drawable/ic_star_filled"
                         app:tint="@color/star_gold" />
                     <TextView
-                        android:textSize="14.5sp"
+                        android:textSize="15sp"
                         android:textStyle="bold"
                         android:textColor="@color/textPrimary"
                         android:layout_width="wrap_content"
                         android:layout_height="wrap_content"
-                        android:text="Reputasi &amp; Ulasan Editor"
+                        android:text="@string/form_filter_reputation"
                         android:layout_marginStart="8dp" />
                 </LinearLayout>
                 <TextView
-                    android:textSize="11.5sp"
+                    android:textSize="12sp"
                     android:textColor="@color/textMuted"
                     android:layout_width="wrap_content"
                     android:layout_height="wrap_content"
                     android:layout_marginTop="3dp"
-                    android:text="Filter berdasarkan skor kepuasan ulasan klien sebelumnya" />
+                    android:text="@string/form_filter_reputation_sub" />
                 <HorizontalScrollView
                     android:scrollbars="none"
                     android:layout_width="match_parent"
@@ -229,7 +229,7 @@
                         android:layout_width="wrap_content"
                         android:layout_height="wrap_content">
                         <TextView
-                            android:textSize="12.5sp"
+                            android:textSize="13sp"
                             android:textStyle="bold"
                             android:textColor="@color/colorPrimary"
                             android:gravity="center"
@@ -241,10 +241,10 @@
                             android:clickable="true"
                             android:layout_width="wrap_content"
                             android:layout_height="40dp"
-                            android:text="Semua Rating"
+                            android:text="@string/form_filter_all_rating"
                             android:layout_marginEnd="8dp" />
                         <TextView
-                            android:textSize="12.5sp"
+                            android:textSize="13sp"
                             android:textColor="@color/textMuted"
                             android:gravity="center"
                             android:id="@+id/f_rating_45"
@@ -255,10 +255,10 @@
                             android:clickable="true"
                             android:layout_width="wrap_content"
                             android:layout_height="40dp"
-                            android:text="Rating 4.5+ (Sangat Bagus)"
+                            android:text="@string/form_filter_rating_45"
                             android:layout_marginEnd="8dp" />
                         <TextView
-                            android:textSize="12.5sp"
+                            android:textSize="13sp"
                             android:textColor="@color/textMuted"
                             android:gravity="center"
                             android:id="@+id/f_rating_40"
@@ -272,7 +272,7 @@
                             android:text="Rating 4.0+"
                             android:layout_marginEnd="8dp" />
                         <TextView
-                            android:textSize="12.5sp"
+                            android:textSize="13sp"
                             android:textColor="@color/textMuted"
                             android:gravity="center"
                             android:id="@+id/f_rating_35"
@@ -305,21 +305,21 @@
                         android:src="@drawable/ic_bolt"
                         app:tint="@color/colorPrimary" />
                     <TextView
-                        android:textSize="14.5sp"
+                        android:textSize="15sp"
                         android:textStyle="bold"
                         android:textColor="@color/textPrimary"
                         android:layout_width="wrap_content"
                         android:layout_height="wrap_content"
-                        android:text="Estimasi Kecepatan Deadline"
+                        android:text="@string/form_filter_deadline"
                         android:layout_marginStart="8dp" />
                 </LinearLayout>
                 <TextView
-                    android:textSize="11.5sp"
+                    android:textSize="12sp"
                     android:textColor="@color/textMuted"
                     android:layout_width="wrap_content"
                     android:layout_height="wrap_content"
                     android:layout_marginTop="3dp"
-                    android:text="Kebutuhan durasi pengerjaan pesanan video" />
+                    android:text="@string/form_filter_deadline_sub" />
                 <HorizontalScrollView
                     android:scrollbars="none"
                     android:layout_width="match_parent"
@@ -330,7 +330,7 @@
                         android:layout_width="wrap_content"
                         android:layout_height="wrap_content">
                         <TextView
-                            android:textSize="12.5sp"
+                            android:textSize="13sp"
                             android:textStyle="bold"
                             android:textColor="@color/colorPrimary"
                             android:gravity="center"
@@ -342,10 +342,10 @@
                             android:clickable="true"
                             android:layout_width="wrap_content"
                             android:layout_height="40dp"
-                            android:text="Semua Durasi"
+                            android:text="@string/form_filter_all_dur"
                             android:layout_marginEnd="8dp" />
                         <TextView
-                            android:textSize="12.5sp"
+                            android:textSize="13sp"
                             android:textColor="@color/textMuted"
                             android:gravity="center"
                             android:id="@+id/f_deadline_1d"
@@ -356,10 +356,10 @@
                             android:clickable="true"
                             android:layout_width="wrap_content"
                             android:layout_height="40dp"
-                            android:text="1 Hari (Ekspres)"
+                            android:text="@string/form_filter_1_day"
                             android:layout_marginEnd="8dp" />
                         <TextView
-                            android:textSize="12.5sp"
+                            android:textSize="13sp"
                             android:textColor="@color/textMuted"
                             android:gravity="center"
                             android:id="@+id/f_deadline_23d"
@@ -370,10 +370,10 @@
                             android:clickable="true"
                             android:layout_width="wrap_content"
                             android:layout_height="40dp"
-                            android:text="2-3 hari"
+                            android:text="@string/form_filter_2_3_days"
                             android:layout_marginEnd="8dp" />
                         <TextView
-                            android:textSize="12.5sp"
+                            android:textSize="13sp"
                             android:textColor="@color/textMuted"
                             android:gravity="center"
                             android:id="@+id/f_deadline_47d"
@@ -384,7 +384,7 @@
                             android:clickable="true"
                             android:layout_width="wrap_content"
                             android:layout_height="40dp"
-                            android:text="4-7 hari" />
+                            android:text="@string/form_filter_4_7_days" />
                     </LinearLayout>
                 </HorizontalScrollView>
             </LinearLayout>
@@ -406,28 +406,28 @@
                         android:src="@drawable/ic_shield_guard"
                         app:tint="@color/colorPrimary" />
                     <TextView
-                        android:textSize="14.5sp"
+                        android:textSize="15sp"
                         android:textStyle="bold"
                         android:textColor="@color/textPrimary"
                         android:layout_width="wrap_content"
                         android:layout_height="wrap_content"
-                        android:text="Verifikasi &amp; Keaktifan Editor"
+                        android:text="@string/form_filter_verif"
                         android:layout_marginStart="8dp" />
                 </LinearLayout>
                 <TextView
-                    android:textSize="11.5sp"
+                    android:textSize="12sp"
                     android:textColor="@color/textMuted"
                     android:layout_width="wrap_content"
                     android:layout_height="wrap_content"
                     android:layout_marginTop="3dp"
-                    android:text="Prioritaskan editor terverifikasi atau yang sedang aktif online" />
+                    android:text="@string/form_filter_verif_sub" />
                 <LinearLayout
                     android:orientation="horizontal"
                     android:layout_width="match_parent"
                     android:layout_height="wrap_content"
                     android:layout_marginTop="12dp">
                     <TextView
-                        android:textSize="12.5sp"
+                        android:textSize="13sp"
                         android:textStyle="bold"
                         android:textColor="@color/colorPrimary"
                         android:gravity="center"
@@ -437,7 +437,7 @@
                         android:clickable="true"
                         android:layout_width="0dp"
                         android:layout_height="42dp"
-                        android:text="Semua"
+                        android:text="@string/form_filter_all"
                         android:layout_weight="1"
                         android:layout_marginEnd="6dp" />
                     <TextView
@@ -450,11 +450,11 @@
                         android:clickable="true"
                         android:layout_width="0dp"
                         android:layout_height="42dp"
-                        android:text="Terverifikasi"
+                        android:text="@string/badge_verified"
                         android:layout_weight="1.2"
                         android:layout_marginEnd="6dp" />
                     <TextView
-                        android:textSize="12.5sp"
+                        android:textSize="13sp"
                         android:textColor="@color/textMuted"
                         android:gravity="center"
                         android:id="@+id/f_type_online"
@@ -489,6 +489,6 @@
             android:clickable="true"
             android:layout_width="match_parent"
             android:layout_height="52dp"
-            android:text="Terapkan Filter Jasa" />
+            android:text="@string/form_filter_apply" />
     </LinearLayout>
 </LinearLayout>

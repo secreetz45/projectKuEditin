@@ -29,7 +29,7 @@
                     android:layout_width="wrap_content"
                     android:layout_height="wrap_content">
                     <TextView
-                        android:textSize="9.5sp"
+                        android:textSize="10sp"
                         android:textStyle="bold"
                         android:textColor="@color/colorPrimary"
                         android:background="@drawable/bg_chip_selected"
@@ -39,23 +39,23 @@
                         android:paddingBottom="3dp"
                         android:layout_width="wrap_content"
                         android:layout_height="wrap_content"
-                        android:text="WORKSPACE KREATIF" />
+                        android:text="@string/editor_orders_kicker" />
                     <TextView
                         android:textSize="18sp"
                         android:textStyle="bold"
                         android:textColor="@color/textPrimary"
                         android:layout_width="wrap_content"
                         android:layout_height="wrap_content"
-                        android:text="Manajemen Pesanan"
+                        android:text="@string/editor_orders_title"
                         android:layout_marginStart="8dp" />
                 </LinearLayout>
                 <TextView
-                    android:textSize="11.5sp"
+                    android:textSize="12sp"
                     android:textColor="@color/textMuted"
                     android:layout_width="wrap_content"
                     android:layout_height="wrap_content"
                     android:layout_marginTop="2dp"
-                    android:text="Kelola alur pengerjaan karya dari brief hingga pengiriman final" />
+                    android:text="@string/editor_orders_sub" />
             </LinearLayout>
             <ImageView
                 android:layout_width="22dp"
@@ -89,7 +89,7 @@
                     android:paddingRight="20dp"
                     android:layout_width="match_parent"
                     android:layout_height="wrap_content"
-                    android:text="Memuat track order..." />
+                    android:text="@string/editor_orders_loading" />
                 <HorizontalScrollView
                     android:scrollbars="none"
                     android:clipChildren="false"
@@ -106,7 +106,7 @@
                         android:layout_width="wrap_content"
                         android:layout_height="wrap_content">
                         <TextView
-                            android:textSize="12.5sp"
+                            android:textSize="13sp"
                             android:textStyle="bold"
                             android:textColor="@color/colorPrimary"
                             android:gravity="center"
@@ -118,10 +118,10 @@
                             android:clickable="true"
                             android:layout_width="wrap_content"
                             android:layout_height="36dp"
-                            android:text="1. Konfirmasi"
+                            android:text="@string/editor_tab_confirm"
                             android:layout_marginEnd="8dp" />
                         <TextView
-                            android:textSize="12.5sp"
+                            android:textSize="13sp"
                             android:textColor="@color/textMuted"
                             android:gravity="center"
                             android:id="@+id/tab_proses"
@@ -132,10 +132,10 @@
                             android:clickable="true"
                             android:layout_width="wrap_content"
                             android:layout_height="36dp"
-                            android:text="2. Dikerjakan"
+                            android:text="@string/editor_tab_progress"
                             android:layout_marginEnd="8dp" />
                         <TextView
-                            android:textSize="12.5sp"
+                            android:textSize="13sp"
                             android:textColor="@color/textMuted"
                             android:gravity="center"
                             android:id="@+id/tab_selesai"
@@ -146,10 +146,10 @@
                             android:clickable="true"
                             android:layout_width="wrap_content"
                             android:layout_height="36dp"
-                            android:text="3. Selesai"
+                            android:text="@string/editor_tab_done"
                             android:layout_marginEnd="8dp" />
                         <TextView
-                            android:textSize="12.5sp"
+                            android:textSize="13sp"
                             android:textColor="@color/textMuted"
                             android:gravity="center"
                             android:id="@+id/tab_batal"
@@ -160,7 +160,7 @@
                             android:clickable="true"
                             android:layout_width="wrap_content"
                             android:layout_height="36dp"
-                            android:text="4. Dibatalkan" />
+                            android:text="@string/editor_tab_cancelled" />
                     </LinearLayout>
                 </HorizontalScrollView>
                 <LinearLayout

@@ -102,21 +102,18 @@ public class NavUtil {
                     indicator.setScaleX(1.0f);
                     indicator.setScaleY(1.0f);
 
+                    setActiveStyle(targetView, density);
+                    if (sourceView != targetView) {
+                        setInactiveStyle(sourceView, inactiveColor);
+                    }
+
                     ValueAnimator anim = ValueAnimator.ofFloat(0f, 1f);
-                    anim.setDuration(260);
+                    anim.setDuration(200);
                     anim.setInterpolator(new PathInterpolator(0.22f, 1f, 0.36f, 1f));
-                    ArgbEvaluator argbEvaluator = new ArgbEvaluator();
                     anim.addUpdateListener(animation -> {
                         float fraction = animation.getAnimatedFraction();
                         float currentX = startX + ((targetX - startX) * fraction);
                         indicator.setTranslationX(currentX);
-
-                        float stretch = (float) (Math.sin(fraction * Math.PI) * 0.13);
-                        indicator.setScaleX(1.0f + stretch);
-                        indicator.setScaleY(1.0f - (stretch * 0.4f));
-
-                        interpolateTab(sourceView, 1.0f - fraction, inactiveColor, argbEvaluator, density);
-                        interpolateTab(targetView, fraction, inactiveColor, argbEvaluator, density);
                     });
                     anim.addListener(new AnimatorListenerAdapter() {
                         @Override
@@ -125,10 +122,6 @@ public class NavUtil {
                             indicator.setScaleX(1.0f);
                             indicator.setScaleY(1.0f);
                             indicator.setLayerType(View.LAYER_TYPE_NONE, null);
-                            setActiveStyle(targetView, density);
-                            if (sourceView != targetView) {
-                                setInactiveStyle(sourceView, inactiveColor);
-                            }
                         }
                     });
                     anim.start();

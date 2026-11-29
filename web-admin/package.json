@@ -1,0 +1,14 @@
+{
+  "name": "kueditin-web-admin",
+  "version": "1.0.0",
+  "description": "Web Admin & SMTP Support Mailer for KuEditin",
+  "main": "server.js",
+  "scripts": {
+    "start": "node server.js"
+  },
+  "dependencies": {
+    "imap-simple": "^5.1.0",
+    "mailparser": "^3.14.5",
+    "nodemailer": "^6.9.16"
+  }
+}

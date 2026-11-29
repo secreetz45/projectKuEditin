@@ -108,14 +108,14 @@
                         android:layout_marginEnd="10dp"
                         app:tint="@color/colorPrimary" />
                     <EditText
-                        android:textSize="13.5sp"
+                        android:textSize="14sp"
                         android:textColor="@color/textPrimary"
                         android:textColorHint="@color/textMuted"
                         android:id="@+id/search_all_editor"
                         android:background="@null"
                         android:layout_width="match_parent"
                         android:layout_height="match_parent"
-                        android:hint="Cari nama, software, atau keahlian..."
+                        android:hint="@string/hint_search_editors"
                         android:singleLine="true"
                         android:inputType="text"
                         android:importantForAutofill="no" />

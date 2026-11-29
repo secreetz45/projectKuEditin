@@ -300,10 +300,10 @@ public class DetailServiceActivity extends AppCompatActivity {
         }
         if (btnSubmitOrder != null) {
             if (!isWorking) {
-                btnSubmitOrder.setText("Editor Sedang Sibuk");
+                btnSubmitOrder.setText(getString(R.string.status_editor_busy));
                 btnSubmitOrder.setTextColor(getResources().getColor(R.color.textMuted));
                 if (submitContainer instanceof MaterialCardView) {
-                    ((MaterialCardView) submitContainer).setCardBackgroundColor(Color.parseColor("#94A3B8"));
+                    ((MaterialCardView) submitContainer).setCardBackgroundColor(getResources().getColor(R.color.colorSurfaceContainerHigh));
                 }
             } else {
                 btnSubmitOrder.setText("Lanjut ke Brief");

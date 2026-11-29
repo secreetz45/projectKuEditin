@@ -10,11 +10,12 @@ import com.google.firebase.firestore.DocumentSnapshot;
 import com.google.firebase.firestore.FirebaseFirestore;
 import com.google.firebase.firestore.ListenerRegistration;
 
-public class WaitingApprovalActivity extends Activity {
+public class WaitingApprovalActivity extends androidx.appcompat.app.AppCompatActivity {
     private ListenerRegistration statusListener;
 
     @Override
     protected void onCreate(Bundle savedInstanceState) {
+        ThemeUtil.applyTheme(this);
         super.onCreate(savedInstanceState);
         setContentView(R.layout.activity_waiting_approval);
 

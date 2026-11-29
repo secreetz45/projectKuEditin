@@ -36,14 +36,14 @@
                 android:textColor="@color/textPrimary"
                 android:layout_width="wrap_content"
                 android:layout_height="wrap_content"
-                android:text="Pengaturan" />
+                android:text="@string/settings_title" />
             <TextView
                 android:textSize="11sp"
                 android:textColor="@color/textMuted"
                 android:layout_width="wrap_content"
                 android:layout_height="wrap_content"
                 android:layout_marginTop="1dp"
-                android:text="Preferensi Akun &amp; Tampilan" />
+                android:text="@string/settings_subtitle" />
         </LinearLayout>
     </RelativeLayout>
     <View

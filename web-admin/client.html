@@ -1,0 +1,346 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>KuEditin — Web Klien</title>
+  <link rel="icon" type="image/png" href="assets/icon-kueditin.png" />
+  <link rel="stylesheet" href="css/web-app.css?v=5" />
+</head>
+<body>
+  <div class="sidebar-backdrop" id="sidebarBackdrop"></div>
+  <div class="app-shell">
+    <aside class="sidebar" id="appSidebar">
+      <div class="sidebar-logo">
+        <img class="brand-logo-img" src="assets/logo-kueditin.png" alt="KuEditin" onerror="this.style.display='none'" />
+        <span class="badge badge-primary" id="roleBadge">Klien</span>
+      </div>
+
+      <nav class="nav-list">
+        <button class="nav-item active" data-view="explore">
+          <svg width="18" height="18" viewBox="0 0 24 24" fill="currentColor"><path d="M10 20v-6h4v6h5v-8h3L12 3 2 12h3v8z"/></svg>
+          <span id="navExplore">Eksplor Editor</span>
+        </button>
+        <button class="nav-item" data-view="orders">
+          <svg width="18" height="18" viewBox="0 0 24 24" fill="currentColor"><path d="M7 18c-1.1 0-1.99.9-1.99 2S5.9 22 7 22s2-.9 2-2-.9-2-2-2zM1 2h3l3.6 7.59-1.35 2.45C5.52 13.37 6.48 15 8 15h12v-2H8.42c-.14 0-.25-.11-.25-.25l.03-.12L9.1 11h7.45c.75 0 1.41-.41 1.75-1.03L22 4H6.21l-.94-2H1zm16 16c-1.1 0-1.99.9-1.99 2s.89 2 1.99 2 2-.9 2-2-.9-2-2-2z"/></svg>
+          <span id="navOrders">Pesanan Saya</span>
+        </button>
+        <button class="nav-item" data-view="chat">
+          <svg width="18" height="18" viewBox="0 0 24 24" fill="currentColor"><path d="M4,4.5C4,3.12 5.12,2 6.5,2h11C18.88,2 20,3.12 20,4.5v8C20,13.88 18.88,15 17.5,15H9.2l-4.1,3.42C4.45,18.97 3.5,18.5 3.5,17.65V4.5H4zM6.5,4C6.22,4 6,4.22 6,4.5v10.9L8.48,13.3C8.84,13 9.29,12.84 9.76,12.84H17.5C17.78,12.84 18,12.62 18,12.34V4.5C18,4.22 17.78,4 17.5,4H6.5z"/><path d="M8,7h8v1.8H8zM8,10h5.8v1.8H8z"/></svg>
+          <span id="navChat">Pesan</span>
+        </button>
+        <button class="nav-item" data-view="dispute">
+          <svg width="18" height="18" viewBox="0 0 24 24" fill="currentColor"><path d="M12,1L3,5v6c0,5.55 3.84,10.74 9,12c5.16,-1.26 9,-6.45 9,-12V5l-9,-4zm-2,16l-4,-4l1.41,-1.41L10,14.17l6.59,-6.59L18,9l-8,8z"/></svg>
+          <span id="navDispute">Laporan Sengketa</span>
+        </button>
+        <button class="nav-item" data-view="care">
+          <svg width="18" height="18" viewBox="0 0 24 24" fill="currentColor"><path d="M12,1c-4.97,0 -9,4.03 -9,9v7c0,1.66 1.34,3 3,3h3v-8H5v-2c0,-3.87 3.13,-7 7,-7s7,3.13 7,7v2h-4v8h4c1.66,0 3,-1.34 3,-3v-7c0,-4.97 -4.03,-9 -9,-9z"/></svg>
+          <span id="navCare">KuEditin Care</span>
+        </button>
+        <button class="nav-item" data-view="profile">
+          <svg width="18" height="18" viewBox="0 0 24 24" fill="currentColor"><path d="M12 12c2.21 0 4-1.79 4-4s-1.79-4-4-4-4 1.79-4 4 1.79 4 4 4zm0 2c-2.67 0-8 1.34-8 4v2h16v-2c0-2.66-5.33-4-8-4z"/></svg>
+          <span id="navProfile">Profil &amp; Pengaturan</span>
+        </button>
+        <a class="nav-item" href="/guide" target="_blank">
+          <svg width="18" height="18" viewBox="0 0 24 24" fill="currentColor"><path d="M11,7h2v2h-2zm0,4h2v6h-2zm1,-9C6.48,2 2,6.48 2,12s4.48,10 10,10 10,-4.48 10,-10S17.52,2 12,2zm0,18c-4.41,0 -8,-3.59 -8,-8s3.59,-8 8,-8 8,3.59 8,8 -3.59,8 -8,8z"/></svg>
+          <span id="navGuide">Panduan Penggunaan</span>
+        </a>
+      </nav>
+
+      <div class="sidebar-footer">
+        <div style="font-size: 12.5px; color: var(--text-muted); padding: 0 6px;">
+          <div id="userDisplayName" style="font-weight: 700; color: var(--text);">Memuat...</div>
+          <div id="userDisplayEmail" style="font-size: 11.5px; overflow:hidden; text-overflow:ellipsis;"></div>
+        </div>
+        <button class="btn btn-danger btn-sm btn-block" id="btnLogout" type="button">
+          <svg width="16" height="16" viewBox="0 0 24 24" fill="currentColor"><path d="M17,7l-1.41,1.41L18.17,11H8v2h10.17l-2.58,2.58L17,17l5,-5zM4,5h8V3H4c-1.1,0 -2,0.9 -2,2v14c0,1.1 0.9,2 2,2h8v-2H4V5z"/></svg>
+          <span id="btnLogoutText">Keluar</span>
+        </button>
+      </div>
+    </aside>
+
+    <div class="main-area">
+      <header class="topbar">
+        <div class="topbar-left">
+          <button class="menu-toggle" id="btnMenuToggle" type="button" aria-label="Menu">
+            <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"><line x1="3" y1="6" x2="21" y2="6"/><line x1="3" y1="12" x2="21" y2="12"/><line x1="3" y1="18" x2="21" y2="18"/></svg>
+          </button>
+          <div class="topbar-title">
+            <h2 id="pageTitle">Eksplor Editor</h2>
+            <p id="pageSub">Temukan editor kreatif terverifikasi dengan perlindungan Escrow</p>
+          </div>
+        </div>
+        <div class="topbar-right">
+          <button class="icon-btn" id="themeToggle" type="button" title="Tema">
+            <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M21 12.79A9 9 0 1 1 11.21 3 7 7 0 0 0 21 12.79z"/></svg>
+          </button>
+          <div class="lang-switch">
+            <button class="lang-btn" data-lang="id" type="button">ID</button>
+            <button class="lang-btn" data-lang="en" type="button">EN</button>
+            <button class="lang-btn" data-lang="ms" type="button">MS</button>
+          </div>
+        </div>
+      </header>
+
+      <main class="content">
+        <!-- View: Explore Editors -->
+        <section id="view-explore">
+          <div class="filter-row">
+            <div class="search-wrap">
+              <svg width="16" height="16" viewBox="0 0 24 24" fill="currentColor"><path d="M15.5,14h-0.79l-0.28,-0.27C15.41,12.59 16,11.11 16,9.5 16,5.91 13.09,3 9.5,3S3,5.91 3,9.5 5.91,16 9.5,16c1.61,0 3.09,-0.59 4.23,-1.57l0.27,0.28v0.79l5,4.99L20.49,19l-4.99,-5zM9.5,14C7.01,14 5,11.99 5,9.5S7.01,5 9.5,5 14,7.01 14,9.5 11.99,14 9.5,14z"/></svg>
+              <input class="input" id="editorSearch" type="search" placeholder="Cari editor video, UI/UX, foto, animasi..." />
+            </div>
+            <button class="chip active" data-cat="all" type="button"><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="3" y="3" width="7" height="7"/><rect x="14" y="3" width="7" height="7"/><rect x="14" y="14" width="7" height="7"/><rect x="3" y="14" width="7" height="7"/></svg>Semua</button>
+            <button class="chip" data-cat="video" type="button"><svg width="15" height="15" viewBox="0 0 24 24" fill="currentColor"><path d="M17,10.5V7C17,5.9 16.1,5 15,5H4C2.9,5 2,5.9 2,7V17C2,18.1 2.9,19 4,19H15C16.1,19 17,18.1 17,17V13.5L22,18.5V5.5L17,10.5Z"/></svg>Video</button>
+            <button class="chip" data-cat="foto" type="button"><svg width="15" height="15" viewBox="0 0 24 24" fill="currentColor"><path d="M9,2L7.17,4H4C2.9,4 2,4.9 2,6V18C2,19.1 2.9,20 4,20H20C21.1,20 22,19.1 22,18V6C22,4.9 21.1,4 20,4H16.83L15,2H9ZM12,17C9.24,17 7,14.76 7,12C7,9.24 9.24,7 12,7C14.76,7 17,9.24 17,12C17,14.76 14.76,17 12,17ZM12,9C10.34,9 9,10.34 9,12C9,13.66 10.34,15 12,15C13.66,15 15,13.66 15,12C15,10.34 13.66,9 12,9Z"/></svg>Foto</button>
+            <button class="chip" data-cat="motion" type="button"><svg width="15" height="15" viewBox="0 0 24 24" fill="currentColor"><path d="M12,2L14.39,8.26L21,9.27L16,13.88L17.47,20.41L12,17.1L6.53,20.41L8,13.88L3,9.27L9.61,8.26L12,2Z"/></svg>Motion</button>
+            <button class="chip" data-cat="ui/ux" type="button"><svg width="15" height="15" viewBox="0 0 24 24" fill="currentColor"><path d="M19,3H5C3.89,3 3,3.89 3,5V19C3,20.1 3.89,21 5,21H19C20.1,21 21,20.1 21,19V5C21,3.89 20.1,3 19,3ZM5,7H11V11H5V7ZM5,13H11V19H5V13ZM19,19H13V7H19V19Z"/></svg>UI/UX</button>
+          </div>
+          <div class="editor-grid" id="editorGrid">
+            <div class="empty-box" style="grid-column: 1 / -1;">Memuat daftar editor...</div>
+          </div>
+        </section>
+
+        <!-- View: Client Orders -->
+        <section id="view-orders" class="hidden">
+          <div class="filter-row" id="orderTabs">
+            <button class="chip active" data-tab="active" type="button" id="tabOrdActive">Aktif Berjalan</button>
+            <button class="chip" data-tab="done" type="button" id="tabOrdDone">Selesai</button>
+            <button class="chip" data-tab="cancelled" type="button" id="tabOrdCancel">Dibatalkan</button>
+          </div>
+          <div class="order-list" id="orderList">
+            <div class="empty-box">Memuat pesanan...</div>
+          </div>
+        </section>
+
+        <!-- View: Chat -->
+        <section id="view-chat" class="hidden">
+          <div class="chat-layout">
+            <div class="chat-list-pane" id="chatRoomList">
+              <div class="empty-box" style="border:0;">Memuat percakapan...</div>
+            </div>
+            <div class="chat-main-pane">
+              <div style="padding: 12px 16px; border-bottom: 1px solid var(--border); font-weight: 700; font-size: 14px;" id="chatActiveTitle">Pilih percakapan</div>
+              <div class="chat-messages" id="chatMessages">
+                <div style="margin:auto; color: var(--text-muted); font-size: 13px;">Pilih percakapan di sebelah kiri untuk mulai berkirim pesan.</div>
+              </div>
+              <form class="chat-compose" id="chatForm">
+                <input class="input" id="chatInput" type="text" placeholder="Ketik pesan..." autocomplete="off" />
+                <button class="btn btn-primary" type="submit" id="btnChatSend">Kirim</button>
+              </form>
+            </div>
+          </div>
+        </section>
+
+        <!-- View: Dispute Report -->
+        <section id="view-dispute" class="hidden">
+          <div class="two-col" id="disputeGrid">
+            <div class="card">
+              <h3 id="disputeFormTitle" style="font-size: 16px; margin-bottom: 6px;">Ajukan Laporan Sengketa / Penipuan</h3>
+              <p id="disputeFormSub" style="font-size: 12.5px; color: var(--text-muted); margin-bottom: 16px;">Untuk revisi biasa gunakan Pesan. Laporkan di sini jika hasil tidak sesuai atau ada indikasi penipuan.</p>
+              <form id="disputeForm">
+                <div class="field">
+                  <label for="dispType" id="lblDispType">Kategori Laporan</label>
+                  <select class="select" id="dispType">
+                    <option value="Hasil Tidak Sesuai">Hasil Tidak Sesuai</option>
+                    <option value="Indikasi Penipuan">Indikasi Penipuan</option>
+                  </select>
+                </div>
+                <div class="field">
+                  <label for="dispOrderRef" id="lblDispOrder">Nomor / ID Pesanan</label>
+                  <input class="input" id="dispOrderRef" type="text" required placeholder="#ORD-10294" />
+                </div>
+                <div class="field">
+                  <label for="dispTitle" id="lblDispSubject">Pokok Laporan</label>
+                  <input class="input" id="dispTitle" type="text" required placeholder="Contoh: Hasil tidak sesuai brief" />
+                </div>
+                <div class="field">
+                  <label for="dispDesc" id="lblDispDesc">Kronologi &amp; Bukti</label>
+                  <textarea class="textarea" id="dispDesc" required placeholder="Jelaskan kronologi dan lampirkan tautan bukti jika ada..."></textarea>
+                </div>
+                <button class="btn btn-primary btn-block" type="submit" id="btnDispSubmit">Kirim Laporan Sengketa</button>
+              </form>
+            </div>
+            <div class="card">
+              <h3 id="disputeHistTitle" style="font-size: 16px; margin-bottom: 12px;">Riwayat Laporan Sengketa</h3>
+              <div id="disputeHistory" style="display: flex; flex-direction: column; gap: 10px;">
+                <div class="empty-box">Belum ada laporan sengketa.</div>
+              </div>
+            </div>
+          </div>
+        </section>
+
+        <!-- View: KuEditin Care (Matches HelpCenterActivity) -->
+        <section id="view-care" class="hidden">
+          <div class="care-grid">
+            <div class="card" style="display:flex; flex-direction:column; height: 540px;">
+              <div style="display:flex; align-items:center; gap:10px; padding-bottom:10px; border-bottom:1px solid var(--border);">
+                <span class="icon-circle"><svg width="18" height="18" viewBox="0 0 24 24" fill="currentColor"><path d="M12,1c-4.97,0 -9,4.03 -9,9v7c0,1.66 1.34,3 3,3h3v-8H5v-2c0,-3.87 3.13,-7 7,-7s7,3.13 7,7v2h-4v8h4c1.66,0 3,-1.34 3,-3v-7c0,-4.97 -4.03,-9 -9,-9z"/></svg></span>
+                <div>
+                  <strong style="font-size:15px;">KuEditin Care</strong>
+                  <div style="font-size:11.5px; color:var(--success); font-weight:700;">● Online • Layanan Bantuan Resmi</div>
+                </div>
+              </div>
+              <div class="filter-row" style="margin: 10px 0;">
+                <button class="chip" type="button" data-care-topic="transfer">Transfer Belum Masuk</button>
+                <button class="chip" type="button" data-care-topic="bug">Laporkan Kendala</button>
+                <button class="chip" type="button" data-care-topic="dispute">Sengketa Order</button>
+              </div>
+              <div class="chat-messages" id="careMessages" style="border-radius:12px; flex:1;"></div>
+              <form class="chat-compose" id="careForm" style="padding:10px 0 0; border-top:0;">
+                <input class="input" id="careInput" type="text" placeholder="Tulis pesan atau kendala Anda..." autocomplete="off" />
+                <button class="btn btn-primary" type="submit">Kirim</button>
+              </form>
+            </div>
+            <div class="card">
+              <h3 style="font-size:15.5px; margin-bottom:10px;">Tiket Bantuan Saya</h3>
+              <div id="careTicketsList" style="display:flex; flex-direction:column; gap:10px; max-height:470px; overflow-y:auto;">
+                <div class="empty-box">Belum ada riwayat tiket bantuan.</div>
+              </div>
+            </div>
+          </div>
+        </section>
+
+        <!-- View: Profile & Settings (Matches ProfileActivity + EditProfileActivity + ChangePasswordActivity + SettingsActivity) -->
+        <section id="view-profile" class="hidden">
+          <div class="kpi-grid" style="grid-template-columns: repeat(3, 1fr);">
+            <div class="kpi-card">
+              <div class="kpi-head"><span class="kpi-label">Pesanan</span><span class="icon-circle"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M21 16V8a2 2 0 0 0-1-1.73l-7-4a2 2 0 0 0-2 0l-7 4A2 2 0 0 0 3 8v8a2 2 0 0 0 1 1.73l7 4a2 2 0 0 0 2 0l7-4A2 2 0 0 0 21 16z"/></svg></span></div>
+              <div class="kpi-val" id="profStatTotal">0</div>
+            </div>
+            <div class="kpi-card">
+              <div class="kpi-head"><span class="kpi-label">Proses</span><span class="icon-circle"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="12" r="10"/><polyline points="12 6 12 12 16 14"/></svg></span></div>
+              <div class="kpi-val" id="profStatActive" style="color:var(--primary);">0</div>
+            </div>
+            <div class="kpi-card">
+              <div class="kpi-head"><span class="kpi-label">Selesai</span><span class="icon-circle" style="background:var(--success-soft);color:var(--success);"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M22 11.08V12a10 10 0 1 1-5.93-9.14"/><polyline points="22 4 12 14.01 9 11.01"/></svg></span></div>
+              <div class="kpi-val" id="profStatDone" style="color:var(--success);">0</div>
+            </div>
+          </div>
+
+          <div class="two-col">
+            <div class="card">
+              <h3 class="card-title-icon"><span class="icon-circle"><svg width="17" height="17" viewBox="0 0 24 24" fill="currentColor"><path d="M12 12c2.21 0 4-1.79 4-4s-1.79-4-4-4-4 1.79-4 4 1.79 4 4 4zm0 2c-2.67 0-8 1.34-8 4v2h16v-2c0-2.66-5.33-4-8-4z"/></svg></span>Edit Profil Klien</h3>
+              <form id="editProfileForm">
+                <div style="display:flex; align-items:center; gap:14px; margin-bottom:14px;">
+                  <div class="avatar" id="profAvatarPreview" style="width:60px; height:60px; font-size:20px;">K</div>
+                  <label class="btn btn-outline btn-sm" style="cursor:pointer;">
+                    Ubah Foto Profil
+                    <input type="file" id="profPhotoInput" accept="image/*" style="display:none;" />
+                  </label>
+                </div>
+                <div class="field">
+                  <label for="profName">Nama Lengkap *</label>
+                  <input class="input" id="profName" type="text" required />
+                </div>
+                <div class="field">
+                  <label for="profEmail">Alamat Email</label>
+                  <input class="input" id="profEmail" type="email" disabled />
+                </div>
+                <div class="field">
+                  <label for="profPhone">Nomor WhatsApp *</label>
+                  <input class="input" id="profPhone" type="tel" required />
+                </div>
+                <button class="btn btn-primary btn-block" type="submit">Simpan Perubahan</button>
+              </form>
+            </div>
+
+            <div style="display:flex; flex-direction:column; gap:18px;">
+              <div class="card">
+                <h3 class="card-title-icon"><span class="icon-circle"><svg width="17" height="17" viewBox="0 0 24 24" fill="currentColor"><path d="M12,1L3,5V11C3,16.55 6.84,21.74 12,23C17.16,21.74 21,16.55 21,11V5L12,1ZM12,11.99H19C18.47,15.62 15.72,18.72 12,19.93V12H5V6.3L12,3.19V11.99Z"/></svg></span>Keamanan &amp; Ubah Kata Sandi</h3>
+                <form id="changePassForm">
+                  <div class="field">
+                    <label for="cpNew">Kata Sandi Baru (Min. 6 karakter) *</label>
+                    <input class="input" id="cpNew" type="password" minlength="6" required placeholder="Minimal 6 karakter" />
+                  </div>
+                  <div class="field">
+                    <label for="cpConfirm">Ulangi Kata Sandi Baru *</label>
+                    <input class="input" id="cpConfirm" type="password" minlength="6" required placeholder="Konfirmasi kata sandi baru" />
+                  </div>
+                  <button class="btn btn-primary btn-block" type="submit">Simpan Kata Sandi</button>
+                </form>
+              </div>
+
+              <div class="card">
+                <h3 style="font-size:15.5px; margin-bottom:8px;">Aturan &amp; Panduan Klien KuEditin</h3>
+                <ul style="padding-left:18px; font-size:12.5px; color:var(--text-secondary); display:flex; flex-direction:column; gap:6px;">
+                  <li><strong>Pemesanan &amp; Brief:</strong> Berikan instruksi dan spesifikasi brief pesanan secara jelas.</li>
+                  <li><strong>Komunikasi Resmi:</strong> Diskusi dan pengiriman materi dilakukan melalui fitur Pesan resmi.</li>
+                  <li><strong>Keamanan Escrow:</strong> Pembayaran diamankan di Rekening Bersama sebelum pengerjaan dimulai.</li>
+                  <li><strong>Revisi &amp; Mediasi:</strong> Revisi diajukan via Chat; ketidaksesuaian berat dilaporkan di Laporan Sengketa.</li>
+                </ul>
+              </div>
+            </div>
+          </div>
+        </section>
+      </main>
+    </div>
+  </div>
+
+  <!-- Rating & Review Modal (Matches ClientOrderDetailActivity) -->
+  <div class="modal-backdrop" id="ratingModal">
+    <div class="modal-box" style="max-width:420px;">
+      <div class="modal-head">
+        <h3 style="font-size:16px;">Beri Rating &amp; Ulasan Editor</h3>
+        <button class="btn btn-outline btn-sm" id="btnCloseRatingModal" type="button">✕</button>
+      </div>
+      <form id="ratingForm">
+        <div class="field">
+          <label for="rateStars">Skor Kepuasan (1 - 5 Bintang) *</label>
+          <select class="select" id="rateStars">
+            <option value="5">★★★★★ (5.0 - Sangat Memuaskan)</option>
+            <option value="4">★★★★☆ (4.0 - Bagus)</option>
+            <option value="3">★★★☆☆ (3.0 - Cukup)</option>
+            <option value="2">★★☆☆☆ (2.0 - Kurang)</option>
+            <option value="1">★☆☆☆☆ (1.0 - Buruk)</option>
+          </select>
+        </div>
+        <div class="field">
+          <label for="rateComment">Ulasan Hasil Kerja Editor</label>
+          <textarea class="textarea" id="rateComment" placeholder="Bagikan pengalaman Anda bekerja sama dengan editor ini..."></textarea>
+        </div>
+        <button class="btn btn-primary btn-block" type="submit">Kirim Ulasan</button>
+      </form>
+    </div>
+  </div>
+
+  <!-- Order Modal -->
+  <div class="modal-backdrop" id="orderModal">
+    <div class="modal-box">
+      <div class="modal-head">
+        <h3 id="modalOrderTitle" style="font-size: 16px;">Buat Pesanan Jasa</h3>
+        <button class="btn btn-outline btn-sm" id="btnCloseOrderModal" type="button">✕</button>
+      </div>
+      <form id="orderForm">
+        <div style="font-size: 13px; color: var(--text-muted); margin-bottom: 12px;" id="modalEditorInfo"></div>
+        <div class="field">
+          <label for="ordJudul">Judul Proyek *</label>
+          <input class="input" id="ordJudul" type="text" required placeholder="Contoh: Video Promosi IG Reels" />
+        </div>
+        <div class="field">
+          <label for="ordPkg">Paket / Layanan *</label>
+          <input class="input" id="ordPkg" type="text" required />
+        </div>
+        <div class="field">
+          <label for="ordPrice">Nominal Escrow (Rp) *</label>
+          <input class="input" id="ordPrice" type="number" min="10000" required />
+        </div>
+        <div class="field">
+          <label for="ordBrief">Instruksi &amp; Brief Proyek *</label>
+          <textarea class="textarea" id="ordBrief" required placeholder="Jelaskan konsep, gaya visual, referensi, dan tautan bahan mentah..."></textarea>
+        </div>
+        <button class="btn btn-primary btn-block" type="submit" id="btnSubmitOrder">Buat Pesanan (Escrow)</button>
+      </form>
+    </div>
+  </div>
+
+  <script src="https://www.gstatic.com/firebasejs/10.12.2/firebase-app-compat.js"></script>
+  <script src="https://www.gstatic.com/firebasejs/10.12.2/firebase-auth-compat.js"></script>
+  <script src="https://www.gstatic.com/firebasejs/10.12.2/firebase-firestore-compat.js"></script>
+  <script src="https://www.gstatic.com/firebasejs/10.12.2/firebase-functions-compat.js"></script>
+  <script src="js/firebase-config.js"></script>
+  <script src="js/web-common.js?v=8"></script>
+  <script src="js/web-client.js?v=8"></script>
+</body>
+</html>
+

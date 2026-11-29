@@ -16,6 +16,8 @@ import java.util.Map;
 public class PresenceUtil {
     private static final Handler handler = new Handler(Looper.getMainLooper());
     private static String runningUid = "";
+    private static long lastOnlineWriteMs = 0L;
+    private static final long MIN_ONLINE_WRITE_INTERVAL_MS = 90000L; // 90s throttle
 
     private static final Runnable heartbeat = new Runnable() {
         @Override public void run() {
@@ -23,6 +25,7 @@ public class PresenceUtil {
             String uid = FirebaseAuth.getInstance().getCurrentUser().getUid();
             if (uid == null || uid.trim().isEmpty()) return;
             runningUid = uid;
+            lastOnlineWriteMs = System.currentTimeMillis();
             writeOnline(uid);
             
             // Also heartbeat Firestore
@@ -31,7 +34,7 @@ public class PresenceUtil {
                         .update("isOnline", true, "lastSeen", FieldValue.serverTimestamp());
             } catch (Exception ignored) {}
             
-            handler.postDelayed(this, 60000); // 1 minute heartbeat for Firestore
+            handler.postDelayed(this, 180000); // 3 minute heartbeat for Firestore
         }
     };
 
@@ -46,7 +49,13 @@ public class PresenceUtil {
         if (FirebaseAuth.getInstance().getCurrentUser() == null) return;
         String uid = FirebaseAuth.getInstance().getCurrentUser().getUid();
         if (uid == null || uid.trim().isEmpty()) return;
+
+        long now = System.currentTimeMillis();
+        if (uid.equals(runningUid) && (now - lastOnlineWriteMs) < MIN_ONLINE_WRITE_INTERVAL_MS) {
+            return;
+        }
         runningUid = uid;
+        lastOnlineWriteMs = now;
 
         DatabaseReference ref = FirebaseDatabase.getInstance().getReference("status").child(uid);
         ref.onDisconnect().setValue(offlineMap());
@@ -58,7 +67,7 @@ public class PresenceUtil {
         } catch (Exception ignored) {}
 
         handler.removeCallbacks(heartbeat);
-        handler.postDelayed(heartbeat, 15000);
+        handler.postDelayed(heartbeat, 180000);
     }
 
     // Dipanggil dari onStop Activity. Jangan langsung offline, karena saat pindah halaman
@@ -87,6 +96,7 @@ public class PresenceUtil {
                     .update("isOnline", false, "lastSeen", FieldValue.serverTimestamp());
         } catch (Exception ignored) {}
         runningUid = "";
+        lastOnlineWriteMs = 0L;
     }
 
     public static void awayOrOffline() {

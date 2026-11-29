@@ -32,14 +32,14 @@
                     android:id="@+id/chat_title"
                     android:layout_width="wrap_content"
                     android:layout_height="wrap_content"
-                    android:text="Pesan &amp; Diskusi" />
+                    android:text="@string/chat_title" />
                 <TextView
-                    android:textSize="11.5sp"
+                    android:textSize="12sp"
                     android:textColor="@color/textMuted"
                     android:layout_width="wrap_content"
                     android:layout_height="wrap_content"
                     android:layout_marginTop="1dp"
-                    android:text="Konsultasi &amp; Brief Proyek Kreatif" />
+                    android:text="@string/chat_sub" />
             </LinearLayout>
             <ImageView
                 android:layout_width="22dp"
@@ -84,14 +84,14 @@
                         android:layout_marginEnd="10dp"
                         app:tint="@color/colorPrimary" />
                     <EditText
-                        android:textSize="13.5sp"
+                        android:textSize="14sp"
                         android:textColor="@color/textPrimary"
                         android:textColorHint="@color/textMuted"
                         android:id="@+id/search_chat"
                         android:background="@null"
                         android:layout_width="match_parent"
                         android:layout_height="match_parent"
-                        android:hint="Cari percakapan editor atau proyek..."
+                        android:hint="@string/hint_search_chat"
                         android:singleLine="true"
                         android:inputType="text"
                         android:importantForAutofill="no" />

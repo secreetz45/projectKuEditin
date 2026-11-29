@@ -15,7 +15,7 @@ import androidx.core.content.ContextCompat;
 import com.google.android.material.card.MaterialCardView;
 import com.google.firebase.auth.FirebaseAuth;
 
-public class SuccessRegisterActivity extends Activity {
+public class SuccessRegisterActivity extends androidx.appcompat.app.AppCompatActivity {
     @Override
     protected void onCreate(Bundle b) {
         ThemeUtil.applyTheme(this);

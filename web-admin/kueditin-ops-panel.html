@@ -1,0 +1,468 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+    <meta charset="UTF-8">
+    <meta name="robots" content="noindex, nofollow">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>KuEditin — Panel Operasional Admin</title>
+    <link rel="icon" type="image/png" href="assets/icon-kueditin.png">
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <link rel="stylesheet" href="css/style.css">
+</head>
+<body>
+
+    <!-- Split Editorial Login Screen -->
+    <section class="login-screen" id="login-screen">
+        <div class="login-shell">
+            <div class="login-brand-panel">
+                <img src="assets/logo-kueditin-light.png" alt="KuEditin" class="login-brand-logo">
+                <div class="login-brand-copy">
+                    <span class="login-eyebrow">Operasional Internal</span>
+                    <h2>Kelola verifikasi, escrow, dan bantuan pengguna dalam satu panel.</h2>
+                    <p>Akses terbatas untuk tim administrator KuEditin yang terotorisasi.</p>
+                </div>
+                <ul class="login-checklist">
+                    <li>Verifikasi identitas dan portofolio pendaftar editor</li>
+                    <li>Kontrol rekening bersama (escrow) dan pencairan saldo</li>
+                    <li>Penanganan sengketa order dan balasan kueditinsupport</li>
+                </ul>
+            </div>
+
+            <div class="login-card">
+                <div class="login-mobile-logo">
+                    <img src="assets/logo-kueditin.png" alt="KuEditin" class="login-logo-img">
+                </div>
+                <h1>Masuk Administrator</h1>
+                <p>Gunakan akun email yang terdaftar dengan hak akses admin.</p>
+
+                <form id="admin-login-form">
+                    <label for="admin-email">Email Administrator</label>
+                    <input id="admin-email" type="email" autocomplete="username" placeholder="admin@kueditin.id" required>
+
+                    <label for="admin-password">Kata Sandi</label>
+                    <input id="admin-password" type="password" autocomplete="current-password" placeholder="Masukkan kata sandi" required>
+
+                    <div class="login-error" id="login-error" role="alert" hidden></div>
+                    <button class="btn btn-primary" id="login-submit" type="submit">Masuk ke Dashboard</button>
+                </form>
+            </div>
+        </div>
+    </section>
+
+    <div class="sidebar-backdrop" id="sidebar-backdrop" hidden></div>
+
+    <!-- Sidebar Navigation -->
+    <aside class="sidebar" id="admin-sidebar" hidden>
+        <div class="sidebar-header">
+            <img src="assets/logo-kueditin.png" alt="KuEditin" class="sidebar-logo-img">
+            <span class="sidebar-env-tag">Admin</span>
+        </div>
+
+        <nav class="sidebar-nav" aria-label="Navigasi Utama">
+            <ul class="sidebar-menu">
+                <li class="menu-label">Operasional</li>
+                <li>
+                    <a class="menu-item active" data-tab="tab-dashboard">
+                        <i class="fa-solid fa-table-columns"></i>
+                        <span>Ringkasan</span>
+                    </a>
+                </li>
+                <li>
+                    <a class="menu-item" data-tab="tab-verifikasi">
+                        <i class="fa-solid fa-user-check"></i>
+                        <span>Verifikasi Editor</span>
+                        <span class="menu-badge" id="badge-pending-count">0</span>
+                    </a>
+                </li>
+                <li>
+                    <a class="menu-item" data-tab="tab-transaksi">
+                        <i class="fa-solid fa-receipt"></i>
+                        <span>Transaksi Escrow</span>
+                    </a>
+                </li>
+                <li>
+                    <a class="menu-item" data-tab="tab-dispute">
+                        <i class="fa-solid fa-scale-balanced"></i>
+                        <span>Laporan Sengketa</span>
+                        <span class="menu-badge badge-amber" id="badge-dispute-count">0</span>
+                    </a>
+                </li>
+                <li>
+                    <a class="menu-item" data-tab="tab-withdrawal">
+                        <i class="fa-solid fa-building-columns"></i>
+                        <span>Pencairan Saldo</span>
+                    </a>
+                </li>
+                <li>
+                    <a class="menu-item" data-tab="tab-support">
+                        <i class="fa-solid fa-headset"></i>
+                        <span>Tiket Bantuan</span>
+                        <span class="menu-badge badge-crimson" id="badge-support-count">0</span>
+                    </a>
+                </li>
+
+                <li class="menu-label">Direktori</li>
+                <li>
+                    <a class="menu-item" data-tab="tab-users">
+                        <i class="fa-solid fa-users"></i>
+                        <span>Daftar Pengguna</span>
+                    </a>
+                </li>
+            </ul>
+        </nav>
+
+        <div class="sidebar-footer">
+            <div class="admin-avatar">A</div>
+            <div class="admin-info">
+                <div class="admin-name" id="admin-name">Administrator</div>
+                <div class="admin-role" id="admin-email-label"></div>
+            </div>
+        </div>
+    </aside>
+
+    <!-- Main Content Wrapper -->
+    <div class="main-wrapper" id="admin-main" hidden>
+        <header class="topbar">
+            <div class="topbar-left">
+                <button class="icon-button mobile-only" id="mobile-menu-btn" type="button" aria-label="Buka menu">
+                    <i class="fa-solid fa-bars"></i>
+                </button>
+                <div class="page-title">
+                    <h2 id="topbar-title">Ringkasan Operasional</h2>
+                    <p id="topbar-desc">Pantau arus dana escrow, pendaftaran editor, dan laporan pengguna</p>
+                </div>
+            </div>
+
+            <div class="topbar-actions">
+                <div class="env-badge">
+                    <div class="env-dot"></div>
+                    <span id="firebase-status-label">Firebase: mediamatchz</span>
+                </div>
+                <button class="btn btn-outline btn-sm" onclick="app.refreshData()" type="button">
+                    <i class="fa-solid fa-rotate"></i> Muat Ulang
+                </button>
+                <button class="btn btn-outline btn-sm" id="logout-button" type="button">
+                    <i class="fa-solid fa-right-from-bracket"></i> Keluar
+                </button>
+            </div>
+        </header>
+
+        <main class="content-area">
+            <div class="data-alert" id="data-alert" role="alert" hidden></div>
+
+            <!-- TAB 1: DASHBOARD OVERVIEW -->
+            <section id="tab-dashboard" class="tab-pane active">
+                <div class="metrics-strip">
+                    <div class="metric-cell metric-primary">
+                        <span class="metric-label">Dana Tertahan Escrow</span>
+                        <strong class="metric-value" id="stat-escrow-balance">Rp 0</strong>
+                        <span class="metric-sub">Menunggu persetujuan klien</span>
+                    </div>
+                    <div class="metric-cell">
+                        <span class="metric-label">Pesanan Berjalan</span>
+                        <strong class="metric-value" id="stat-active-orders">0</strong>
+                        <span class="metric-sub">Aktif &amp; dalam proses</span>
+                    </div>
+                    <div class="metric-cell">
+                        <span class="metric-label">Total Pengguna</span>
+                        <strong class="metric-value" id="stat-users">0</strong>
+                        <span class="metric-sub">Klien &amp; editor terdaftar</span>
+                    </div>
+                    <div class="metric-cell">
+                        <span class="metric-label">Verifikasi Editor</span>
+                        <strong class="metric-value" id="stat-pending-approval">0</strong>
+                        <span class="metric-sub">Menunggu kurasi admin</span>
+                    </div>
+                    <div class="metric-cell">
+                        <span class="metric-label">Antrean Penarikan</span>
+                        <strong class="metric-value" id="stat-pending-withdrawals">0</strong>
+                        <span class="metric-sub">Perlu konfirmasi transfer</span>
+                    </div>
+                </div>
+
+                <div class="card">
+                    <div class="card-header">
+                        <div class="card-title">
+                            <h3>Transaksi Escrow Terbaru</h3>
+                            <p>Lima transaksi terbaru yang masuk ke sistem rekening bersama</p>
+                        </div>
+                        <button class="btn btn-outline btn-sm" onclick="app.switchTab('tab-transaksi')" type="button">
+                            Lihat Semua Transaksi
+                        </button>
+                    </div>
+
+                    <div class="table-responsive">
+                        <table class="data-table">
+                            <thead>
+                                <tr>
+                                    <th>ID Pesanan</th>
+                                    <th>Klien</th>
+                                    <th>Editor</th>
+                                    <th>Paket Jasa</th>
+                                    <th>Nominal</th>
+                                    <th>Tahap</th>
+                                    <th>Escrow</th>
+                                    <th>Tanggal</th>
+                                    <th>Aksi</th>
+                                </tr>
+                            </thead>
+                            <tbody id="table-recent-orders"></tbody>
+                        </table>
+                    </div>
+                </div>
+            </section>
+
+            <!-- TAB 2: VERIFIKASI EDITOR -->
+            <section id="tab-verifikasi" class="tab-pane">
+                <div class="card">
+                    <div class="card-header">
+                        <div class="card-title">
+                            <h3>Persetujuan Pendaftaran Editor</h3>
+                            <p>Tinjau data keahlian, pengalaman, dan portofolio sebelum menyetujui akun editor</p>
+                        </div>
+                    </div>
+
+                    <div class="table-responsive">
+                        <table class="data-table">
+                            <thead>
+                                <tr>
+                                    <th>Nama Editor</th>
+                                    <th>Email</th>
+                                    <th>WhatsApp</th>
+                                    <th>Keahlian</th>
+                                    <th>Portofolio</th>
+                                    <th>Tanggal Daftar</th>
+                                    <th>Aksi</th>
+                                </tr>
+                            </thead>
+                            <tbody id="table-editor-verification"></tbody>
+                        </table>
+                    </div>
+                </div>
+            </section>
+
+            <!-- TAB 3: TRANSAKSI ESCROW -->
+            <section id="tab-transaksi" class="tab-pane">
+                <div class="card">
+                    <div class="card-header">
+                        <div class="card-title">
+                            <h3>Rekening Bersama (Escrow)</h3>
+                            <p>Pantau status pesanan dan kelola pelepasan dana ke saldo editor atau pengembalian</p>
+                        </div>
+                        <div class="toolbar-controls">
+                            <select class="search-input select-compact" id="filter-escrow-status">
+                                <option value="">Semua Status Escrow</option>
+                                <option value="Tertahan">Tertahan</option>
+                                <option value="Sengketa">Sengketa</option>
+                                <option value="Dilepaskan">Dilepaskan</option>
+                                <option value="Dikembalikan">Dikembalikan</option>
+                            </select>
+                            <input type="text" class="search-input" id="search-orders" placeholder="Cari kode, klien, atau editor...">
+                            <button class="btn btn-outline btn-sm" id="export-orders-btn" type="button">
+                                <i class="fa-solid fa-download"></i> Ekspor CSV
+                            </button>
+                        </div>
+                    </div>
+
+                    <div class="table-responsive">
+                        <table class="data-table">
+                            <thead>
+                                <tr>
+                                    <th>Kode Transaksi</th>
+                                    <th>Klien</th>
+                                    <th>Editor</th>
+                                    <th>Nama Proyek</th>
+                                    <th>Nominal</th>
+                                    <th>Status Pesanan</th>
+                                    <th>Status Escrow</th>
+                                    <th>Tanggal</th>
+                                    <th>Aksi</th>
+                                </tr>
+                            </thead>
+                            <tbody id="table-all-orders"></tbody>
+                        </table>
+                    </div>
+                </div>
+            </section>
+
+            <!-- TAB 4: LAPORAN SENGKETA -->
+            <section id="tab-dispute" class="tab-pane">
+                <div class="card">
+                    <div class="card-header">
+                        <div class="card-title">
+                            <h3>Laporan Sengketa &amp; Indikasi Penipuan</h3>
+                            <p>Periksa laporan hasil tidak sesuai atau indikasi penipuan untuk menentukan penyelesaian dana</p>
+                        </div>
+                    </div>
+
+                    <div class="table-responsive">
+                        <table class="data-table">
+                            <thead>
+                                <tr>
+                                    <th>ID Order</th>
+                                    <th>Pelapor</th>
+                                    <th>Terlapor</th>
+                                    <th>Pokok Sengketa</th>
+                                    <th>Nominal</th>
+                                    <th>Tanggal Masuk</th>
+                                    <th>Status</th>
+                                    <th>Aksi</th>
+                                </tr>
+                            </thead>
+                            <tbody id="table-disputes"></tbody>
+                        </table>
+                    </div>
+                </div>
+            </section>
+
+            <!-- TAB 5: PENARIKAN SALDO -->
+            <section id="tab-withdrawal" class="tab-pane">
+                <div class="card">
+                    <div class="card-header">
+                        <div class="card-title">
+                            <h3>Pengajuan Penarikan Saldo Editor</h3>
+                            <p>Konfirmasi transfer penghasilan editor ke rekening bank atau dompet digital terdaftar</p>
+                        </div>
+                    </div>
+
+                    <div class="table-responsive">
+                        <table class="data-table">
+                            <thead>
+                                <tr>
+                                    <th>Nama Editor</th>
+                                    <th>Tujuan</th>
+                                    <th>No. Rekening / Akun</th>
+                                    <th>Atas Nama</th>
+                                    <th>Nominal</th>
+                                    <th>Waktu Pengajuan</th>
+                                    <th>Status</th>
+                                    <th>ID</th>
+                                    <th>Aksi</th>
+                                </tr>
+                            </thead>
+                            <tbody id="table-withdrawals"></tbody>
+                        </table>
+                    </div>
+                </div>
+            </section>
+
+            <!-- TAB 6: TIKET BANTUAN -->
+            <section id="tab-support" class="tab-pane">
+                <div class="card">
+                    <div class="card-header">
+                        <div class="card-title">
+                            <h3>Tiket Bantuan Pengguna</h3>
+                            <p>Filter prioritas Important untuk memfokuskan penanganan kendala transfer, akun, dan bug</p>
+                        </div>
+                        <div class="toolbar-controls">
+                            <button class="btn btn-outline btn-sm" id="btn-sync-gmail" type="button" onclick="app.syncIncomingEmails(false)">
+                                <i class="fa-solid fa-envelope-open-text"></i> Cek Balasan Email
+                            </button>
+                            <select class="search-input select-compact" id="filter-support-priority">
+                                <option value="">Semua Prioritas</option>
+                                <option value="Important">Important Saja</option>
+                                <option value="Hanya Bertanya">Hanya Bertanya</option>
+                            </select>
+                        </div>
+                    </div>
+
+                    <div class="table-responsive">
+                        <table class="data-table">
+                            <thead>
+                                <tr>
+                                    <th>Pengguna</th>
+                                    <th>Prioritas</th>
+                                    <th>Kategori</th>
+                                    <th>Ringkasan</th>
+                                    <th>Tanggal Masuk</th>
+                                    <th>Status</th>
+                                    <th>Aksi</th>
+                                </tr>
+                            </thead>
+                            <tbody id="table-support-tickets"></tbody>
+                        </table>
+                    </div>
+                </div>
+            </section>
+
+            <!-- TAB 7: DAFTAR PENGGUNA -->
+            <section id="tab-users" class="tab-pane">
+                <div class="card">
+                    <div class="card-header">
+                        <div class="card-title">
+                            <h3>Direktori Pengguna</h3>
+                            <p>Kelola status akun, verifikasi, suspend, dan ban pengguna aplikasi KuEditin</p>
+                        </div>
+                        <div class="toolbar-controls">
+                            <select class="search-input select-compact" id="filter-user-role">
+                                <option value="">Semua Role</option>
+                                <option value="Klien">Klien</option>
+                                <option value="Editor">Editor</option>
+                                <option value="Admin">Admin</option>
+                            </select>
+                            <input type="text" class="search-input" id="search-users" placeholder="Cari nama, email, atau role...">
+                            <button class="btn btn-primary btn-sm" id="add-admin-btn" type="button">
+                                <i class="fa-solid fa-user-plus"></i> Tambah Admin
+                            </button>
+                            <button class="btn btn-outline btn-sm" id="export-users-btn" type="button">
+                                <i class="fa-solid fa-download"></i> Ekspor CSV
+                            </button>
+                        </div>
+                    </div>
+
+                    <div class="table-responsive">
+                        <table class="data-table">
+                            <thead>
+                                <tr>
+                                    <th>Nama Pengguna</th>
+                                    <th>Email</th>
+                                    <th>Role</th>
+                                    <th>WhatsApp</th>
+                                    <th>Pesanan</th>
+                                    <th>Status Akun</th>
+                                    <th>Aktivitas</th>
+                                    <th>Aksi</th>
+                                </tr>
+                            </thead>
+                            <tbody id="table-all-users"></tbody>
+                        </table>
+                    </div>
+                </div>
+            </section>
+        </main>
+    </div>
+
+    <!-- Detail & Action Modal -->
+    <div class="modal-backdrop" id="detail-modal" hidden>
+        <div class="modal-card" role="dialog" aria-modal="true" aria-labelledby="modal-title">
+            <div class="modal-header">
+                <div>
+                    <h3 id="modal-title">Detail Data</h3>
+                    <p id="modal-subtitle"></p>
+                </div>
+                <button class="modal-close" id="modal-close-btn" type="button" aria-label="Tutup">
+                    <i class="fa-solid fa-xmark"></i>
+                </button>
+            </div>
+            <div class="modal-body" id="modal-body"></div>
+            <div class="modal-footer" id="modal-footer"></div>
+        </div>
+    </div>
+
+    <!-- Toast Notifications -->
+    <div class="toast-container" id="toast-container"></div>
+
+    <!-- Firebase SDKs -->
+    <script src="https://www.gstatic.com/firebasejs/9.23.0/firebase-app-compat.js"></script>
+    <script src="https://www.gstatic.com/firebasejs/9.23.0/firebase-firestore-compat.js"></script>
+    <script src="https://www.gstatic.com/firebasejs/9.23.0/firebase-auth-compat.js"></script>
+    <script src="https://www.gstatic.com/firebasejs/9.23.0/firebase-functions-compat.js"></script>
+
+    <!-- App Scripts -->
+    <script src="js/firebase-config.js"></script>
+    <script src="js/app.js"></script>
+</body>
+</html>

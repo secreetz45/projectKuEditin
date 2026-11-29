@@ -28,7 +28,7 @@
             android:textColor="@color/textPrimary"
             android:layout_width="wrap_content"
             android:layout_height="wrap_content"
-            android:text="Pendaftaran Klien"
+            android:text="@string/form_reg_client_title"
             android:layout_centerInParent="true" />
     </RelativeLayout>
     <View
@@ -55,14 +55,14 @@
                 android:textColor="@color/textPrimary"
                 android:layout_width="match_parent"
                 android:layout_height="wrap_content"
-                android:text="Buat Akun Klien" />
+                android:text="@string/form_reg_client_head" />
             <TextView
                 android:textSize="14sp"
                 android:textColor="@color/textSecondary"
                 android:layout_width="match_parent"
                 android:layout_height="wrap_content"
                 android:layout_marginTop="6dp"
-                android:text="Daftar untuk mulai memesan jasa video editing dan multimedia secara aman"
+                android:text="@string/form_reg_client_sub"
                 android:lineSpacingExtra="2dp" />
             <LinearLayout
                 android:gravity="center"
@@ -104,7 +104,7 @@
                     android:layout_width="wrap_content"
                     android:layout_height="wrap_content"
                     android:layout_marginTop="6dp"
-                    android:text="Foto Profil (Opsional)" />
+                    android:text="@string/form_profile_photo_opt" />
             </LinearLayout>
             <TextView
                 android:textSize="13sp"
@@ -112,19 +112,19 @@
                 android:textColor="@color/textPrimary"
                 android:layout_width="match_parent"
                 android:layout_height="wrap_content"
-                android:text="Nama Lengkap *" />
+                android:text="@string/form_full_name_req" />
             <EditText
                 android:textSize="14sp"
                 android:textColor="@color/textPrimary"
                 android:textColorHint="@color/textMuted"
                 android:id="@+id/full_name"
                 android:background="@drawable/bg_input"
-                android:paddingLeft="14dp"
-                android:paddingRight="14dp"
+                android:paddingLeft="16dp"
+                android:paddingRight="16dp"
                 android:layout_width="match_parent"
-                android:layout_height="50dp"
+                android:layout_height="52dp"
                 android:layout_marginTop="6dp"
-                android:hint="Nama lengkap Anda"
+                android:hint="@string/form_hint_your_full_name"
                 android:drawablePadding="12dp"
                 android:inputType="text|textEmailAddress"
                 android:drawableStart="@drawable/ic_person"
@@ -136,19 +136,19 @@
                 android:layout_width="match_parent"
                 android:layout_height="wrap_content"
                 android:layout_marginTop="16dp"
-                android:text="Alamat Email *" />
+                android:text="@string/form_email_req" />
             <EditText
                 android:textSize="14sp"
                 android:textColor="@color/textPrimary"
                 android:textColorHint="@color/textMuted"
                 android:id="@+id/email"
                 android:background="@drawable/bg_input"
-                android:paddingLeft="14dp"
-                android:paddingRight="14dp"
+                android:paddingLeft="16dp"
+                android:paddingRight="16dp"
                 android:layout_width="match_parent"
-                android:layout_height="50dp"
+                android:layout_height="52dp"
                 android:layout_marginTop="6dp"
-                android:hint="nama@email.com"
+                android:hint="@string/form_hint_email_example"
                 android:drawablePadding="12dp"
                 android:inputType="textEmailAddress"
                 android:drawableStart="@drawable/ic_email"
@@ -160,19 +160,19 @@
                 android:layout_width="match_parent"
                 android:layout_height="wrap_content"
                 android:layout_marginTop="16dp"
-                android:text="Nomor WhatsApp *" />
+                android:text="@string/form_wa_req" />
             <EditText
                 android:textSize="14sp"
                 android:textColor="@color/textPrimary"
                 android:textColorHint="@color/textMuted"
                 android:id="@+id/phone"
                 android:background="@drawable/bg_input"
-                android:paddingLeft="14dp"
-                android:paddingRight="14dp"
+                android:paddingLeft="16dp"
+                android:paddingRight="16dp"
                 android:layout_width="match_parent"
-                android:layout_height="50dp"
+                android:layout_height="52dp"
                 android:layout_marginTop="6dp"
-                android:hint="Contoh: 081234567890"
+                android:hint="@string/form_hint_wa_example"
                 android:drawablePadding="12dp"
                 android:inputType="phone"
                 android:drawableStart="@drawable/ic_phone"
@@ -184,19 +184,19 @@
                 android:layout_width="match_parent"
                 android:layout_height="wrap_content"
                 android:layout_marginTop="16dp"
-                android:text="Kata Sandi *" />
+                android:text="@string/form_password_req" />
             <EditText
                 android:textSize="14sp"
                 android:textColor="@color/textPrimary"
                 android:textColorHint="@color/textMuted"
                 android:id="@+id/password"
                 android:background="@drawable/bg_input"
-                android:paddingLeft="14dp"
-                android:paddingRight="14dp"
+                android:paddingLeft="16dp"
+                android:paddingRight="16dp"
                 android:layout_width="match_parent"
-                android:layout_height="50dp"
+                android:layout_height="52dp"
                 android:layout_marginTop="6dp"
-                android:hint="Minimal 6 karakter"
+                android:hint="@string/form_hint_min_6_chars"
                 android:drawablePadding="12dp"
                 android:inputType="textPassword"
                 android:drawableStart="@drawable/ic_lock"
@@ -208,19 +208,19 @@
                 android:layout_width="match_parent"
                 android:layout_height="wrap_content"
                 android:layout_marginTop="16dp"
-                android:text="Konfirmasi Kata Sandi *" />
+                android:text="@string/form_confirm_pass_req" />
             <EditText
                 android:textSize="14sp"
                 android:textColor="@color/textPrimary"
                 android:textColorHint="@color/textMuted"
                 android:id="@+id/confirm_password"
                 android:background="@drawable/bg_input"
-                android:paddingLeft="14dp"
-                android:paddingRight="14dp"
+                android:paddingLeft="16dp"
+                android:paddingRight="16dp"
                 android:layout_width="match_parent"
-                android:layout_height="50dp"
+                android:layout_height="52dp"
                 android:layout_marginTop="6dp"
-                android:hint="Ulangi kata sandi"
+                android:hint="@string/form_hint_repeat_pass"
                 android:drawablePadding="12dp"
                 android:inputType="textPassword"
                 android:drawableStart="@drawable/ic_lock"
@@ -240,7 +240,7 @@
                     android:textColor="@color/textPrimary"
                     android:layout_width="wrap_content"
                     android:layout_height="wrap_content"
-                    android:text="Saya menyetujui " />
+                    android:text="@string/form_agree_prefix" />
                 <TextView
                     android:textSize="13sp"
                     android:textStyle="bold"
@@ -249,7 +249,7 @@
                     android:padding="4dp"
                     android:layout_width="wrap_content"
                     android:layout_height="wrap_content"
-                    android:text="Syarat &amp; Ketentuan" />
+                    android:text="@string/terms_link" />
             </LinearLayout>
             <FrameLayout
                 android:id="@+id/btn_register"
@@ -266,7 +266,7 @@
                     android:layout_gravity="center"
                     android:layout_width="wrap_content"
                     android:layout_height="wrap_content"
-                    android:text="Daftar Sekarang" />
+                    android:text="@string/register_now" />
             </FrameLayout>
         </LinearLayout>
     </ScrollView>

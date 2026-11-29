@@ -61,11 +61,11 @@
                 android:singleLine="true" />
             <TextView
                 android:textSize="11sp"
-                android:textColor="#FF10B981"
+                android:textColor="@color/statusSuccessText"
                 android:id="@+id/chat_room_status"
                 android:layout_width="match_parent"
                 android:layout_height="wrap_content"
-                android:text="Aktif | Respons Cepat" />
+                android:text="@string/form_chat_fast_reply" />
         </LinearLayout>
     </LinearLayout>
     <ScrollView
@@ -89,10 +89,10 @@
                 android:layout_height="wrap_content"
                 android:layout_marginTop="4dp"
                 android:layout_marginBottom="12dp"
-                app:cardBackgroundColor="#FFEDF4FC"
+                app:cardBackgroundColor="@color/escrowBg"
                 app:cardCornerRadius="12dp"
                 app:cardElevation="0dp"
-                app:strokeColor="#FFC5D9F8"
+                app:strokeColor="@color/borderLight"
                 app:strokeWidth="1dp">
                 <LinearLayout
                     android:gravity="center_vertical"
@@ -104,7 +104,7 @@
                         android:layout_width="18dp"
                         android:layout_height="18dp"
                         android:src="@drawable/ic_shield_guard"
-                        app:tint="#FF005AA1" />
+                        app:tint="@color/colorPrimary" />
                     <LinearLayout
                         android:orientation="vertical"
                         android:layout_width="0dp"
@@ -112,18 +112,18 @@
                         android:layout_marginLeft="8dp"
                         android:layout_weight="1">
                         <TextView
-                            android:textSize="11sp"
+                            android:textSize="12sp"
                             android:textStyle="bold"
-                            android:textColor="#FF005AA1"
+                            android:textColor="@color/colorPrimary"
                             android:layout_width="wrap_content"
                             android:layout_height="wrap_content"
-                            android:text="Transaksi Terproteksi Smart Escrow" />
+                            android:text="@string/form_chat_escrow_title" />
                         <TextView
-                            android:textSize="10sp"
-                            android:textColor="#FF464555"
+                            android:textSize="11sp"
+                            android:textColor="@color/textSecondary"
                             android:layout_width="wrap_content"
                             android:layout_height="wrap_content"
-                            android:text="Jangan pernah bertransaksi di luar KuEditin untuk menjaga garansi 100% uang kembali." />
+                            android:text="@string/form_chat_escrow_desc" />
                     </LinearLayout>
                 </LinearLayout>
             </com.google.android.material.card.MaterialCardView>
@@ -162,7 +162,7 @@
                 android:layout_width="0dp"
                 android:layout_height="wrap_content"
                 android:layout_marginLeft="10dp"
-                android:text="Lampiran file"
+                android:text="@string/form_chat_attach"
                 android:singleLine="true"
                 android:layout_weight="1" />
             <ImageView
@@ -201,11 +201,11 @@
             android:textColorHint="@color/textMuted"
             android:id="@+id/input_message"
             android:background="@drawable/bg_input"
-            android:paddingLeft="14dp"
-            android:paddingRight="14dp"
+            android:paddingLeft="16dp"
+            android:paddingRight="16dp"
             android:layout_width="0dp"
             android:layout_height="46dp"
-            android:hint="Ketik pesan..."
+            android:hint="@string/form_chat_type_hint"
             android:layout_weight="1"
             android:layout_marginStart="8dp"
             android:layout_marginEnd="8dp" />

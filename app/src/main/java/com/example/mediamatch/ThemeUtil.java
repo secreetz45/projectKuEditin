@@ -26,22 +26,23 @@ public class ThemeUtil {
     }
 
     public static void applyTheme(Context context) {
+        LocaleUtil.applySavedLocale(context);
         if (AppCompatDelegate.getDefaultNightMode() == AppCompatDelegate.MODE_NIGHT_UNSPECIFIED) {
             initTheme(context);
         }
     }
 
     public static String getThemeName(Context context) {
-        if (context == null) return "Mode Terang (Light Mode)";
+        if (context == null) return "Mode Terang";
         SharedPreferences pref = context.getSharedPreferences("app_settings", Context.MODE_PRIVATE);
         String theme = pref.getString("theme_mode", "light");
 
         if ("dark".equalsIgnoreCase(theme)) {
-            return "Mode Gelap (Dark Mode)";
+            return context.getString(R.string.theme_dark_label);
         } else if ("system".equalsIgnoreCase(theme)) {
-            return "Ikuti Default Sistem HP";
+            return context.getString(R.string.theme_system_label);
         } else {
-            return "Mode Terang (Light Mode)";
+            return context.getString(R.string.theme_light_label);
         }
     }
 

@@ -86,10 +86,10 @@ public class EditorOrdersActivity extends AppCompatActivity {
             return;
         }
         String uid = auth.getCurrentUser().getUid();
-        if (summary != null) summary.setText("Memuat order...");
+        if (summary != null) summary.setText(getString(R.string.loading_orders));
         if (container != null) {
             container.removeAllViews();
-            container.addView(messageView("Memuat order..."));
+            container.addView(messageView(getString(R.string.loading_orders)));
         }
         db.collection("orders")
                 .whereEqualTo("editorId", uid)
@@ -130,8 +130,8 @@ public class EditorOrdersActivity extends AppCompatActivity {
         }
 
         if (orders.isEmpty()) {
-            if (summary != null) summary.setText("Belum ada order masuk");
-            container.addView(messageView("Belum ada order masuk dari klien sejauh ini."));
+            if (summary != null) summary.setText(getString(R.string.empty_orders_editor_title));
+            container.addView(messageView(getString(R.string.empty_orders_editor_desc)));
         } else {
             if (summary != null) summary.setText(shown + " order " + filter);
             if (shown == 0) {
@@ -177,10 +177,11 @@ public class EditorOrdersActivity extends AppCompatActivity {
         catBadge.setPadding(dp(7), dp(3), dp(7), dp(3));
         topBadgeRow.addView(catBadge);
 
+        String localizedStatus = LocaleUtil.localizeOrderStatus(this, item.status);
         TextView rightSummary = new TextView(this);
         rightSummary.setText(item.progress >= 100
-                ? "PROYEK SELESAI (100%)"
-                : "STATUS: " + item.status.toUpperCase());
+                ? getString(R.string.order_project_done_100)
+                : getString(R.string.order_status_prefix, localizedStatus.toUpperCase(java.util.Locale.getDefault())));
         rightSummary.setTextSize(10);
         rightSummary.setTypeface(null, android.graphics.Typeface.BOLD);
         rightSummary.setTextColor(getResources().getColor(R.color.textMuted));
@@ -212,7 +213,7 @@ public class EditorOrdersActivity extends AppCompatActivity {
         info.addView(service);
 
         TextView status = new TextView(this);
-        status.setText(item.status + " • " + item.progress + "%");
+        status.setText(localizedStatus + " • " + item.progress + "%");
         status.setTextSize(11);
         status.setTypeface(null, android.graphics.Typeface.BOLD);
         status.setPadding(dp(10), dp(4), dp(10), dp(4));
@@ -239,7 +240,7 @@ public class EditorOrdersActivity extends AppCompatActivity {
         status.setLayoutParams(stLp);
         box.addView(status);
 
-        TextView detailButton = secondaryButton("Lihat Detail & Bahan Proyek", v -> openDetail(item.id));
+        TextView detailButton = secondaryButton(getString(R.string.order_btn_view_detail), v -> openDetail(item.id));
         box.addView(detailButton);
 
         if (item.canRespond()) {
@@ -248,12 +249,12 @@ public class EditorOrdersActivity extends AppCompatActivity {
             actions.setGravity(Gravity.CENTER_VERTICAL);
             actions.setPadding(0, dp(10), 0, 0);
 
-            TextView btnCancel = dangerButton("Batalkan Pesanan", v -> updateOrder(item.id, "Batal", 0));
+            TextView btnCancel = dangerButton(getString(R.string.order_btn_cancel), v -> updateOrder(item.id, "Batal", 0));
             LinearLayout.LayoutParams cp = new LinearLayout.LayoutParams(0, dp(44), 1f);
             cp.setMargins(0, 0, dp(8), 0);
             btnCancel.setLayoutParams(cp);
 
-            TextView btnAccept = primaryButton("Terima Pesanan", v -> updateOrder(item.id, "Sedang berlangsung", 30));
+            TextView btnAccept = primaryButton(getString(R.string.order_btn_accept), v -> updateOrder(item.id, "Sedang berlangsung", 30));
             LinearLayout.LayoutParams ap = new LinearLayout.LayoutParams(0, dp(44), 1.25f);
             btnAccept.setLayoutParams(ap);
 

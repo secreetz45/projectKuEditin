@@ -274,7 +274,7 @@ public class BriefOrderActivity extends androidx.appcompat.app.AppCompatActivity
                     fileMime = mime;
                     if (btnUploadFile != null) {
                         btnUploadFile.setText("Berkas berhasil diunggah\n" + fileName);
-                        btnUploadFile.setTextColor(Color.parseColor("#166534"));
+                        btnUploadFile.setTextColor(getResources().getColor(R.color.success));
                     }
                 }
 

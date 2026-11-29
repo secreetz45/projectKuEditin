@@ -28,7 +28,7 @@
             android:textColor="@color/textPrimary"
             android:layout_width="wrap_content"
             android:layout_height="wrap_content"
-            android:text="Edit Profil"
+            android:text="@string/profile_edit"
             android:layout_centerInParent="true" />
     </RelativeLayout>
     <View
@@ -84,7 +84,7 @@
                     android:layout_width="wrap_content"
                     android:layout_height="wrap_content"
                     android:layout_marginTop="8dp"
-                    android:text="Ubah Foto Profil" />
+                    android:text="@string/form_change_photo" />
             </LinearLayout>
             <TextView
                 android:textSize="13sp"
@@ -92,19 +92,19 @@
                 android:textColor="@color/textPrimary"
                 android:layout_width="match_parent"
                 android:layout_height="wrap_content"
-                android:text="Nama Lengkap *" />
+                android:text="@string/form_full_name_req" />
             <EditText
                 android:textSize="14sp"
                 android:textColor="@color/textPrimary"
                 android:textColorHint="@color/textMuted"
                 android:id="@+id/edt_name"
                 android:background="@drawable/bg_input"
-                android:paddingLeft="14dp"
-                android:paddingRight="14dp"
+                android:paddingLeft="16dp"
+                android:paddingRight="16dp"
                 android:layout_width="match_parent"
-                android:layout_height="48dp"
+                android:layout_height="52dp"
                 android:layout_marginTop="6dp"
-                android:hint="Nama lengkap"
+                android:hint="@string/form_hint_full_name"
                 android:drawablePadding="12dp"
                 android:inputType="text|textEmailAddress"
                 android:drawableStart="@drawable/ic_person"
@@ -116,19 +116,19 @@
                 android:layout_width="match_parent"
                 android:layout_height="wrap_content"
                 android:layout_marginTop="16dp"
-                android:text="Alamat Email *" />
+                android:text="@string/form_email_req" />
             <EditText
                 android:textSize="14sp"
                 android:textColor="@color/textPrimary"
                 android:textColorHint="@color/textMuted"
                 android:id="@+id/edt_email"
                 android:background="@drawable/bg_input"
-                android:paddingLeft="14dp"
-                android:paddingRight="14dp"
+                android:paddingLeft="16dp"
+                android:paddingRight="16dp"
                 android:layout_width="match_parent"
-                android:layout_height="48dp"
+                android:layout_height="52dp"
                 android:layout_marginTop="6dp"
-                android:hint="nama@email.com"
+                android:hint="@string/form_hint_email_example"
                 android:drawablePadding="12dp"
                 android:inputType="textEmailAddress"
                 android:drawableStart="@drawable/ic_email"
@@ -140,19 +140,19 @@
                 android:layout_width="match_parent"
                 android:layout_height="wrap_content"
                 android:layout_marginTop="16dp"
-                android:text="Nomor WhatsApp *" />
+                android:text="@string/form_wa_req" />
             <EditText
                 android:textSize="14sp"
                 android:textColor="@color/textPrimary"
                 android:textColorHint="@color/textMuted"
                 android:id="@+id/edt_phone"
                 android:background="@drawable/bg_input"
-                android:paddingLeft="14dp"
-                android:paddingRight="14dp"
+                android:paddingLeft="16dp"
+                android:paddingRight="16dp"
                 android:layout_width="match_parent"
-                android:layout_height="48dp"
+                android:layout_height="52dp"
                 android:layout_marginTop="6dp"
-                android:hint="Contoh: 081234567890"
+                android:hint="@string/form_hint_wa_example"
                 android:drawablePadding="12dp"
                 android:inputType="phone"
                 android:drawableStart="@drawable/ic_phone"
@@ -169,7 +169,7 @@
                 android:layout_width="match_parent"
                 android:layout_height="50dp"
                 android:layout_marginTop="28dp"
-                android:text="Simpan Perubahan" />
+                android:text="@string/form_save_changes" />
         </LinearLayout>
     </ScrollView>
 </LinearLayout>

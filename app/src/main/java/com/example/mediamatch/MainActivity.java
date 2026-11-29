@@ -139,6 +139,21 @@ public class MainActivity extends AppCompatActivity {
         View logo = findViewById(R.id.logo_container);
         View card = findViewById(R.id.login_card);
         View footer = findViewById(R.id.register_prompt);
+        View btnHelp = findViewById(R.id.btn_login_help);
+        if (btnHelp != null) {
+            btnHelp.setOnClickListener(v -> {
+                Intent helpIntent = new Intent(this, HelpCenterActivity.class);
+                EditText emailField = findViewById(R.id.edt_email_login);
+                if (emailField != null) {
+                    String typedEmail = emailField.getText().toString().trim();
+                    if (!typedEmail.isEmpty()) {
+                        helpIntent.putExtra(HelpCenterActivity.EXTRA_PREFILL_EMAIL, typedEmail);
+                    }
+                }
+                startActivity(helpIntent);
+                TransitionUtil.slideRight(this);
+            });
+        }
 
         // Set initial states for a smoother staggered entrance
         logo.setAlpha(0f);
@@ -417,11 +432,11 @@ public class MainActivity extends AppCompatActivity {
         LinearLayout.LayoutParams lp = new LinearLayout.LayoutParams(0, -2, 1);
         lp.setMargins(dp(14), 0, 0, 0);
         card.addView(texts, lp);
-        texts.addView(tv(title, 18, primary ? "#FFFFFF" : "#1C1014", true));
-        TextView sub = tv(subtitle, 13, primary ? "#FCE7EE" : "#755D66", false);
+        texts.addView(tvColor(title, 18, primary ? Color.WHITE : getResources().getColor(R.color.textPrimary), true));
+        TextView sub = tvColor(subtitle, 13, primary ? Color.parseColor("#FCE7EE") : getResources().getColor(R.color.textSecondary), false);
         sub.setPadding(0, dp(3), 0, dp(6));
         texts.addView(sub);
-        texts.addView(tv(button, 13, primary ? "#FFFFFF" : "#7F1D3A", true));
+        texts.addView(tvColor(button, 13, primary ? Color.WHITE : getResources().getColor(R.color.colorPrimary), true));
         return card;
     }
 
@@ -481,14 +496,29 @@ public class MainActivity extends AppCompatActivity {
                     }
                     String warningNote = snapshot.getString("warning_note");
 
-                    if ("banned".equalsIgnoreCase(accountStatus)) {
-                        Toast.makeText(this, "AKUN DIBLOKIR: " + (warningNote != null && !warningNote.isEmpty() ? warningNote : "Akun Anda telah diblokir permanen oleh Admin."), Toast.LENGTH_LONG).show();
-                        LogoutUtil.logout(this);
-                        return;
-                    } else if ("suspended".equalsIgnoreCase(accountStatus)) {
-                        Toast.makeText(this, "AKUN DIBEKUKAN: " + (warningNote != null && !warningNote.isEmpty() ? warningNote : "Akun Anda sedang dibekukan sementara oleh Admin."), Toast.LENGTH_LONG).show();
-                        LogoutUtil.logout(this);
-                        return;
+                    if ("banned".equalsIgnoreCase(accountStatus)
+                            || "suspended".equalsIgnoreCase(accountStatus)
+                            || "disabled".equalsIgnoreCase(accountStatus)
+                            || "nonaktif".equalsIgnoreCase(accountStatus)) {
+                        com.google.firebase.Timestamp banUntilTs = snapshot.getTimestamp("ban_until");
+                        String banDurationLabel = snapshot.getString("ban_duration_label");
+                        if ("banned".equalsIgnoreCase(accountStatus) && banUntilTs != null
+                                && System.currentTimeMillis() >= banUntilTs.toDate().getTime()) {
+                            // Masa ban sudah berakhir, aktifkan akun otomatis
+                            Map<String, Object> clearBan = new HashMap<>();
+                            clearBan.put("account_status", "active");
+                            clearBan.put("warning_note", "");
+                            clearBan.put("ban_until", null);
+                            clearBan.put("ban_duration_label", "");
+                            db.collection("user").document(uid).update(clearBan);
+                        } else {
+                            String emailStr = snapshot.getString("email");
+                            if (emailStr == null || emailStr.trim().isEmpty()) {
+                                emailStr = auth.getCurrentUser() != null ? auth.getCurrentUser().getEmail() : "";
+                            }
+                            showAccountBlockedDialog(accountStatus, warningNote, emailStr, banUntilTs, banDurationLabel);
+                            return;
+                        }
                     } else if (warningNote != null && !warningNote.isEmpty()) {
                         Toast.makeText(this, "PERINGATAN ADMIN: " + warningNote, Toast.LENGTH_LONG).show();
                     }
@@ -529,6 +559,141 @@ public class MainActivity extends AppCompatActivity {
                     if (showError) Toast.makeText(this, "Gagal membaca data: " + e.getMessage(), Toast.LENGTH_SHORT).show();
                 });
     }
+    private void showAccountBlockedDialog(String accountStatus, String warningNote, String email,
+                                          com.google.firebase.Timestamp banUntilTs, String banDurationLabel) {
+        if (auth != null) auth.signOut();
+
+        String title;
+        String badgeText;
+        String badgeColorHex;
+        String baseMessage;
+        String durationText = "";
+        if ("disabled".equalsIgnoreCase(accountStatus) || "nonaktif".equalsIgnoreCase(accountStatus)) {
+            title = "Akun Dinonaktifkan";
+            badgeText = "NONAKTIF";
+            badgeColorHex = "#64748B";
+            baseMessage = "Akun Anda telah dinonaktifkan oleh Admin KuEditin.";
+        } else if ("suspended".equalsIgnoreCase(accountStatus)) {
+            title = "Akun Ditangguhkan (Suspend)";
+            badgeText = "SUSPEND";
+            badgeColorHex = "#D97706";
+            baseMessage = "Akun Anda sedang ditangguhkan sementara oleh Admin KuEditin.";
+        } else {
+            title = "Akun Diblokir (Ban)";
+            badgeText = "BANNED";
+            badgeColorHex = "#DC2626";
+            baseMessage = "Akun Anda telah diblokir oleh Admin KuEditin.";
+            if (banUntilTs != null) {
+                java.text.SimpleDateFormat fmt = new java.text.SimpleDateFormat("dd MMM yyyy, HH:mm", new java.util.Locale("id", "ID"));
+                durationText = "Masa Ban: " + (banDurationLabel != null && !banDurationLabel.isEmpty() ? banDurationLabel + " • " : "")
+                        + "Berakhir " + fmt.format(banUntilTs.toDate());
+            } else if (banDurationLabel != null && !banDurationLabel.trim().isEmpty()) {
+                durationText = "Masa Ban: " + banDurationLabel;
+            }
+        }
+
+        LinearLayout card = new LinearLayout(this);
+        card.setOrientation(LinearLayout.VERTICAL);
+        card.setPadding(dp(22), dp(22), dp(22), dp(18));
+        card.setBackgroundColor(getResources().getColor(R.color.cardSurface));
+
+        TextView badge = new TextView(this);
+        badge.setText(badgeText);
+        badge.setTextSize(11);
+        badge.setTypeface(null, Typeface.BOLD);
+        badge.setTextColor(Color.WHITE);
+        badge.setPadding(dp(12), dp(5), dp(12), dp(5));
+        badge.setBackground(round(badgeColorHex, 20, 0, badgeColorHex));
+        LinearLayout.LayoutParams badgeLp = new LinearLayout.LayoutParams(
+                LinearLayout.LayoutParams.WRAP_CONTENT, LinearLayout.LayoutParams.WRAP_CONTENT);
+        badge.setLayoutParams(badgeLp);
+        card.addView(badge);
+
+        TextView tvTitle = new TextView(this);
+        tvTitle.setText(title);
+        tvTitle.setTextSize(19);
+        tvTitle.setTypeface(null, Typeface.BOLD);
+        tvTitle.setTextColor(getResources().getColor(R.color.textPrimary));
+        tvTitle.setPadding(0, dp(12), 0, dp(6));
+        card.addView(tvTitle);
+
+        TextView tvDesc = new TextView(this);
+        tvDesc.setText(baseMessage);
+        tvDesc.setTextSize(13.5f);
+        tvDesc.setTextColor(getResources().getColor(R.color.textSecondary));
+        card.addView(tvDesc);
+
+        if (!durationText.isEmpty()) {
+            TextView tvDur = new TextView(this);
+            tvDur.setText(durationText);
+            tvDur.setTextSize(12.5f);
+            tvDur.setTypeface(null, Typeface.BOLD);
+            tvDur.setTextColor(Color.parseColor(badgeColorHex));
+            tvDur.setPadding(0, dp(8), 0, 0);
+            card.addView(tvDur);
+        }
+
+        LinearLayout reasonBox = new LinearLayout(this);
+        reasonBox.setOrientation(LinearLayout.VERTICAL);
+        reasonBox.setPadding(dp(14), dp(12), dp(14), dp(12));
+        reasonBox.setBackgroundResource(R.drawable.bg_amount_container);
+        LinearLayout.LayoutParams rbLp = new LinearLayout.LayoutParams(
+                LinearLayout.LayoutParams.MATCH_PARENT, LinearLayout.LayoutParams.WRAP_CONTENT);
+        rbLp.topMargin = dp(14);
+        reasonBox.setLayoutParams(rbLp);
+
+        TextView reasonLbl = new TextView(this);
+        reasonLbl.setText("ALASAN DARI ADMIN");
+        reasonLbl.setTextSize(10.5f);
+        reasonLbl.setTypeface(null, Typeface.BOLD);
+        reasonLbl.setTextColor(getResources().getColor(R.color.colorPrimary));
+        reasonBox.addView(reasonLbl);
+
+        TextView reasonVal = new TextView(this);
+        reasonVal.setText(warningNote != null && !warningNote.trim().isEmpty()
+                ? warningNote.trim()
+                : "Pelanggaran ketentuan layanan KuEditin.");
+        reasonVal.setTextSize(13.5f);
+        reasonVal.setTextColor(getResources().getColor(R.color.textPrimary));
+        reasonVal.setPadding(0, dp(4), 0, 0);
+        reasonBox.addView(reasonVal);
+        card.addView(reasonBox);
+
+        TextView tvHint = new TextView(this);
+        tvHint.setText("Jika ingin mengajukan banding atau bertanya, hubungi Asisten KuEditin. Balasan resmi akan dikirim oleh kueditinsupport.");
+        tvHint.setTextSize(12);
+        tvHint.setTextColor(getResources().getColor(R.color.textMuted));
+        tvHint.setPadding(0, dp(14), 0, 0);
+        card.addView(tvHint);
+
+        new AlertDialog.Builder(this)
+                .setView(card)
+                .setCancelable(false)
+                .setPositiveButton("Hubungi Bantuan", (d, w) -> {
+                    Intent helpIntent = new Intent(this, HelpCenterActivity.class);
+                    if (email != null && !email.trim().isEmpty()) {
+                        helpIntent.putExtra(HelpCenterActivity.EXTRA_PREFILL_EMAIL, email.trim());
+                    }
+                    helpIntent.putExtra(HelpCenterActivity.EXTRA_INITIAL_CONTEXT,
+                            "Akun saya (" + (email != null ? email : "") + ") terkena status " + title +
+                            (warningNote != null && !warningNote.trim().isEmpty() ? " dengan alasan: " + warningNote.trim() : "") +
+                            ". Mohon bantuan pengecekan.");
+                    startActivity(helpIntent);
+                    TransitionUtil.slideRight(this);
+                })
+                .setNegativeButton("Tutup", null)
+                .show();
+    }
+
+    private TextView tvColor(String text, int sp, int colorInt, boolean bold) {
+        TextView v = new TextView(this);
+        v.setText(text);
+        v.setTextSize(sp);
+        v.setTextColor(colorInt);
+        if (bold) v.setTypeface(Typeface.DEFAULT, Typeface.BOLD);
+        return v;
+    }
+
     private TextView tv(String text, int sp, String color, boolean bold) {
         TextView v = new TextView(this);
         v.setText(text);

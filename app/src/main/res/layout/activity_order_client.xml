@@ -31,14 +31,14 @@
                     android:textColor="@color/textPrimary"
                     android:layout_width="wrap_content"
                     android:layout_height="wrap_content"
-                    android:text="Pesanan Saya" />
+                    android:text="@string/orders_title" />
                 <TextView
-                    android:textSize="11.5sp"
+                    android:textSize="12sp"
                     android:textColor="@color/textMuted"
                     android:layout_width="wrap_content"
                     android:layout_height="wrap_content"
                     android:layout_marginTop="1dp"
-                    android:text="Kelola &amp; Pantau Proyek Kreatif Anda" />
+                    android:text="@string/orders_sub" />
             </LinearLayout>
         </RelativeLayout>
         <View
@@ -76,14 +76,14 @@
                         android:layout_marginEnd="10dp"
                         app:tint="@color/colorPrimary" />
                     <EditText
-                        android:textSize="13.5sp"
+                        android:textSize="14sp"
                         android:textColor="@color/textPrimary"
                         android:textColorHint="@color/textMuted"
                         android:id="@+id/search_order"
                         android:background="@null"
                         android:layout_width="match_parent"
                         android:layout_height="match_parent"
-                        android:hint="Cari editor, paket, atau status..."
+                        android:hint="@string/hint_search_order"
                         android:singleLine="true"
                         android:inputType="text"
                         android:importantForAutofill="no" />
@@ -97,7 +97,7 @@
                     android:layout_height="46dp"
                     android:layout_marginTop="12dp">
                     <TextView
-                        android:textSize="12.5sp"
+                        android:textSize="13sp"
                         android:textStyle="bold"
                         android:textColor="@color/white"
                         android:gravity="center"
@@ -107,11 +107,11 @@
                         android:clickable="true"
                         android:layout_width="0dp"
                         android:layout_height="match_parent"
-                        android:text="Aktif Berjalan"
+                        android:text="@string/orders_tab_active"
                         android:layout_weight="1"
                         android:layout_marginEnd="3dp" />
                     <TextView
-                        android:textSize="12.5sp"
+                        android:textSize="13sp"
                         android:textColor="@color/textMuted"
                         android:gravity="center"
                         android:id="@+id/tab_selesai"
@@ -120,12 +120,12 @@
                         android:clickable="true"
                         android:layout_width="0dp"
                         android:layout_height="match_parent"
-                        android:text="Selesai"
+                        android:text="@string/orders_tab_done"
                         android:layout_weight="1"
                         android:layout_marginStart="3dp"
                         android:layout_marginEnd="3dp" />
                     <TextView
-                        android:textSize="12.5sp"
+                        android:textSize="13sp"
                         android:textColor="@color/textMuted"
                         android:gravity="center"
                         android:id="@+id/tab_batal"
@@ -134,7 +134,7 @@
                         android:clickable="true"
                         android:layout_width="0dp"
                         android:layout_height="match_parent"
-                        android:text="Dibatalkan"
+                        android:text="@string/orders_tab_cancelled"
                         android:layout_weight="1"
                         android:layout_marginStart="3dp" />
                 </LinearLayout>
@@ -145,7 +145,7 @@
                     android:layout_width="match_parent"
                     android:layout_height="wrap_content"
                     android:layout_marginTop="16dp"
-                    android:text="Memuat antrean proyek video..." />
+                    android:text="@string/orders_loading" />
                 <LinearLayout
                     android:orientation="vertical"
                     android:id="@+id/order_container"

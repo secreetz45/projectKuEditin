@@ -23,7 +23,7 @@ import java.util.Date;
 import java.util.List;
 import java.util.Locale;
 
-public class NotificationsActivity extends Activity {
+public class NotificationsActivity extends androidx.appcompat.app.AppCompatActivity {
     private FirebaseAuth auth;
     private FirebaseFirestore db;
 

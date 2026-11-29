@@ -36,14 +36,14 @@
                 android:textColor="@color/textPrimary"
                 android:layout_width="wrap_content"
                 android:layout_height="wrap_content"
-                android:text="Dompet &amp; Penarikan" />
+                android:text="@string/form_withdraw_title" />
             <TextView
                 android:textSize="11sp"
                 android:textColor="@color/textMuted"
                 android:layout_width="wrap_content"
                 android:layout_height="wrap_content"
                 android:layout_marginTop="1dp"
-                android:text="Pencairan Hasil Proyek Editor" />
+                android:text="@string/form_withdraw_sub" />
         </LinearLayout>
         <ImageView
             android:layout_width="22dp"
@@ -82,12 +82,12 @@
                     android:layout_width="match_parent"
                     android:layout_height="wrap_content">
                     <TextView
-                        android:textSize="11.5sp"
+                        android:textSize="12sp"
                         android:textStyle="bold"
                         android:textColor="#FFFCE7EE"
                         android:layout_width="wrap_content"
                         android:layout_height="wrap_content"
-                        android:text="TOTAL SALDO TERSEDIA"
+                        android:text="@string/form_avail_balance_cap"
                         android:layout_centerVertical="true"
                         android:layout_alignParentStart="true" />
                 </RelativeLayout>
@@ -113,11 +113,11 @@
                         android:layout_height="wrap_content"
                         android:layout_weight="1">
                         <TextView
-                            android:textSize="11.5sp"
+                            android:textSize="12sp"
                             android:textColor="#FFFCE7EE"
                             android:layout_width="wrap_content"
                             android:layout_height="wrap_content"
-                            android:text="Status Saldo" />
+                            android:text="@string/form_balance_status" />
                         <TextView
                             android:textSize="13sp"
                             android:textStyle="bold"
@@ -125,7 +125,7 @@
                             android:layout_width="wrap_content"
                             android:layout_height="wrap_content"
                             android:layout_marginTop="3dp"
-                            android:text="Siap Ditarik" />
+                            android:text="@string/form_ready_withdraw" />
                     </LinearLayout>
                     <LinearLayout
                         android:orientation="vertical"
@@ -136,11 +136,11 @@
                         android:layout_weight="1"
                         android:layout_marginStart="10dp">
                         <TextView
-                            android:textSize="11.5sp"
+                            android:textSize="12sp"
                             android:textColor="#FFFCE7EE"
                             android:layout_width="wrap_content"
                             android:layout_height="wrap_content"
-                            android:text="Biaya Admin" />
+                            android:text="@string/form_admin_fee" />
                         <TextView
                             android:textSize="13sp"
                             android:textStyle="bold"
@@ -148,7 +148,7 @@
                             android:layout_width="wrap_content"
                             android:layout_height="wrap_content"
                             android:layout_marginTop="3dp"
-                            android:text="Gratis (Rp 0)" />
+                            android:text="@string/form_free_rp0" />
                     </LinearLayout>
                 </LinearLayout>
             </LinearLayout>
@@ -160,12 +160,12 @@
                 android:layout_height="wrap_content"
                 android:layout_marginTop="16dp">
                 <TextView
-                    android:textSize="11.5sp"
+                    android:textSize="12sp"
                     android:textStyle="bold"
                     android:textColor="@color/colorPrimary"
                     android:layout_width="wrap_content"
                     android:layout_height="wrap_content"
-                    android:text="PILIH TUJUAN PENARIKAN" />
+                    android:text="@string/form_choose_dest_cap" />
                 <TextView
                     android:textSize="12sp"
                     android:textStyle="bold"
@@ -173,7 +173,7 @@
                     android:layout_width="wrap_content"
                     android:layout_height="wrap_content"
                     android:layout_marginTop="12dp"
-                    android:text="E-Wallet Instan" />
+                    android:text="@string/form_instant_ewallet" />
                 <HorizontalScrollView
                     android:scrollbars="none"
                     android:layout_width="match_parent"
@@ -184,7 +184,7 @@
                         android:layout_width="wrap_content"
                         android:layout_height="wrap_content">
                         <TextView
-                            android:textSize="12.5sp"
+                            android:textSize="13sp"
                             android:textStyle="bold"
                             android:textColor="@color/colorPrimary"
                             android:gravity="center"
@@ -199,7 +199,7 @@
                             android:text="DANA"
                             android:layout_marginEnd="8dp" />
                         <TextView
-                            android:textSize="12.5sp"
+                            android:textSize="13sp"
                             android:textColor="@color/textMuted"
                             android:gravity="center"
                             android:id="@+id/chip_gopay"
@@ -213,7 +213,7 @@
                             android:text="GoPay"
                             android:layout_marginEnd="8dp" />
                         <TextView
-                            android:textSize="12.5sp"
+                            android:textSize="13sp"
                             android:textColor="@color/textMuted"
                             android:gravity="center"
                             android:id="@+id/chip_ovo"
@@ -227,7 +227,7 @@
                             android:text="OVO"
                             android:layout_marginEnd="8dp" />
                         <TextView
-                            android:textSize="12.5sp"
+                            android:textSize="13sp"
                             android:textColor="@color/textMuted"
                             android:gravity="center"
                             android:id="@+id/chip_shopeepay"
@@ -248,7 +248,7 @@
                     android:layout_width="wrap_content"
                     android:layout_height="wrap_content"
                     android:layout_marginTop="16dp"
-                    android:text="Transfer Rekening Bank" />
+                    android:text="@string/form_bank_transfer" />
                 <HorizontalScrollView
                     android:scrollbars="none"
                     android:layout_width="match_parent"
@@ -259,7 +259,7 @@
                         android:layout_width="wrap_content"
                         android:layout_height="wrap_content">
                         <TextView
-                            android:textSize="12.5sp"
+                            android:textSize="13sp"
                             android:textColor="@color/textMuted"
                             android:gravity="center"
                             android:id="@+id/chip_bca"
@@ -273,7 +273,7 @@
                             android:text="Bank BCA"
                             android:layout_marginEnd="8dp" />
                         <TextView
-                            android:textSize="12.5sp"
+                            android:textSize="13sp"
                             android:textColor="@color/textMuted"
                             android:gravity="center"
                             android:id="@+id/chip_mandiri"
@@ -287,7 +287,7 @@
                             android:text="Bank Mandiri"
                             android:layout_marginEnd="8dp" />
                         <TextView
-                            android:textSize="12.5sp"
+                            android:textSize="13sp"
                             android:textColor="@color/textMuted"
                             android:gravity="center"
                             android:id="@+id/chip_bri"
@@ -301,7 +301,7 @@
                             android:text="Bank BRI"
                             android:layout_marginEnd="8dp" />
                         <TextView
-                            android:textSize="12.5sp"
+                            android:textSize="13sp"
                             android:textColor="@color/textMuted"
                             android:gravity="center"
                             android:id="@+id/chip_bni"
@@ -323,19 +323,19 @@
                     android:layout_width="wrap_content"
                     android:layout_height="wrap_content"
                     android:layout_marginTop="20dp"
-                    android:text="Nomor HP DANA *" />
+                    android:text="@string/form_dana_phone_req" />
                 <EditText
                     android:textSize="14sp"
                     android:textColor="@color/textPrimary"
                     android:textColorHint="@color/textMuted"
                     android:id="@+id/edt_account"
                     android:background="@drawable/bg_input"
-                    android:paddingLeft="14dp"
-                    android:paddingRight="14dp"
+                    android:paddingLeft="16dp"
+                    android:paddingRight="16dp"
                     android:layout_width="match_parent"
-                    android:layout_height="50dp"
+                    android:layout_height="52dp"
                     android:layout_marginTop="6dp"
-                    android:hint="Contoh: 081234567890"
+                    android:hint="@string/form_hint_wa_example"
                     android:drawablePadding="12dp"
                     android:inputType="number"
                     android:drawableStart="@drawable/ic_phone"
@@ -347,31 +347,31 @@
                     android:layout_width="wrap_content"
                     android:layout_height="wrap_content"
                     android:layout_marginTop="16dp"
-                    android:text="Nominal Penarikan (Rp) *" />
+                    android:text="@string/form_withdraw_amount_req" />
                 <EditText
                     android:textSize="14sp"
                     android:textColor="@color/textPrimary"
                     android:textColorHint="@color/textMuted"
                     android:id="@+id/edt_amount"
                     android:background="@drawable/bg_input"
-                    android:paddingLeft="14dp"
-                    android:paddingRight="14dp"
+                    android:paddingLeft="16dp"
+                    android:paddingRight="16dp"
                     android:layout_width="match_parent"
-                    android:layout_height="50dp"
+                    android:layout_height="52dp"
                     android:layout_marginTop="6dp"
-                    android:hint="Minimal Rp 50.000"
+                    android:hint="@string/form_hint_min_withdraw"
                     android:drawablePadding="12dp"
                     android:inputType="number"
                     android:drawableStart="@drawable/ic_wallet_outline"
                     android:drawableTint="@color/textMuted" />
                 <TextView
-                    android:textSize="11.5sp"
+                    android:textSize="12sp"
                     android:textStyle="bold"
-                    android:textColor="#FF10B981"
+                    android:textColor="@color/statusSuccessText"
                     android:layout_width="match_parent"
                     android:layout_height="wrap_content"
                     android:layout_marginTop="10dp"
-                    android:text="Bebas Biaya Administrasi (Rp 0) | Estimasi Pencairan: 1 - 5 Menit" />
+                    android:text="@string/form_withdraw_eta" />
             </LinearLayout>
             <FrameLayout
                 android:id="@+id/btn_submit_withdrawal"
@@ -388,7 +388,7 @@
                     android:layout_gravity="center"
                     android:layout_width="wrap_content"
                     android:layout_height="wrap_content"
-                    android:text="Tarik Saldo ke Rekening" />
+                    android:text="@string/form_btn_withdraw" />
             </FrameLayout>
         </LinearLayout>
     </ScrollView>

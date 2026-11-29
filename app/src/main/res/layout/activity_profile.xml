@@ -19,8 +19,22 @@
                 android:textColor="@color/textPrimary"
                 android:layout_width="wrap_content"
                 android:layout_height="wrap_content"
-                android:text="Profil"
+                android:text="@string/nav_profile"
                 android:layout_centerVertical="true" />
+            <ImageView
+                android:id="@+id/btn_support_headset"
+                android:background="?attr/selectableItemBackgroundBorderless"
+                android:padding="8dp"
+                android:focusable="true"
+                android:clickable="true"
+                android:layout_width="40dp"
+                android:layout_height="40dp"
+                android:layout_marginEnd="4dp"
+                android:src="@drawable/ic_headset_support"
+                android:contentDescription="Bantuan Customer Service"
+                android:layout_centerVertical="true"
+                android:layout_toStartOf="@id/btn_setting"
+                app:tint="@color/colorPrimary" />
             <ImageView
                 android:id="@+id/btn_setting"
                 android:background="?attr/selectableItemBackgroundBorderless"
@@ -93,7 +107,7 @@
                                 android:layout_width="match_parent"
                                 android:layout_height="wrap_content"
                                 android:layout_marginTop="2dp"
-                                android:text="Akun Klien" />
+                                android:text="@string/profile_role_client" />
                             <TextView
                                 android:textSize="12sp"
                                 android:textStyle="bold"
@@ -108,7 +122,7 @@
                                 android:layout_width="wrap_content"
                                 android:layout_height="32dp"
                                 android:layout_marginTop="10dp"
-                                android:text="Edit Profil" />
+                                android:text="@string/profile_edit" />
                         </LinearLayout>
                     </LinearLayout>
                 </com.google.android.material.card.MaterialCardView>
@@ -141,12 +155,12 @@
                                 android:layout_height="wrap_content"
                                 android:text="0" />
                             <TextView
-                                android:textSize="11.5sp"
+                                android:textSize="12sp"
                                 android:textColor="@color/textMuted"
                                 android:layout_width="wrap_content"
                                 android:layout_height="wrap_content"
                                 android:layout_marginTop="2dp"
-                                android:text="Pesanan" />
+                                android:text="@string/nav_order" />
                         </LinearLayout>
                     </com.google.android.material.card.MaterialCardView>
                     <com.google.android.material.card.MaterialCardView
@@ -174,12 +188,12 @@
                                 android:layout_height="wrap_content"
                                 android:text="0" />
                             <TextView
-                                android:textSize="11.5sp"
+                                android:textSize="12sp"
                                 android:textColor="@color/textMuted"
                                 android:layout_width="wrap_content"
                                 android:layout_height="wrap_content"
                                 android:layout_marginTop="2dp"
-                                android:text="Proses" />
+                                android:text="@string/profile_stat_progress" />
                         </LinearLayout>
                     </com.google.android.material.card.MaterialCardView>
                     <com.google.android.material.card.MaterialCardView
@@ -206,13 +220,13 @@
                                 android:layout_height="wrap_content"
                                 android:text="0" />
                             <TextView
-                                android:textSize="11.5sp"
+                                android:textSize="12sp"
                                 android:textColor="@color/textMuted"
                                 android:id="@+id/txt_stat_3_label"
                                 android:layout_width="wrap_content"
                                 android:layout_height="wrap_content"
                                 android:layout_marginTop="2dp"
-                                android:text="Selesai" />
+                                android:text="@string/orders_tab_done" />
                         </LinearLayout>
                     </com.google.android.material.card.MaterialCardView>
                 </LinearLayout>
@@ -246,12 +260,12 @@
                                 android:src="@drawable/ic_editor_manage_service"
                                 app:tint="@color/colorPrimary" />
                             <TextView
-                                android:textSize="14.5sp"
+                                android:textSize="15sp"
                                 android:textStyle="bold"
                                 android:textColor="@color/textPrimary"
                                 android:layout_width="0dp"
                                 android:layout_height="wrap_content"
-                                android:text="Atur Paket &amp; Tarif Editor"
+                                android:text="@string/profile_manage_service"
                                 android:layout_weight="1" />
                             <ImageView
                                 android:layout_width="18dp"
@@ -280,7 +294,7 @@
                                 android:src="@drawable/ic_shield_guard"
                                 app:tint="@color/colorPrimary" />
                             <TextView
-                                android:textSize="14.5sp"
+                                android:textSize="15sp"
                                 android:textColor="@color/textPrimary"
                                 android:id="@+id/txt_rules_title"
                                 android:layout_width="0dp"
@@ -311,14 +325,15 @@
                                 android:layout_width="22dp"
                                 android:layout_height="22dp"
                                 android:layout_marginEnd="14dp"
-                                android:src="@drawable/ic_setting_about" />
+                                android:src="@drawable/ic_headset_support"
+                                app:tint="@color/colorPrimary" />
                             <TextView
-                                android:textSize="14.5sp"
+                                android:textSize="15sp"
                                 android:textColor="@color/textPrimary"
                                 android:id="@+id/txt_dispute_title"
                                 android:layout_width="0dp"
                                 android:layout_height="wrap_content"
-                                android:text="Pusat Bantuan &amp; Mediasi"
+                                android:text="@string/profile_dispute_help"
                                 android:layout_weight="1" />
                             <ImageView
                                 android:layout_width="18dp"
@@ -346,12 +361,12 @@
                                 android:layout_marginEnd="14dp"
                                 android:src="@drawable/ic_setting_logout" />
                             <TextView
-                                android:textSize="14.5sp"
+                                android:textSize="15sp"
                                 android:textStyle="bold"
                                 android:textColor="@color/error"
                                 android:layout_width="0dp"
                                 android:layout_height="wrap_content"
-                                android:text="Keluar dari Akun"
+                                android:text="@string/logout"
                                 android:layout_weight="1" />
                             <ImageView
                                 android:layout_width="18dp"

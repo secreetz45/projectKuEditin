@@ -24,7 +24,7 @@ import java.util.Map;
 import java.util.ArrayList;
 import java.util.List;
 
-public class PaymentMethodsActivity extends Activity {
+public class PaymentMethodsActivity extends androidx.appcompat.app.AppCompatActivity {
     private String selected = "DANA";
     private EditText edDana, edBankName, edBankNumber, edQris;
     private FirebaseAuth auth;

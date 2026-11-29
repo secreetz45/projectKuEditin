@@ -36,14 +36,14 @@
                 android:textColor="@color/textPrimary"
                 android:layout_width="wrap_content"
                 android:layout_height="wrap_content"
-                android:text="Brief Pesanan Video" />
+                android:text="@string/form_brief_title" />
             <TextView
                 android:textSize="11sp"
                 android:textColor="@color/textMuted"
                 android:layout_width="wrap_content"
                 android:layout_height="wrap_content"
                 android:layout_marginTop="1dp"
-                android:text="Spesifikasi &amp; Detail Arahan" />
+                android:text="@string/form_brief_sub" />
         </LinearLayout>
     </RelativeLayout>
     <View
@@ -89,7 +89,7 @@
                         android:textColor="@color/white"
                         android:layout_width="wrap_content"
                         android:layout_height="wrap_content"
-                        android:text="1. Brief Proyek" />
+                        android:text="@string/form_step_brief_full" />
                 </LinearLayout>
                 <View
                     android:background="@color/borderLight"
@@ -113,7 +113,7 @@
                         android:textColor="@color/textMuted"
                         android:layout_width="wrap_content"
                         android:layout_height="wrap_content"
-                        android:text="2. Bayar QRIS" />
+                        android:text="@string/form_step_pay" />
                 </LinearLayout>
                 <View
                     android:background="@color/borderLight"
@@ -137,7 +137,7 @@
                         android:textColor="@color/textMuted"
                         android:layout_width="wrap_content"
                         android:layout_height="wrap_content"
-                        android:text="3. Produksi" />
+                        android:text="@string/form_step_prod" />
                 </LinearLayout>
             </LinearLayout>
             <LinearLayout
@@ -157,12 +157,12 @@
                         android:src="@drawable/ic_cat_video"
                         app:tint="@color/colorPrimary" />
                     <TextView
-                        android:textSize="14.5sp"
+                        android:textSize="15sp"
                         android:textStyle="bold"
                         android:textColor="@color/textPrimary"
                         android:layout_width="wrap_content"
                         android:layout_height="wrap_content"
-                        android:text="1. Konsep &amp; Arahan Editing"
+                        android:text="@string/form_brief_sec1"
                         android:layout_marginStart="8dp" />
                 </LinearLayout>
                 <TextView
@@ -172,19 +172,19 @@
                     android:layout_width="wrap_content"
                     android:layout_height="wrap_content"
                     android:layout_marginTop="12dp"
-                    android:text="Judul Proyek Video *" />
+                    android:text="@string/form_brief_proj_title" />
                 <EditText
-                    android:textSize="13.5sp"
+                    android:textSize="14sp"
                     android:textColor="@color/textPrimary"
                     android:textColorHint="@color/textMuted"
                     android:id="@+id/input_title"
                     android:background="@drawable/bg_input"
-                    android:paddingLeft="14dp"
-                    android:paddingRight="14dp"
+                    android:paddingLeft="16dp"
+                    android:paddingRight="16dp"
                     android:layout_width="match_parent"
-                    android:layout_height="48dp"
+                    android:layout_height="52dp"
                     android:layout_marginTop="6dp"
-                    android:hint="Contoh: Video Promosi IG Reels Kuliner Jakarta"
+                    android:hint="@string/form_hint_proj_title"
                     android:inputType="text|textCapWords" />
                 <RelativeLayout
                     android:layout_width="match_parent"
@@ -196,10 +196,10 @@
                         android:textColor="@color/textPrimary"
                         android:layout_width="wrap_content"
                         android:layout_height="wrap_content"
-                        android:text="Instruksi &amp; Konsep Editing *"
+                        android:text="@string/form_brief_instructions"
                         android:layout_alignParentStart="true" />
                     <TextView
-                        android:textSize="11.5sp"
+                        android:textSize="12sp"
                         android:textColor="@color/textMuted"
                         android:id="@+id/txt_counter"
                         android:layout_width="wrap_content"
@@ -208,7 +208,7 @@
                         android:layout_alignParentEnd="true" />
                 </RelativeLayout>
                 <EditText
-                    android:textSize="13.5sp"
+                    android:textSize="14sp"
                     android:textColor="@color/textPrimary"
                     android:textColorHint="@color/textMuted"
                     android:gravity="start|top"
@@ -218,7 +218,7 @@
                     android:layout_width="match_parent"
                     android:layout_height="110dp"
                     android:layout_marginTop="6dp"
-                    android:hint="Tuliskan arahan gaya visual (sinematik, korporat, dokumenter, atau wawancara), karakter warna, musik latar, serta referensi karya..."
+                    android:hint="@string/form_hint_instructions"
                     android:inputType="text|textMultiLine" />
             </LinearLayout>
             <LinearLayout
@@ -239,12 +239,12 @@
                         android:src="@drawable/ic_cut_tool"
                         app:tint="@color/colorPrimary" />
                     <TextView
-                        android:textSize="14.5sp"
+                        android:textSize="15sp"
                         android:textStyle="bold"
                         android:textColor="@color/textPrimary"
                         android:layout_width="wrap_content"
                         android:layout_height="wrap_content"
-                        android:text="2. Format &amp; Rasio Aspek Video *"
+                        android:text="@string/form_brief_sec2"
                         android:layout_marginStart="8dp" />
                 </LinearLayout>
                 <LinearLayout
@@ -253,7 +253,7 @@
                     android:layout_height="wrap_content"
                     android:layout_marginTop="10dp">
                     <TextView
-                        android:textSize="11.5sp"
+                        android:textSize="12sp"
                         android:textStyle="bold"
                         android:textColor="@color/colorPrimary"
                         android:gravity="center"
@@ -267,7 +267,7 @@
                         android:layout_weight="1"
                         android:layout_marginEnd="6dp" />
                     <TextView
-                        android:textSize="11.5sp"
+                        android:textSize="12sp"
                         android:textColor="@color/textSecondary"
                         android:gravity="center"
                         android:id="@+id/opt_ratio_169"
@@ -285,7 +285,7 @@
                     android:layout_height="wrap_content"
                     android:layout_marginTop="6dp">
                     <TextView
-                        android:textSize="11.5sp"
+                        android:textSize="12sp"
                         android:textColor="@color/textSecondary"
                         android:gravity="center"
                         android:id="@+id/opt_ratio_11"
@@ -298,7 +298,7 @@
                         android:layout_weight="1"
                         android:layout_marginEnd="6dp" />
                     <TextView
-                        android:textSize="11.5sp"
+                        android:textSize="12sp"
                         android:textColor="@color/textSecondary"
                         android:gravity="center"
                         android:id="@+id/opt_ratio_custom"
@@ -307,7 +307,7 @@
                         android:clickable="true"
                         android:layout_width="0dp"
                         android:layout_height="40dp"
-                        android:text="Kustom Lainnya"
+                        android:text="@string/form_custom_other"
                         android:layout_weight="1" />
                 </LinearLayout>
                 <EditText
@@ -316,13 +316,13 @@
                     android:textColorHint="@color/textMuted"
                     android:id="@+id/input_custom_ratio"
                     android:background="@drawable/bg_input"
-                    android:paddingLeft="14dp"
-                    android:paddingRight="14dp"
+                    android:paddingLeft="16dp"
+                    android:paddingRight="16dp"
                     android:visibility="gone"
                     android:layout_width="match_parent"
-                    android:layout_height="48dp"
+                    android:layout_height="52dp"
                     android:layout_marginTop="8dp"
-                    android:hint="Contoh: 4:5, 21:9 UltraWide, atau 1080x1350"
+                    android:hint="@string/form_hint_custom_ratio"
                     android:inputType="text" />
             </LinearLayout>
             <LinearLayout
@@ -343,12 +343,12 @@
                         android:src="@drawable/ic_attach_file"
                         app:tint="@color/colorPrimary" />
                     <TextView
-                        android:textSize="14.5sp"
+                        android:textSize="15sp"
                         android:textStyle="bold"
                         android:textColor="@color/textPrimary"
                         android:layout_width="wrap_content"
                         android:layout_height="wrap_content"
-                        android:text="3. Sumber Bahan Mentah / Footage"
+                        android:text="@string/form_brief_sec3"
                         android:layout_marginStart="8dp" />
                 </LinearLayout>
                 <TextView
@@ -363,24 +363,24 @@
                     android:layout_width="match_parent"
                     android:layout_height="48dp"
                     android:layout_marginTop="10dp"
-                    android:text="Pilih File Bahan Mentah dari HP" />
+                    android:text="@string/form_pick_raw_file" />
                 <TextView
                     android:textSize="12sp"
                     android:textColor="@color/textMuted"
                     android:layout_width="wrap_content"
                     android:layout_height="wrap_content"
                     android:layout_marginTop="12dp"
-                    android:text="Atau Tautan Cloud (Google Drive / Dropbox / TeraBox)" />
+                    android:text="@string/form_cloud_link_label" />
                 <EditText
                     android:textSize="13sp"
                     android:textColor="@color/textPrimary"
                     android:textColorHint="@color/textMuted"
                     android:id="@+id/input_cloud_link"
                     android:background="@drawable/bg_input"
-                    android:paddingLeft="14dp"
-                    android:paddingRight="14dp"
+                    android:paddingLeft="16dp"
+                    android:paddingRight="16dp"
                     android:layout_width="match_parent"
-                    android:layout_height="48dp"
+                    android:layout_height="52dp"
                     android:layout_marginTop="6dp"
                     android:hint="https://drive.google.com/drive/folders/..."
                     android:drawablePadding="10dp"
@@ -398,18 +398,18 @@
                     android:layout_width="match_parent"
                     android:layout_height="wrap_content">
                     <TextView
-                        android:textSize="11.5sp"
+                        android:textSize="12sp"
                         android:textStyle="bold"
                         android:textColor="@color/colorPrimary"
                         android:layout_width="wrap_content"
                         android:layout_height="wrap_content"
-                        android:text="RINGKASAN BIAYA PROYEK"
+                        android:text="@string/form_cost_summary"
                         android:layout_centerVertical="true"
                         android:layout_alignParentStart="true" />
                     <TextView
                         android:textSize="10sp"
                         android:textStyle="bold"
-                        android:textColor="#FF059669"
+                        android:textColor="@color/statusSuccessText"
                         android:background="@drawable/bg_step_done"
                         android:paddingLeft="8dp"
                         android:paddingTop="3dp"
@@ -435,10 +435,10 @@
                         android:textColor="@color/textMuted"
                         android:layout_width="wrap_content"
                         android:layout_height="wrap_content"
-                        android:text="Editor Rekanan"
+                        android:text="@string/form_partner_editor"
                         android:layout_alignParentStart="true" />
                     <TextView
-                        android:textSize="13.5sp"
+                        android:textSize="14sp"
                         android:textStyle="bold"
                         android:textColor="@color/textPrimary"
                         android:id="@+id/txt_summary_editor"
@@ -456,10 +456,10 @@
                         android:textColor="@color/textMuted"
                         android:layout_width="wrap_content"
                         android:layout_height="wrap_content"
-                        android:text="Paket Jasa"
+                        android:text="@string/form_service_package"
                         android:layout_alignParentStart="true" />
                     <TextView
-                        android:textSize="13.5sp"
+                        android:textSize="14sp"
                         android:textColor="@color/textPrimary"
                         android:id="@+id/txt_summary_package"
                         android:layout_width="wrap_content"
@@ -488,14 +488,14 @@
                             android:textColor="@color/textPrimary"
                             android:layout_width="wrap_content"
                             android:layout_height="wrap_content"
-                            android:text="Total Nilai Proyek" />
+                            android:text="@string/form_total_project_val" />
                         <TextView
-                            android:textSize="10.5sp"
+                            android:textSize="11sp"
                             android:textStyle="bold"
-                            android:textColor="#FF10B981"
+                            android:textColor="@color/statusSuccessText"
                             android:layout_width="wrap_content"
                             android:layout_height="wrap_content"
-                            android:text="Bebas Biaya Escrow" />
+                            android:text="@string/form_free_escrow" />
                     </LinearLayout>
                     <TextView
                         android:textSize="20sp"
@@ -521,7 +521,7 @@
                 android:layout_width="match_parent"
                 android:layout_height="52dp"
                 android:layout_marginTop="24dp"
-                android:text="Lanjut ke Pembayaran Escrow" />
+                android:text="@string/form_proceed_escrow" />
         </LinearLayout>
     </ScrollView>
 </LinearLayout>

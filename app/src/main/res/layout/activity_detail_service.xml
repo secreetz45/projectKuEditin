@@ -91,7 +91,7 @@
                             android:layout_weight="1"
                             android:layout_marginStart="14dp">
                             <TextView
-                                android:textSize="16.5sp"
+                                android:textSize="17sp"
                                 android:textStyle="bold"
                                 android:textColor="@color/textPrimary"
                                 android:id="@+id/txt_service_editor_name"
@@ -131,7 +131,7 @@
                         </LinearLayout>
                     </LinearLayout>
                     <TextView
-                        android:textSize="12.5sp"
+                        android:textSize="13sp"
                         android:textColor="@color/textSecondary"
                         android:id="@+id/txt_service_bio"
                         android:layout_width="match_parent"
@@ -155,7 +155,7 @@
                             android:src="@drawable/ic_editor_chat"
                             app:tint="@color/colorPrimary" />
                         <TextView
-                            android:textSize="12.5sp"
+                            android:textSize="13sp"
                             android:textStyle="bold"
                             android:textColor="@color/colorPrimary"
                             android:layout_width="wrap_content"
@@ -280,7 +280,7 @@
                             android:layout_width="match_parent"
                             android:layout_height="wrap_content">
                             <TextView
-                                android:textSize="11.5sp"
+                                android:textSize="12sp"
                                 android:textStyle="bold"
                                 android:textColor="@color/colorPrimary"
                                 android:gravity="center"
@@ -295,14 +295,14 @@
                                 android:layout_weight="1"
                                 android:layout_marginStart="12dp">
                                 <TextView
-                                    android:textSize="13.5sp"
+                                    android:textSize="14sp"
                                     android:textStyle="bold"
                                     android:textColor="@color/textPrimary"
                                     android:layout_width="wrap_content"
                                     android:layout_height="wrap_content"
                                     android:text="Kirim Formulir Brief" />
                                 <TextView
-                                    android:textSize="11.5sp"
+                                    android:textSize="12sp"
                                     android:textColor="@color/textMuted"
                                     android:layout_width="wrap_content"
                                     android:layout_height="wrap_content"
@@ -322,7 +322,7 @@
                             android:layout_width="match_parent"
                             android:layout_height="wrap_content">
                             <TextView
-                                android:textSize="11.5sp"
+                                android:textSize="12sp"
                                 android:textStyle="bold"
                                 android:textColor="@color/colorPrimary"
                                 android:gravity="center"
@@ -337,14 +337,14 @@
                                 android:layout_weight="1"
                                 android:layout_marginStart="12dp">
                                 <TextView
-                                    android:textSize="13.5sp"
+                                    android:textSize="14sp"
                                     android:textStyle="bold"
                                     android:textColor="@color/textPrimary"
                                     android:layout_width="wrap_content"
                                     android:layout_height="wrap_content"
                                     android:text="Dana Diamankan di Escrow" />
                                 <TextView
-                                    android:textSize="11.5sp"
+                                    android:textSize="12sp"
                                     android:textColor="@color/textMuted"
                                     android:layout_width="wrap_content"
                                     android:layout_height="wrap_content"
@@ -364,7 +364,7 @@
                             android:layout_width="match_parent"
                             android:layout_height="wrap_content">
                             <TextView
-                                android:textSize="11.5sp"
+                                android:textSize="12sp"
                                 android:textStyle="bold"
                                 android:textColor="@color/colorPrimary"
                                 android:gravity="center"
@@ -379,14 +379,14 @@
                                 android:layout_weight="1"
                                 android:layout_marginStart="12dp">
                                 <TextView
-                                    android:textSize="13.5sp"
+                                    android:textSize="14sp"
                                     android:textStyle="bold"
                                     android:textColor="@color/textPrimary"
                                     android:layout_width="wrap_content"
                                     android:layout_height="wrap_content"
                                     android:text="Proses Produksi &amp; Revisi" />
                                 <TextView
-                                    android:textSize="11.5sp"
+                                    android:textSize="12sp"
                                     android:textColor="@color/textMuted"
                                     android:layout_width="wrap_content"
                                     android:layout_height="wrap_content"
@@ -406,7 +406,7 @@
                             android:layout_width="match_parent"
                             android:layout_height="wrap_content">
                             <TextView
-                                android:textSize="11.5sp"
+                                android:textSize="12sp"
                                 android:textStyle="bold"
                                 android:textColor="@color/colorPrimary"
                                 android:gravity="center"
@@ -421,14 +421,14 @@
                                 android:layout_weight="1"
                                 android:layout_marginStart="12dp">
                                 <TextView
-                                    android:textSize="13.5sp"
+                                    android:textSize="14sp"
                                     android:textStyle="bold"
                                     android:textColor="@color/textPrimary"
                                     android:layout_width="wrap_content"
                                     android:layout_height="wrap_content"
                                     android:text="Selesai &amp; Terima File Master" />
                                 <TextView
-                                    android:textSize="11.5sp"
+                                    android:textSize="12sp"
                                     android:textColor="@color/textMuted"
                                     android:layout_width="wrap_content"
                                     android:layout_height="wrap_content"
@@ -506,14 +506,14 @@
             android:layout_height="wrap_content"
             android:layout_weight="1">
             <TextView
-                android:textSize="11.5sp"
+                android:textSize="12sp"
                 android:textColor="@color/textMuted"
                 android:id="@+id/txt_bottom_package_name"
                 android:layout_width="wrap_content"
                 android:layout_height="wrap_content"
                 android:text="Paket Dipilih" />
             <TextView
-                android:textSize="17.5sp"
+                android:textSize="18sp"
                 android:textStyle="bold"
                 android:textColor="@color/colorPrimary"
                 android:id="@+id/txt_bottom_price"
@@ -531,7 +531,7 @@
             app:cardElevation="0dp"
             app:strokeWidth="0dp">
             <TextView
-                android:textSize="13.5sp"
+                android:textSize="14sp"
                 android:textStyle="bold"
                 android:textColor="@color/white"
                 android:gravity="center"

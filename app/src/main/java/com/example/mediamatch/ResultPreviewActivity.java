@@ -35,7 +35,7 @@ import java.util.Map;
 import java.util.concurrent.ExecutorService;
 import java.util.concurrent.Executors;
 
-public class ResultPreviewActivity extends Activity {
+public class ResultPreviewActivity extends androidx.appcompat.app.AppCompatActivity {
     private FirebaseFirestore db;
     private LinearLayout root;
     private String orderId = "", resultUrl = "", resultBase64 = "", resultName = "hasil_editing", resultMime = "*/*";

@@ -31,36 +31,106 @@ public class SettingsActivity extends AppCompatActivity {
         }
 
         if (content != null) {
-            content.addView(section("Keamanan & Akun"));
-            rowIcon(content, 0, "Keamanan & Ubah Password", "Ganti kata sandi login akun Anda", () -> {
-                startActivity(new Intent(this, ChangePasswordActivity.class));
-                TransitionUtil.slideRight(this);
-            });
+            content.addView(section(getString(R.string.settings_sec_security)));
+            rowIcon(content, R.drawable.ic_setting_security,
+                    getString(R.string.settings_change_pass),
+                    getString(R.string.settings_change_pass_sub), () -> {
+                        startActivity(new Intent(this, ChangePasswordActivity.class));
+                        TransitionUtil.slideRight(this);
+                    });
 
-            content.addView(section("Tampilan & Tema"));
+            content.addView(section(getString(R.string.settings_sec_display)));
 
             String themeSub = ThemeUtil.getThemeName(this);
-            rowIcon(content, 0, "Mode Tema Aplikasi", themeSub, this::showThemeDialog);
+            rowIcon(content, R.drawable.ic_setting_theme,
+                    getString(R.string.settings_theme_title),
+                    themeSub, this::showThemeDialog);
+
+            String langSub = LocaleUtil.getLanguageDisplayName(this);
+            rowIcon(content, R.drawable.ic_setting_language,
+                    getString(R.string.settings_lang_title),
+                    langSub, this::showLanguageDialog);
 
             if (!NavUtil.isEditor(this)) {
                 int currentCols = getSharedPreferences("app_settings", MODE_PRIVATE).getInt("feed_grid_mode", 2);
-                String modeSub = currentCols == 1 ? "Mode 1 Kolom (List Full-Width)" : "Mode 2 Kolom (Grid Side-by-Side)";
-                rowIcon(content, 0, "Mode Tampilan Beranda Klien", modeSub, this::showFeedModeDialog);
+                String modeSub = currentCols == 1
+                        ? getString(R.string.settings_feed_list)
+                        : getString(R.string.settings_feed_grid);
+                rowIcon(content, R.drawable.ic_setting_layout,
+                        getString(R.string.settings_feed_title),
+                        modeSub, this::showFeedModeDialog);
             }
 
-            content.addView(section("Keuangan & Saldo"));
-            rowIcon(content, 0, "Penarikan Uang / Saldo", "Cairkan saldo hasil pengerjaan proyek", () -> {
-                startActivity(new Intent(this, WithdrawalActivity.class));
-                TransitionUtil.slideRight(this);
-            });
+            content.addView(section(getString(R.string.settings_sec_finance)));
+            rowIcon(content, R.drawable.ic_setting_withdrawal,
+                    getString(R.string.settings_withdraw_title),
+                    getString(R.string.settings_withdraw_sub), () -> {
+                        startActivity(new Intent(this, WithdrawalActivity.class));
+                        TransitionUtil.slideRight(this);
+                    });
 
-            content.addView(section("Aplikasi"));
-            rowIcon(content, R.drawable.ic_setting_about, "Tentang KuEditin", "Versi 0.8.9 Beta", () -> {
-                showInfo("Tentang KuEditin", "KuEditin v0.8.9 Beta\nPlatform marketplace jasa kreatif multimedia profesional.\n\nFitur: Dark Mode, Order kustom, live chat, upload portofolio, dan sistem keamanan akun.");
-            });
+            content.addView(section(getString(R.string.settings_sec_app)));
+            rowIcon(content, R.drawable.ic_setting_about,
+                    getString(R.string.settings_about_title),
+                    getString(R.string.settings_about_sub), () -> {
+                        showInfo(getString(R.string.settings_about_title), getString(R.string.settings_about_msg));
+                    });
 
-            rowIcon(content, R.drawable.ic_setting_logout, "Keluar dari Akun", "Logout dari sesi aktif saat ini", this::confirmLogout);
+            rowIcon(content, R.drawable.ic_setting_logout,
+                    getString(R.string.logout),
+                    getString(R.string.settings_logout_sub), this::confirmLogout);
         }
+    }
+
+    private void showLanguageDialog() {
+        String current = LocaleUtil.getLanguage(this);
+
+        LinearLayout box = new LinearLayout(this);
+        box.setOrientation(LinearLayout.VERTICAL);
+        box.setPadding(dp(22), dp(22), dp(22), dp(22));
+        box.setBackgroundColor(getResources().getColor(R.color.cardSurface));
+
+        TextView title = new TextView(this);
+        title.setText(getString(R.string.settings_lang_dialog_title));
+        title.setTextSize(18);
+        title.setTypeface(null, android.graphics.Typeface.BOLD);
+        title.setTextColor(getResources().getColor(R.color.textPrimary));
+        box.addView(title);
+
+        TextView sub = new TextView(this);
+        sub.setText(getString(R.string.settings_lang_dialog_sub));
+        sub.setTextSize(12);
+        sub.setTextColor(getResources().getColor(R.color.textMuted));
+        sub.setPadding(0, dp(4), 0, dp(16));
+        box.addView(sub);
+
+        AlertDialog[] dialogHolder = new AlertDialog[1];
+
+        addSpacedCard(box, createSelectionCard(0, "Bahasa Indonesia", "Indonesia (Default)", LocaleUtil.LANG_ID.equals(current), () -> {
+            selectLanguage(LocaleUtil.LANG_ID, "Bahasa Indonesia", dialogHolder[0]);
+        }));
+
+        addSpacedCard(box, createSelectionCard(0, "English", "International English", LocaleUtil.LANG_EN.equals(current), () -> {
+            selectLanguage(LocaleUtil.LANG_EN, "English", dialogHolder[0]);
+        }));
+
+        addSpacedCard(box, createSelectionCard(0, "Bahasa Melayu", "Malaysia / Melayu", LocaleUtil.LANG_MS.equals(current), () -> {
+            selectLanguage(LocaleUtil.LANG_MS, "Bahasa Melayu", dialogHolder[0]);
+        }));
+
+        dialogHolder[0] = new AlertDialog.Builder(this)
+                .setView(box)
+                .setNegativeButton(getString(R.string.common_cancel), null)
+                .create();
+
+        dialogHolder[0].show();
+    }
+
+    private void selectLanguage(String langCode, String displayName, AlertDialog dialog) {
+        if (dialog != null) dialog.dismiss();
+        LocaleUtil.setLanguage(this, langCode);
+        Toast.makeText(this, getString(R.string.settings_lang_changed, displayName), Toast.LENGTH_SHORT).show();
+        recreate();
     }
 
     private void showThemeDialog() {
@@ -72,7 +142,7 @@ public class SettingsActivity extends AppCompatActivity {
         box.setBackgroundColor(getResources().getColor(R.color.cardSurface));
 
         TextView title = new TextView(this);
-        title.setText("Pilih Tema");
+        title.setText(getString(R.string.theme_dialog_title));
         title.setTextSize(18);
         title.setTypeface(null, android.graphics.Typeface.BOLD);
         title.setTextColor(getResources().getColor(R.color.textPrimary));
@@ -81,33 +151,30 @@ public class SettingsActivity extends AppCompatActivity {
 
         AlertDialog[] dialogHolder = new AlertDialog[1];
 
-        View optionLight = createSelectionCard(0, "Mode Terang", "", "light".equalsIgnoreCase(current), () -> {
+        addSpacedCard(box, createSelectionCard(0, getString(R.string.theme_light), "", "light".equalsIgnoreCase(current), () -> {
             ThemeUtil.setTheme(this, "light");
-            Toast.makeText(this, "Tema diubah ke Mode Terang", Toast.LENGTH_SHORT).show();
+            Toast.makeText(this, getString(R.string.theme_changed_light), Toast.LENGTH_SHORT).show();
             if (dialogHolder[0] != null) dialogHolder[0].dismiss();
             androidx.core.app.ActivityCompat.recreate(this);
-        });
-        box.addView(optionLight);
+        }));
 
-        View optionDark = createSelectionCard(0, "Mode Gelap", "", "dark".equalsIgnoreCase(current), () -> {
+        addSpacedCard(box, createSelectionCard(0, getString(R.string.theme_dark), "", "dark".equalsIgnoreCase(current), () -> {
             ThemeUtil.setTheme(this, "dark");
-            Toast.makeText(this, "Tema diubah ke Mode Gelap", Toast.LENGTH_SHORT).show();
+            Toast.makeText(this, getString(R.string.theme_changed_dark), Toast.LENGTH_SHORT).show();
             if (dialogHolder[0] != null) dialogHolder[0].dismiss();
             androidx.core.app.ActivityCompat.recreate(this);
-        });
-        box.addView(optionDark);
+        }));
 
-        View optionSystem = createSelectionCard(0, "Ikuti Sistem HP", "", "system".equalsIgnoreCase(current), () -> {
+        addSpacedCard(box, createSelectionCard(0, getString(R.string.theme_system), "", "system".equalsIgnoreCase(current), () -> {
             ThemeUtil.setTheme(this, "system");
-            Toast.makeText(this, "Tema disesuaikan dengan sistem HP", Toast.LENGTH_SHORT).show();
+            Toast.makeText(this, getString(R.string.theme_changed_system), Toast.LENGTH_SHORT).show();
             if (dialogHolder[0] != null) dialogHolder[0].dismiss();
             androidx.core.app.ActivityCompat.recreate(this);
-        });
-        box.addView(optionSystem);
+        }));
 
         dialogHolder[0] = new AlertDialog.Builder(this)
                 .setView(box)
-                .setNegativeButton("Batal", null)
+                .setNegativeButton(getString(R.string.common_cancel), null)
                 .create();
 
         dialogHolder[0].show();
@@ -122,14 +189,14 @@ public class SettingsActivity extends AppCompatActivity {
         box.setBackgroundColor(getResources().getColor(R.color.cardSurface));
 
         TextView title = new TextView(this);
-        title.setText("Mode Layout Beranda Klien");
+        title.setText(getString(R.string.settings_feed_dialog_title));
         title.setTextSize(18);
         title.setTypeface(null, android.graphics.Typeface.BOLD);
         title.setTextColor(getResources().getColor(R.color.textPrimary));
         box.addView(title);
 
         TextView sub = new TextView(this);
-        sub.setText("Pilih bagaimana daftar editor ditampilkan di beranda");
+        sub.setText(getString(R.string.settings_feed_dialog_sub));
         sub.setTextSize(12);
         sub.setTextColor(getResources().getColor(R.color.textMuted));
         sub.setPadding(0, dp(4), 0, dp(16));
@@ -137,28 +204,36 @@ public class SettingsActivity extends AppCompatActivity {
 
         AlertDialog[] dialogHolder = new AlertDialog[1];
 
-        View optionGrid = createSelectionCard(R.drawable.ic_layout_grid, "Mode 2 Kolom (Grid Side-by-Side)", "Tampilkan 2 kartu editor berdampingan per baris", currentCols == 2, () -> {
-            getSharedPreferences("app_settings", MODE_PRIVATE).edit().putInt("feed_grid_mode", 2).apply();
-            Toast.makeText(this, "Mode beranda diubah ke Grid 2 Kolom", Toast.LENGTH_SHORT).show();
-            if (dialogHolder[0] != null) dialogHolder[0].dismiss();
-            recreate();
-        });
-        box.addView(optionGrid);
+        addSpacedCard(box, createSelectionCard(R.drawable.ic_layout_grid,
+                getString(R.string.settings_feed_grid),
+                getString(R.string.settings_feed_grid_sub), currentCols == 2, () -> {
+                    getSharedPreferences("app_settings", MODE_PRIVATE).edit().putInt("feed_grid_mode", 2).apply();
+                    Toast.makeText(this, getString(R.string.settings_feed_grid_toast), Toast.LENGTH_SHORT).show();
+                    if (dialogHolder[0] != null) dialogHolder[0].dismiss();
+                    recreate();
+                }));
 
-        View optionList = createSelectionCard(R.drawable.ic_layout_list, "Mode 1 Kolom (List Full-Width)", "Tampilkan 1 kartu editor lebar penuh per baris", currentCols == 1, () -> {
-            getSharedPreferences("app_settings", MODE_PRIVATE).edit().putInt("feed_grid_mode", 1).apply();
-            Toast.makeText(this, "Mode beranda diubah ke List 1 Kolom", Toast.LENGTH_SHORT).show();
-            if (dialogHolder[0] != null) dialogHolder[0].dismiss();
-            recreate();
-        });
-        box.addView(optionList);
+        addSpacedCard(box, createSelectionCard(R.drawable.ic_layout_list,
+                getString(R.string.settings_feed_list),
+                getString(R.string.settings_feed_list_sub), currentCols == 1, () -> {
+                    getSharedPreferences("app_settings", MODE_PRIVATE).edit().putInt("feed_grid_mode", 1).apply();
+                    Toast.makeText(this, getString(R.string.settings_feed_list_toast), Toast.LENGTH_SHORT).show();
+                    if (dialogHolder[0] != null) dialogHolder[0].dismiss();
+                    recreate();
+                }));
 
         dialogHolder[0] = new AlertDialog.Builder(this)
                 .setView(box)
-                .setNegativeButton("Batal", null)
+                .setNegativeButton(getString(R.string.common_cancel), null)
                 .create();
 
         dialogHolder[0].show();
+    }
+
+    private void addSpacedCard(LinearLayout parent, View card) {
+        LinearLayout.LayoutParams lp = new LinearLayout.LayoutParams(-1, -2);
+        lp.bottomMargin = dp(10);
+        parent.addView(card, lp);
     }
 
     private View createSelectionCard(int iconRes, String titleText, String subtitleText, boolean selected, Runnable onSelect) {
@@ -178,12 +253,18 @@ public class SettingsActivity extends AppCompatActivity {
         card.addView(row);
 
         if (iconRes != 0) {
+            android.widget.FrameLayout iconWrap = new android.widget.FrameLayout(this);
+            iconWrap.setBackgroundResource(R.drawable.circle_soft);
+            LinearLayout.LayoutParams iconWrapLp = new LinearLayout.LayoutParams(dp(36), dp(36));
+            iconWrapLp.setMargins(0, 0, dp(12), 0);
+            row.addView(iconWrap, iconWrapLp);
+
             ImageView iv = new ImageView(this);
             iv.setImageResource(iconRes);
-            iv.setScaleType(ImageView.ScaleType.FIT_CENTER);
-            LinearLayout.LayoutParams ivLp = new LinearLayout.LayoutParams(dp(26), dp(26));
-            ivLp.setMargins(0, 0, dp(12), 0);
-            row.addView(iv, ivLp);
+            iv.setColorFilter(getResources().getColor(selected ? R.color.colorPrimary : R.color.textPrimary));
+            android.widget.FrameLayout.LayoutParams ivLp = new android.widget.FrameLayout.LayoutParams(dp(18), dp(18));
+            ivLp.gravity = Gravity.CENTER;
+            iconWrap.addView(iv, ivLp);
         }
 
         LinearLayout texts = new LinearLayout(this);
@@ -237,20 +318,29 @@ public class SettingsActivity extends AppCompatActivity {
         row.setPadding(dp(16), dp(16), dp(16), dp(16));
         card.addView(row);
 
+        boolean isLogout = iconRes == R.drawable.ic_setting_logout;
+
         if (iconRes != 0) {
+            android.widget.FrameLayout iconWrap = new android.widget.FrameLayout(this);
+            iconWrap.setBackgroundResource(R.drawable.circle_soft);
+            LinearLayout.LayoutParams iconWrapLp = new LinearLayout.LayoutParams(dp(42), dp(42));
+            iconWrapLp.setMargins(0, 0, dp(14), 0);
+            row.addView(iconWrap, iconWrapLp);
+
             ImageView iv = new ImageView(this);
             iv.setImageResource(iconRes);
-            iv.setScaleType(ImageView.ScaleType.FIT_CENTER);
-            row.addView(iv, new LinearLayout.LayoutParams(dp(28), dp(28)));
+            int iconColor = isLogout ? Color.parseColor("#EF4444") : getResources().getColor(R.color.colorPrimary);
+            iv.setColorFilter(iconColor);
+            android.widget.FrameLayout.LayoutParams ivLp = new android.widget.FrameLayout.LayoutParams(dp(22), dp(22));
+            ivLp.gravity = Gravity.CENTER;
+            iconWrap.addView(iv, ivLp);
         }
 
         LinearLayout txts = new LinearLayout(this);
         txts.setOrientation(LinearLayout.VERTICAL);
         LinearLayout.LayoutParams tlp = new LinearLayout.LayoutParams(0, -2, 1);
-        tlp.setMargins(iconRes != 0 ? dp(14) : 0, 0, dp(8), 0);
+        tlp.setMargins(0, 0, dp(8), 0);
         row.addView(txts, tlp);
-
-        boolean isLogout = title.contains("Keluar") || title.contains("Logout");
 
         TextView t = new TextView(this);
         t.setText(title);
@@ -290,16 +380,16 @@ public class SettingsActivity extends AppCompatActivity {
         new AlertDialog.Builder(this)
                 .setTitle(title)
                 .setMessage(msg)
-                .setPositiveButton("Tutup", null)
+                .setPositiveButton(getString(R.string.common_close), null)
                 .show();
     }
 
     private void confirmLogout() {
         new AlertDialog.Builder(this)
-                .setTitle("Keluar Akun")
-                .setMessage("Yakin ingin logout dari KuEditin?")
-                .setNegativeButton("Batal", null)
-                .setPositiveButton("Keluar", (d, w) -> logout())
+                .setTitle(getString(R.string.settings_logout_title))
+                .setMessage(getString(R.string.settings_logout_confirm))
+                .setNegativeButton(getString(R.string.common_cancel), null)
+                .setPositiveButton(getString(R.string.settings_logout_btn), (d, w) -> logout())
                 .show();
     }
 
@@ -307,7 +397,7 @@ public class SettingsActivity extends AppCompatActivity {
         try {
             LogoutUtil.logout(this);
         } catch (Exception e) {
-            Toast.makeText(this, "Logout berhasil", Toast.LENGTH_SHORT).show();
+            Toast.makeText(this, getString(R.string.settings_logout_done), Toast.LENGTH_SHORT).show();
             Intent intent = new Intent(this, MainActivity.class);
             intent.setFlags(Intent.FLAG_ACTIVITY_NEW_TASK | Intent.FLAG_ACTIVITY_CLEAR_TASK);
             startActivity(intent);
