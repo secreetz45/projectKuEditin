@@ -45,7 +45,7 @@
                 android:gravity="center"
                 android:layout_width="match_parent"
                 android:layout_height="wrap_content"
-                android:text="Pendaftaran Berhasil Dikirim" />
+                android:text="@string/waiting_title" />
             <TextView
                 android:textSize="14sp"
                 android:textColor="@color/textSecondary"
@@ -53,7 +53,7 @@
                 android:layout_width="match_parent"
                 android:layout_height="wrap_content"
                 android:layout_marginTop="8dp"
-                android:text="Data profil dan portofolio Anda sedang dalam proses peninjauan kurasi oleh tim HRD KuEditin."
+                android:text="@string/waiting_sub"
                 android:lineSpacingExtra="3dp" />
             <LinearLayout
                 android:orientation="vertical"
@@ -68,7 +68,7 @@
                     android:textColor="@color/textPrimary"
                     android:layout_width="wrap_content"
                     android:layout_height="wrap_content"
-                    android:text="Tahapan Verifikasi Editor" />
+                    android:text="@string/waiting_steps_title" />
                 <LinearLayout
                     android:gravity="center_vertical"
                     android:orientation="horizontal"
@@ -96,13 +96,13 @@
                             android:textColor="@color/textPrimary"
                             android:layout_width="wrap_content"
                             android:layout_height="wrap_content"
-                            android:text="Formulir &amp; Portofolio Terkirim" />
+                            android:text="@string/waiting_s1_title" />
                         <TextView
                             android:textSize="12sp"
                             android:textColor="@color/textMuted"
                             android:layout_width="wrap_content"
                             android:layout_height="wrap_content"
-                            android:text="Data berhasil diterima sistem" />
+                            android:text="@string/waiting_s1_sub" />
                     </LinearLayout>
                     <TextView
                         android:textSize="11sp"
@@ -115,7 +115,7 @@
                         android:paddingBottom="3dp"
                         android:layout_width="wrap_content"
                         android:layout_height="wrap_content"
-                        android:text="Selesai" />
+                        android:text="@string/waiting_s1_badge" />
                 </LinearLayout>
                 <View
                     android:background="@color/borderLight"
@@ -150,13 +150,13 @@
                             android:textColor="@color/textPrimary"
                             android:layout_width="wrap_content"
                             android:layout_height="wrap_content"
-                            android:text="Kurasi Mutu &amp; Verifikasi HRD" />
+                            android:text="@string/waiting_s2_title" />
                         <TextView
                             android:textSize="12sp"
                             android:textColor="@color/textMuted"
                             android:layout_width="wrap_content"
                             android:layout_height="wrap_content"
-                            android:text="Estimasi waktu 1x24 jam kerja" />
+                            android:text="@string/waiting_s2_sub" />
                     </LinearLayout>
                     <TextView
                         android:textSize="11sp"
@@ -169,7 +169,7 @@
                         android:paddingBottom="3dp"
                         android:layout_width="wrap_content"
                         android:layout_height="wrap_content"
-                        android:text="Sedang Proses" />
+                        android:text="@string/waiting_s2_badge" />
                 </LinearLayout>
                 <View
                     android:background="@color/borderLight"
@@ -202,20 +202,20 @@
                             android:textColor="@color/textMuted"
                             android:layout_width="wrap_content"
                             android:layout_height="wrap_content"
-                            android:text="Akun Aktif &amp; Terima Order" />
+                            android:text="@string/waiting_s3_title" />
                         <TextView
                             android:textSize="12sp"
                             android:textColor="@color/textMuted"
                             android:layout_width="wrap_content"
                             android:layout_height="wrap_content"
-                            android:text="Katalog layanan Anda tampil di halaman utama" />
+                            android:text="@string/waiting_s3_sub" />
                     </LinearLayout>
                     <TextView
                         android:textSize="11sp"
                         android:textColor="@color/textMuted"
                         android:layout_width="wrap_content"
                         android:layout_height="wrap_content"
-                        android:text="Menunggu" />
+                        android:text="@string/waiting_s3_badge" />
                 </LinearLayout>
                 <TextView
                     android:textSize="12sp"
@@ -225,7 +225,7 @@
                     android:layout_width="match_parent"
                     android:layout_height="wrap_content"
                     android:layout_marginTop="16dp"
-                    android:text="Halaman ini akan otomatis membuka dashboard kerja saat akun Anda disetujui." />
+                    android:text="@string/waiting_footer_note" />
             </LinearLayout>
             <TextView
                 android:textSize="14sp"
@@ -239,7 +239,7 @@
                 android:layout_width="match_parent"
                 android:layout_height="50dp"
                 android:layout_marginTop="28dp"
-                android:text="Keluar dari Akun" />
+                android:text="@string/waiting_logout" />
         </LinearLayout>
     </ScrollView>
 </LinearLayout>

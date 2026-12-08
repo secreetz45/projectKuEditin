@@ -33,7 +33,10 @@ public class FilterActivity extends AppCompatActivity {
             if (t != null) selectedType = t;
         }
 
-        findViewById(R.id.btn_back_filter).setOnClickListener(v -> finish());
+        findViewById(R.id.btn_back_filter).setOnClickListener(v -> {
+            finish();
+            TransitionUtil.slideLeft(this);
+        });
         findViewById(R.id.btn_reset_filter).setOnClickListener(v -> {
             resetFilters();
             Toast.makeText(this, "Filter telah direset", Toast.LENGTH_SHORT).show();
@@ -161,6 +164,12 @@ public class FilterActivity extends AppCompatActivity {
         updateGroupUI(new int[]{R.id.f_rating_all, R.id.f_rating_45, R.id.f_rating_40, R.id.f_rating_35}, R.id.f_rating_all);
         updateGroupUI(new int[]{R.id.f_deadline_all, R.id.f_deadline_1d, R.id.f_deadline_23d, R.id.f_deadline_47d}, R.id.f_deadline_all);
         updateGroupUI(new int[]{R.id.f_type_all, R.id.f_type_verified, R.id.f_type_online}, R.id.f_type_all);
+    }
+
+    @Override
+    public void onBackPressed() {
+        super.onBackPressed();
+        TransitionUtil.slideLeft(this);
     }
 }
 

@@ -80,29 +80,49 @@ public class EditorOrdersActivity extends AppCompatActivity {
         tab.setTypeface(null, active ? android.graphics.Typeface.BOLD : android.graphics.Typeface.NORMAL);
     }
 
+    @Override
+    protected void onResume() {
+        super.onResume();
+        if (LocaleUtil.syncLocaleOnResume(this)) return;
+        loadOrders();
+    }
+
     private void loadOrders() {
         if (auth.getCurrentUser() == null) {
-            showMessage("Silakan login sebagai editor");
+            showMessage(getString(R.string.ed_home_login_required));
             return;
         }
         String uid = auth.getCurrentUser().getUid();
-        if (summary != null) summary.setText(getString(R.string.loading_orders));
-        if (container != null) {
-            container.removeAllViews();
-            container.addView(messageView(getString(R.string.loading_orders)));
+        if (orders.isEmpty()) {
+            if (summary != null) summary.setText(getString(R.string.loading_orders));
+            if (container != null) {
+                container.removeAllViews();
+                container.addView(messageView(getString(R.string.loading_orders)));
+            }
         }
         db.collection("orders")
                 .whereEqualTo("editorId", uid)
                 .get()
                 .addOnSuccessListener(qs -> {
-                    if (isFinishing()) return;
+                    if (isFinishing() || isDestroyed()) return;
                     orders.clear();
                     for (DocumentSnapshot doc : qs.getDocuments()) {
                         orders.add(OrderItem.fromFirestore(doc));
                     }
                     renderOrders();
                 })
-                .addOnFailureListener(e -> showMessage("Gagal memuat order: " + e.getMessage()));
+                .addOnFailureListener(e -> {
+                    if (!isFinishing() && !isDestroyed() && orders.isEmpty()) {
+                        showMessage(getString(R.string.common_load_failed, e.getMessage()));
+                    }
+                });
+    }
+
+    private String localizedFilterLabel() {
+        if ("proses".equals(filter)) return getString(R.string.editor_tab_progress);
+        if ("selesai".equals(filter)) return getString(R.string.editor_tab_done);
+        if ("batal".equals(filter)) return getString(R.string.editor_tab_cancelled);
+        return getString(R.string.editor_tab_confirm);
     }
 
     private void renderOrders() {
@@ -112,15 +132,18 @@ public class EditorOrdersActivity extends AppCompatActivity {
 
         for (OrderItem item : orders) {
             String statusLower = item.status.toLowerCase();
+            boolean hasResult = !item.resultUrl.trim().isEmpty() || !item.resultBase64.trim().isEmpty();
+            boolean isDoneItem = statusLower.contains("selesai") || statusLower.contains("done") || statusLower.contains("completed") || (item.progress >= 100 && hasResult);
             boolean match = false;
             if ("konfirmasi".equals(filter)) {
-                match = statusLower.contains("menunggu") || statusLower.contains("konfirmasi") || item.progress == 0;
+                match = (statusLower.contains("menunggu") || statusLower.contains("konfirmasi") || statusLower.contains("pending")) && !isDoneItem;
             } else if ("proses".equals(filter)) {
-                match = (statusLower.contains("proses") || statusLower.contains("review") || statusLower.contains("berlangsung") || statusLower.contains("mengerjakan") || statusLower.contains("bayar")) && !statusLower.contains("selesai");
+                match = !isDoneItem && !statusLower.contains("batal") && !statusLower.contains("cancel")
+                        && !(statusLower.contains("menunggu") || statusLower.contains("konfirmasi") || statusLower.contains("pending"));
             } else if ("selesai".equals(filter)) {
-                match = statusLower.contains("selesai") || item.progress >= 100;
+                match = isDoneItem;
             } else if ("batal".equals(filter)) {
-                match = statusLower.contains("batal");
+                match = statusLower.contains("batal") || statusLower.contains("cancel");
             }
 
             if (match) {
@@ -129,13 +152,14 @@ public class EditorOrdersActivity extends AppCompatActivity {
             }
         }
 
+        String filterLabel = localizedFilterLabel();
         if (orders.isEmpty()) {
             if (summary != null) summary.setText(getString(R.string.empty_orders_editor_title));
             container.addView(messageView(getString(R.string.empty_orders_editor_desc)));
         } else {
-            if (summary != null) summary.setText(shown + " order " + filter);
+            if (summary != null) summary.setText(getString(R.string.orders_count_summary, shown, filterLabel));
             if (shown == 0) {
-                container.addView(messageView("Tidak ada order dengan status " + filter));
+                container.addView(messageView(getString(R.string.orders_empty_filter, filterLabel)));
             }
         }
     }
@@ -167,7 +191,7 @@ public class EditorOrdersActivity extends AppCompatActivity {
         topBadgeLp.setMargins(0, 0, 0, dp(10));
         topBadgeRow.setLayoutParams(topBadgeLp);
 
-        CreativeWorkflowHelper.CreativeWorkflow wf = CreativeWorkflowHelper.getWorkflow(item.service);
+        CreativeWorkflowHelper.CreativeWorkflow wf = CreativeWorkflowHelper.getWorkflow(this, item.service);
         TextView catBadge = new TextView(this);
         catBadge.setText(wf.categoryBadge);
         catBadge.setBackgroundResource(wf.badgeBgRes);
@@ -179,12 +203,10 @@ public class EditorOrdersActivity extends AppCompatActivity {
 
         String localizedStatus = LocaleUtil.localizeOrderStatus(this, item.status);
         TextView rightSummary = new TextView(this);
-        rightSummary.setText(item.progress >= 100
-                ? getString(R.string.order_project_done_100)
-                : getString(R.string.order_status_prefix, localizedStatus.toUpperCase(java.util.Locale.getDefault())));
-        rightSummary.setTextSize(10);
+        rightSummary.setText(item.progress + "%");
+        rightSummary.setTextSize(11);
         rightSummary.setTypeface(null, android.graphics.Typeface.BOLD);
-        rightSummary.setTextColor(getResources().getColor(R.color.textMuted));
+        rightSummary.setTextColor(getResources().getColor(R.color.colorPrimary));
         rightSummary.setGravity(Gravity.END);
         topBadgeRow.addView(rightSummary, new LinearLayout.LayoutParams(0, -2, 1f));
         box.addView(topBadgeRow);
@@ -332,7 +354,7 @@ public class EditorOrdersActivity extends AppCompatActivity {
                         db.collection("user").document(clientId)
                                 .update("saldo", FieldValue.increment(price));
                     }
-                    Toast.makeText(this, "Order dibatalkan. Dana Rp" + price + " telah dikembalikan 100% ke saldo client!", Toast.LENGTH_LONG).show();
+                    Toast.makeText(this, getString(R.string.ed_ord_cancel_refund, "Rp" + price), Toast.LENGTH_LONG).show();
                     loadOrders();
                 });
             });
@@ -342,10 +364,10 @@ public class EditorOrdersActivity extends AppCompatActivity {
         db.collection("orders").document(orderId)
                 .update("status", status, "progress", progress, "updatedAt", FieldValue.serverTimestamp())
                 .addOnSuccessListener(v -> {
-                    Toast.makeText(this, "Status order diperbarui ke " + status, Toast.LENGTH_SHORT).show();
+                    Toast.makeText(this, getString(R.string.ed_ord_status_updated, LocaleUtil.localizeOrderStatus(this, status)), Toast.LENGTH_SHORT).show();
                     loadOrders();
                 })
-                .addOnFailureListener(e -> Toast.makeText(this, "Gagal update: " + e.getMessage(), Toast.LENGTH_SHORT).show());
+                .addOnFailureListener(e -> Toast.makeText(this, getString(R.string.common_update_failed, e.getMessage()), Toast.LENGTH_SHORT).show());
     }
 
     private TextView text(String s, int size, int colorInt, boolean bold) {

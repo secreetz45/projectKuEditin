@@ -37,13 +37,6 @@
                 android:layout_width="wrap_content"
                 android:layout_height="wrap_content"
                 android:text="@string/form_withdraw_title" />
-            <TextView
-                android:textSize="11sp"
-                android:textColor="@color/textMuted"
-                android:layout_width="wrap_content"
-                android:layout_height="wrap_content"
-                android:layout_marginTop="1dp"
-                android:text="@string/form_withdraw_sub" />
         </LinearLayout>
         <ImageView
             android:layout_width="22dp"
@@ -330,10 +323,10 @@
                     android:textColorHint="@color/textMuted"
                     android:id="@+id/edt_account"
                     android:background="@drawable/bg_input"
-                    android:paddingLeft="16dp"
-                    android:paddingRight="16dp"
+                    android:paddingLeft="14dp"
+                    android:paddingRight="14dp"
                     android:layout_width="match_parent"
-                    android:layout_height="52dp"
+                    android:layout_height="46dp"
                     android:layout_marginTop="6dp"
                     android:hint="@string/form_hint_wa_example"
                     android:drawablePadding="12dp"
@@ -354,10 +347,10 @@
                     android:textColorHint="@color/textMuted"
                     android:id="@+id/edt_amount"
                     android:background="@drawable/bg_input"
-                    android:paddingLeft="16dp"
-                    android:paddingRight="16dp"
+                    android:paddingLeft="14dp"
+                    android:paddingRight="14dp"
                     android:layout_width="match_parent"
-                    android:layout_height="52dp"
+                    android:layout_height="46dp"
                     android:layout_marginTop="6dp"
                     android:hint="@string/form_hint_min_withdraw"
                     android:drawablePadding="12dp"

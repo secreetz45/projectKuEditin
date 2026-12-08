@@ -40,13 +40,6 @@
                 android:layout_width="wrap_content"
                 android:layout_height="wrap_content"
                 android:text="@string/dispute_title" />
-            <TextView
-                android:textSize="11sp"
-                android:textColor="@color/textMuted"
-                android:layout_width="wrap_content"
-                android:layout_height="wrap_content"
-                android:layout_marginTop="1dp"
-                android:text="@string/dispute_sub" />
         </LinearLayout>
     </RelativeLayout>
 
@@ -128,63 +121,6 @@
                                 android:text="@string/dispute_escrow_desc"
                                 android:lineSpacingExtra="1.5dp" />
                         </LinearLayout>
-                    </LinearLayout>
-
-                    <!-- 3-Step Mediation Flow Strip -->
-                    <LinearLayout
-                        android:orientation="horizontal"
-                        android:layout_width="match_parent"
-                        android:layout_height="wrap_content"
-                        android:layout_marginTop="14dp"
-                        android:paddingTop="10dp"
-                        android:gravity="center_vertical">
-
-                        <TextView
-                            android:layout_width="0dp"
-                            android:layout_height="wrap_content"
-                            android:layout_weight="1"
-                            android:gravity="center"
-                            android:text="@string/dispute_step_1"
-                            android:textColor="@color/white"
-                            android:textSize="11sp"
-                            android:textStyle="bold"
-                            android:paddingTop="5dp"
-                            android:paddingBottom="5dp"
-                            android:background="#26FFFFFF" />
-
-                        <View
-                            android:layout_width="6dp"
-                            android:layout_height="1dp" />
-
-                        <TextView
-                            android:layout_width="0dp"
-                            android:layout_height="wrap_content"
-                            android:layout_weight="1"
-                            android:gravity="center"
-                            android:text="@string/dispute_step_2"
-                            android:textColor="@color/white"
-                            android:textSize="11sp"
-                            android:textStyle="bold"
-                            android:paddingTop="5dp"
-                            android:paddingBottom="5dp"
-                            android:background="#26FFFFFF" />
-
-                        <View
-                            android:layout_width="6dp"
-                            android:layout_height="1dp" />
-
-                        <TextView
-                            android:layout_width="0dp"
-                            android:layout_height="wrap_content"
-                            android:layout_weight="1"
-                            android:gravity="center"
-                            android:text="@string/dispute_step_3"
-                            android:textColor="@color/white"
-                            android:textSize="11sp"
-                            android:textStyle="bold"
-                            android:paddingTop="5dp"
-                            android:paddingBottom="5dp"
-                            android:background="#26FFFFFF" />
                     </LinearLayout>
                 </LinearLayout>
             </com.google.android.material.card.MaterialCardView>
@@ -273,10 +209,10 @@
                         android:textColorHint="@color/textMuted"
                         android:id="@+id/edt_order_id"
                         android:background="@drawable/bg_input"
-                        android:paddingLeft="16dp"
-                        android:paddingRight="16dp"
+                        android:paddingLeft="14dp"
+                        android:paddingRight="14dp"
                         android:layout_width="match_parent"
-                        android:layout_height="52dp"
+                        android:layout_height="46dp"
                         android:layout_marginTop="6dp"
                         android:hint="@string/dispute_order_hint"
                         android:inputType="text" />
@@ -295,10 +231,10 @@
                         android:textColorHint="@color/textMuted"
                         android:id="@+id/edt_dispute_title"
                         android:background="@drawable/bg_input"
-                        android:paddingLeft="16dp"
-                        android:paddingRight="16dp"
+                        android:paddingLeft="14dp"
+                        android:paddingRight="14dp"
                         android:layout_width="match_parent"
-                        android:layout_height="52dp"
+                        android:layout_height="46dp"
                         android:layout_marginTop="6dp"
                         android:hint="@string/dispute_subject_hint"
                         android:inputType="textCapSentences" />

@@ -14,6 +14,8 @@
         <item name="android:windowLightStatusBar">true</item>
         <item name="android:windowLightNavigationBar" tools:targetApi="27">true</item>
         <item name="android:alertDialogTheme">@style/AppAlertDialogLight</item>
+        <item name="alertDialogTheme">@style/AppCompatAlertDialogTheme</item>
+        <item name="materialAlertDialogTheme">@style/AppCompatAlertDialogTheme</item>
         <item name="colorAccent">@color/colorAccent</item>
         <item name="colorPrimary">@color/colorPrimary</item>
         <item name="colorPrimaryDark">@color/colorPrimaryDark</item>
@@ -23,10 +25,72 @@
 
     <style name="AppAlertDialogLight" parent="@android:style/Theme.Material.Light.Dialog.Alert">
         <item name="android:colorAccent">@color/colorPrimary</item>
+        <item name="android:colorPrimary">@color/colorPrimary</item>
         <item name="android:colorBackground">@color/cardSurface</item>
         <item name="android:colorBackgroundFloating">@color/cardSurface</item>
         <item name="android:textColorPrimary">@color/textPrimary</item>
         <item name="android:textColorSecondary">@color/textSecondary</item>
+        <item name="android:buttonBarButtonStyle">@style/AlertDialogPositiveButton</item>
+        <item name="android:buttonBarPositiveButtonStyle">@style/AlertDialogPositiveButton</item>
+        <item name="android:buttonBarNegativeButtonStyle">@style/AlertDialogNegativeButton</item>
+        <item name="android:buttonBarNeutralButtonStyle">@style/AlertDialogNeutralButton</item>
+    </style>
+
+    <style name="AlertDialogPositiveButton" parent="@android:style/Widget.Material.Button.Borderless">
+        <item name="android:textColor">@color/colorPrimary</item>
+        <item name="android:textStyle">bold</item>
+        <item name="android:textAllCaps">false</item>
+        <item name="backgroundTint">@android:color/transparent</item>
+    </style>
+
+    <style name="AlertDialogNegativeButton" parent="@android:style/Widget.Material.Button.Borderless">
+        <item name="android:textColor">@color/textSecondary</item>
+        <item name="android:textAllCaps">false</item>
+        <item name="backgroundTint">@android:color/transparent</item>
+    </style>
+
+    <style name="AlertDialogNeutralButton" parent="@android:style/Widget.Material.Button.Borderless">
+        <item name="android:textColor">@color/textSecondary</item>
+        <item name="android:textAllCaps">false</item>
+        <item name="backgroundTint">@android:color/transparent</item>
+    </style>
+
+    <style name="AppCompatAlertDialogTheme" parent="Theme.MaterialComponents.DayNight.Dialog.Alert">
+        <item name="colorPrimary">@color/colorPrimary</item>
+        <item name="colorAccent">@color/colorPrimary</item>
+        <item name="colorSurface">@color/cardSurface</item>
+        <item name="colorOnSurface">@color/textPrimary</item>
+        <item name="android:colorBackground">@color/cardSurface</item>
+        <item name="android:colorBackgroundFloating">@color/cardSurface</item>
+        <item name="android:textColorPrimary">@color/textPrimary</item>
+        <item name="android:textColorSecondary">@color/textSecondary</item>
+        <item name="buttonBarButtonStyle">@style/AppCompatDialogPositiveButton</item>
+        <item name="buttonBarPositiveButtonStyle">@style/AppCompatDialogPositiveButton</item>
+        <item name="buttonBarNegativeButtonStyle">@style/AppCompatDialogNegativeButton</item>
+        <item name="buttonBarNeutralButtonStyle">@style/AppCompatDialogNeutralButton</item>
+        <item name="android:buttonBarButtonStyle">@style/AppCompatDialogPositiveButton</item>
+        <item name="android:buttonBarPositiveButtonStyle">@style/AppCompatDialogPositiveButton</item>
+        <item name="android:buttonBarNegativeButtonStyle">@style/AppCompatDialogNegativeButton</item>
+        <item name="android:buttonBarNeutralButtonStyle">@style/AppCompatDialogNeutralButton</item>
+    </style>
+
+    <style name="AppCompatDialogPositiveButton" parent="Widget.MaterialComponents.Button.TextButton.Dialog">
+        <item name="android:textColor">@color/colorPrimary</item>
+        <item name="android:textStyle">bold</item>
+        <item name="android:textAllCaps">false</item>
+        <item name="backgroundTint">@android:color/transparent</item>
+    </style>
+
+    <style name="AppCompatDialogNegativeButton" parent="Widget.MaterialComponents.Button.TextButton.Dialog">
+        <item name="android:textColor">@color/textSecondary</item>
+        <item name="android:textAllCaps">false</item>
+        <item name="backgroundTint">@android:color/transparent</item>
+    </style>
+
+    <style name="AppCompatDialogNeutralButton" parent="Widget.MaterialComponents.Button.TextButton.Dialog">
+        <item name="android:textColor">@color/textSecondary</item>
+        <item name="android:textAllCaps">false</item>
+        <item name="backgroundTint">@android:color/transparent</item>
     </style>
 
     <style name="WindowTransitions">

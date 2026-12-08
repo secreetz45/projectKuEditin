@@ -29,10 +29,13 @@ public class EditServiceActivity extends androidx.appcompat.app.AppCompatActivit
     private FirebaseFirestore db;
 
     private EditText inputKategori, inputExperience, inputSoftwareTools, inputDeskripsi, inputSampleLink, inputCustomServices;
-    private TextView btnUploadSample, btnAddPackage;
+    private TextView btnUploadSample, btnAddPackage, btnUploadBanner;
+    private ImageView imgServiceBannerPreview;
     private LinearLayout sampleImagesContainer, packageContainer;
 
     private static final int REQ_SAMPLE_IMAGE = 301;
+    private static final int REQ_BANNER_IMAGE = 302;
+    private String bannerUrl = "";
     private final List<String> sampleImagesList = new ArrayList<>();
     private final List<PackageCardHolder> packageCards = new ArrayList<>();
 
@@ -63,13 +66,22 @@ public class EditServiceActivity extends androidx.appcompat.app.AppCompatActivit
         inputCustomServices = findViewById(R.id.input_custom_services);
 
         btnUploadSample = findViewById(R.id.btn_upload_sample);
+        btnUploadBanner = findViewById(R.id.btn_upload_banner);
+        imgServiceBannerPreview = findViewById(R.id.img_service_banner_preview);
         sampleImagesContainer = findViewById(R.id.sample_images_container);
 
         packageContainer = findViewById(R.id.package_container);
         btnAddPackage = findViewById(R.id.btn_add_package);
 
+        if (btnUploadBanner != null) {
+            btnUploadBanner.setOnClickListener(v -> pickImage(REQ_BANNER_IMAGE));
+        }
+        if (imgServiceBannerPreview != null) {
+            imgServiceBannerPreview.setOnClickListener(v -> pickImage(REQ_BANNER_IMAGE));
+        }
+
         if (btnUploadSample != null) {
-            btnUploadSample.setOnClickListener(v -> pickSampleImage());
+            btnUploadSample.setOnClickListener(v -> pickImage(REQ_SAMPLE_IMAGE));
         }
 
         if (btnAddPackage != null) {
@@ -82,15 +94,48 @@ public class EditServiceActivity extends androidx.appcompat.app.AppCompatActivit
         }
     }
 
-    private void pickSampleImage() {
+    private void pickImage(int requestCode) {
         Intent i = new Intent(Intent.ACTION_PICK);
         i.setType("image/*");
-        startActivityForResult(i, REQ_SAMPLE_IMAGE);
+        startActivityForResult(i, requestCode);
     }
 
     @Override
     protected void onActivityResult(int req, int res, Intent data) {
         super.onActivityResult(req, res, data);
+        if (req == REQ_BANNER_IMAGE && res == RESULT_OK && data != null && data.getData() != null) {
+            Uri imageUri = data.getData();
+            if (btnUploadBanner != null) btnUploadBanner.setText(getString(R.string.banner_uploading));
+            if (CloudinaryUtil.isConfigured(this)) {
+                CloudinaryUtil.uploadUri(this, imageUri, "mediamatch/banners", new CloudinaryUtil.Callback() {
+                    @Override public void onSuccess(String url, String publicId, String name, String mime) {
+                        if (isFinishing() || isDestroyed()) return;
+                        bannerUrl = url == null ? "" : url.trim();
+                        applyBannerPreview(bannerUrl);
+                        if (btnUploadBanner != null) btnUploadBanner.setText(getString(R.string.banner_change_btn));
+                        Toast.makeText(EditServiceActivity.this, getString(R.string.banner_saved), Toast.LENGTH_SHORT).show();
+                    }
+                    @Override public void onError(String message) {
+                        if (isFinishing() || isDestroyed()) return;
+                        if (btnUploadBanner != null) btnUploadBanner.setText(getString(R.string.banner_upload_btn));
+                        Toast.makeText(EditServiceActivity.this, message, Toast.LENGTH_LONG).show();
+                    }
+                });
+            } else {
+                new Thread(() -> {
+                    String b64 = FileBase64Util.imageUriToDataUrl(this, imageUri, 960, 65);
+                    runOnUiThread(() -> {
+                        if (isFinishing() || isDestroyed()) return;
+                        if (!b64.isEmpty()) {
+                            bannerUrl = b64;
+                            applyBannerPreview(bannerUrl);
+                            if (btnUploadBanner != null) btnUploadBanner.setText(getString(R.string.banner_change_btn));
+                        }
+                    });
+                }).start();
+            }
+            return;
+        }
         if (req == REQ_SAMPLE_IMAGE && res == RESULT_OK && data != null && data.getData() != null) {
             Uri imageUri = data.getData();
 
@@ -102,6 +147,7 @@ public class EditServiceActivity extends androidx.appcompat.app.AppCompatActivit
             CloudinaryUtil.uploadUri(this, imageUri, "mediamatch/editor_samples", new CloudinaryUtil.Callback() {
                 @Override
                 public void onSuccess(String url, String publicId, String name, String mime) {
+                    if (isFinishing() || isDestroyed()) return;
                     if (url != null && !url.trim().isEmpty()) {
                         sampleImagesList.add(url.trim());
                         renderSampleThumbnails();
@@ -115,6 +161,7 @@ public class EditServiceActivity extends androidx.appcompat.app.AppCompatActivit
 
                 @Override
                 public void onError(String message) {
+                    if (isFinishing() || isDestroyed()) return;
                     if (btnUploadSample != null) {
                         btnUploadSample.setText("Unggah foto gagal. Silakan coba lagi");
                         btnUploadSample.setTextColor(Color.parseColor("#EF4444"));
@@ -191,6 +238,11 @@ public class EditServiceActivity extends androidx.appcompat.app.AppCompatActivit
             if (isFinishing() || d == null || !d.exists()) return;
 
             if (inputKategori != null) inputKategori.setText(safe(d.getString("kategoriJasa"), "Video Editor"));
+            bannerUrl = safe(d.getString("bannerUrl"), "");
+            applyBannerPreview(bannerUrl);
+            if (btnUploadBanner != null && !bannerUrl.isEmpty()) {
+                btnUploadBanner.setText(getString(R.string.banner_change_btn));
+            }
             if (inputExperience != null) inputExperience.setText(safe(d.getString("experienceYears"), safe(d.getString("pengalaman"), "")));
             if (inputSoftwareTools != null) inputSoftwareTools.setText(safe(d.getString("softwareTools"), safe(d.getString("toolsUsed"), "")));
             if (inputDeskripsi != null) inputDeskripsi.setText(safe(d.getString("deskripsi"), ""));
@@ -241,21 +293,21 @@ public class EditServiceActivity extends androidx.appcompat.app.AppCompatActivit
             } else {
                 // Backward compatibility load from hargaBasic & hargaPremium
                 Long hb = d.getLong("hargaBasic");
-                String titleB = safe(d.getString("packageNameBasic"), safe(d.getString("namaPaketBasic"), "Paket Standar"));
+                String titleB = safe(d.getString("packageNameBasic"), safe(d.getString("namaPaketBasic"), getString(R.string.svc_ed_std_name)));
                 String descB = safe(d.getString("deskripsiBasic"), "");
                 if (hb != null && hb > 0) {
                     addPackageCard(titleB, hb, descB);
                 } else {
-                    addPackageCard("Paket Standar", 100000, "Instruksi dasar editing & revisi fleksibel");
+                    addPackageCard(getString(R.string.svc_ed_std_name), 100000, getString(R.string.svc_ed_std_desc));
                 }
 
                 Long hp = d.getLong("hargaPremium");
-                String titleP = safe(d.getString("packageNamePremium"), safe(d.getString("namaPaketPremium"), "Paket Premium Pro"));
+                String titleP = safe(d.getString("packageNamePremium"), safe(d.getString("namaPaketPremium"), getString(R.string.svc_ed_pro_name)));
                 String descP = safe(d.getString("deskripsiPremium"), "");
                 if (hp != null && hp > 0) {
                     addPackageCard(titleP, hp, descP);
                 } else {
-                    addPackageCard("Paket Premium Pro", 300000, "Color grading cinematic, sound design & prioritas");
+                    addPackageCard(getString(R.string.svc_ed_pro_name), 300000, getString(R.string.svc_ed_pro_desc));
                 }
             }
         });
@@ -289,7 +341,7 @@ public class EditServiceActivity extends androidx.appcompat.app.AppCompatActivit
         box.addView(headerRow);
 
         TextView titleBadge = new TextView(this);
-        titleBadge.setText("Paket " + packageIndex);
+        titleBadge.setText(getString(R.string.svc_ed_pkg_title_fmt, packageIndex));
         titleBadge.setTextSize(14);
         titleBadge.setTypeface(null, android.graphics.Typeface.BOLD);
         titleBadge.setTextColor(getResources().getColor(R.color.colorPrimary));
@@ -297,7 +349,7 @@ public class EditServiceActivity extends androidx.appcompat.app.AppCompatActivit
         headerRow.addView(titleBadge, badgeLp);
 
         TextView btnDelete = new TextView(this);
-        btnDelete.setText("Hapus");
+        btnDelete.setText(getString(R.string.svc_ed_delete));
         btnDelete.setTextSize(12);
         btnDelete.setTextColor(Color.parseColor("#EF4444"));
         btnDelete.setTypeface(null, android.graphics.Typeface.BOLD);
@@ -307,27 +359,27 @@ public class EditServiceActivity extends androidx.appcompat.app.AppCompatActivit
         headerRow.addView(btnDelete);
 
         // Input Nama Paket
-        TextView labelName = createLabel("Nama Paket *");
+        TextView labelName = createLabel(getString(R.string.svc_ed_name_lbl));
         box.addView(labelName);
 
-        EditText edtTitle = createInput("Contoh: Paket Reels 15 Detik / Podcast Full Edit", false);
+        EditText edtTitle = createInput(getString(R.string.svc_ed_name_hint), false);
         if (!initialTitle.isEmpty()) edtTitle.setText(initialTitle);
         box.addView(edtTitle);
 
         // Input Harga
-        TextView labelPrice = createLabel("Harga Paket (Rp) *");
+        TextView labelPrice = createLabel(getString(R.string.svc_ed_price_lbl));
         box.addView(labelPrice);
 
-        EditText edtPrice = createInput("Contoh: 150000", true);
+        EditText edtPrice = createInput(getString(R.string.svc_ed_price_hint), true);
         if (initialPrice > 0) edtPrice.setText(String.valueOf(initialPrice));
         box.addView(edtPrice);
 
         // Input Deskripsi
-        TextView labelDesc = createLabel("Deskripsi & Fasilitas Paket *");
+        TextView labelDesc = createLabel(getString(R.string.svc_ed_desc_lbl));
         box.addView(labelDesc);
 
         EditText edtDesc = new EditText(this);
-        edtDesc.setHint("Fasilitas lengkap yang didapat di paket ini...");
+        edtDesc.setHint(getString(R.string.svc_ed_desc_hint));
         edtDesc.setTextSize(13);
         edtDesc.setTextColor(getResources().getColor(R.color.textPrimary));
         edtDesc.setHintTextColor(getResources().getColor(R.color.textMuted));
@@ -345,7 +397,7 @@ public class EditServiceActivity extends androidx.appcompat.app.AppCompatActivit
 
         btnDelete.setOnClickListener(v -> {
             if (packageCards.size() <= 1) {
-                Toast.makeText(this, "Minimal sediakan 1 paket jasa editor", Toast.LENGTH_SHORT).show();
+                Toast.makeText(this, getString(R.string.svc_ed_min_one), Toast.LENGTH_SHORT).show();
                 return;
             }
             packageContainer.removeView(card);
@@ -479,6 +531,9 @@ public class EditServiceActivity extends androidx.appcompat.app.AppCompatActivit
 
         m.put("sampleImages", sampleImagesList);
         m.put("portfolioImages", sampleImagesList);
+        if (bannerUrl != null && !bannerUrl.isEmpty()) {
+            m.put("bannerUrl", bannerUrl);
+        }
 
         m.put("packagesList", packagesList);
 
@@ -505,6 +560,16 @@ public class EditServiceActivity extends androidx.appcompat.app.AppCompatActivit
             Toast.makeText(this, "Profil & galeri portofolio berhasil disimpan", Toast.LENGTH_SHORT).show();
             finish();
         }).addOnFailureListener(e -> Toast.makeText(this, "Gagal menyimpan: " + e.getMessage(), Toast.LENGTH_LONG).show());
+    }
+
+    private void applyBannerPreview(String url) {
+        if (imgServiceBannerPreview == null) return;
+        if (url != null && !url.trim().isEmpty()) {
+            imgServiceBannerPreview.setVisibility(View.VISIBLE);
+            ImageLoader.loadFull(imgServiceBannerPreview, url.trim());
+        } else {
+            imgServiceBannerPreview.setVisibility(View.GONE);
+        }
     }
 
     private long num(String s) {

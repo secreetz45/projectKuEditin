@@ -1,11 +1,12 @@
 <?xml version="1.0" encoding="utf-8"?>
 <LinearLayout xmlns:app="http://schemas.android.com/apk/res-auto" xmlns:android="http://schemas.android.com/apk/res/android"
     android:orientation="vertical"
-    android:background="@color/colorSurface"
+    android:background="@color/colorBackground"
     android:fitsSystemWindows="true"
     android:layout_width="match_parent"
     android:layout_height="match_parent">
     <RelativeLayout
+        android:background="@color/colorSurface"
         android:paddingLeft="12dp"
         android:paddingRight="16dp"
         android:layout_width="match_parent"
@@ -72,8 +73,8 @@
                 android:layout_height="wrap_content"
                 android:layout_marginTop="28dp"
                 app:cardBackgroundColor="@color/cardSurface"
-                app:cardCornerRadius="12dp"
-                app:cardElevation="0dp"
+                app:cardCornerRadius="18dp"
+                app:cardElevation="1dp"
                 app:strokeColor="@color/borderLight"
                 app:strokeWidth="1dp">
                 <LinearLayout
@@ -127,8 +128,8 @@
                 android:layout_height="wrap_content"
                 android:layout_marginTop="16dp"
                 app:cardBackgroundColor="@color/cardSurface"
-                app:cardCornerRadius="12dp"
-                app:cardElevation="0dp"
+                app:cardCornerRadius="18dp"
+                app:cardElevation="1dp"
                 app:strokeColor="@color/borderLight"
                 app:strokeWidth="1dp">
                 <LinearLayout

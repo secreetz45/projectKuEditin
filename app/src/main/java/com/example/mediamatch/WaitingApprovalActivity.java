@@ -19,13 +19,7 @@ public class WaitingApprovalActivity extends androidx.appcompat.app.AppCompatAct
         super.onCreate(savedInstanceState);
         setContentView(R.layout.activity_waiting_approval);
 
-        findViewById(R.id.btn_logout_waiting).setOnClickListener(v -> {
-            LogoutUtil.logout(this);
-            Intent i = new Intent(this, MainActivity.class);
-            i.setFlags(Intent.FLAG_ACTIVITY_NEW_TASK | Intent.FLAG_ACTIVITY_CLEAR_TASK);
-            startActivity(i);
-            finish();
-        });
+        findViewById(R.id.btn_logout_waiting).setOnClickListener(v -> LogoutUtil.logout(this));
 
         listenForApproval();
     }
@@ -38,19 +32,43 @@ public class WaitingApprovalActivity extends androidx.appcompat.app.AppCompatAct
                 .collection("user")
                 .document(uid)
                 .addSnapshotListener((snapshot, e) -> {
-                    if (e != null || snapshot == null || !snapshot.exists()) return;
+                    if (isFinishing() || isDestroyed() || e != null || snapshot == null || !snapshot.exists()) return;
 
                     boolean isApproved = checkEditorApproved(snapshot);
                     String status = snapshot.getString("status");
 
                     if (isApproved) {
+                        if (statusListener != null) {
+                            statusListener.remove();
+                            statusListener = null;
+                        }
                         Toast.makeText(this, "Selamat! Akun editor Anda telah disetujui HRD.", Toast.LENGTH_LONG).show();
                         Intent i = new Intent(this, EditorHomeActivity.class);
                         i.setFlags(Intent.FLAG_ACTIVITY_NEW_TASK | Intent.FLAG_ACTIVITY_CLEAR_TASK);
                         startActivity(i);
                         finish();
                     } else if ("rejected".equalsIgnoreCase(status) || "ditolak".equalsIgnoreCase(status)) {
-                        Toast.makeText(this, "Mohon maaf, pendaftaran editor Anda belum disetujui.", Toast.LENGTH_LONG).show();
+                        if (statusListener != null) {
+                            statusListener.remove();
+                            statusListener = null;
+                        }
+                        String reason = snapshot.getString("rejectedReason");
+                        try { FirebaseAuth.getInstance().signOut(); } catch (Exception ignored) {}
+                        LogoutUtil.clearManualLogout(this);
+                        String msg = (reason != null && !reason.trim().isEmpty())
+                                ? getString(R.string.account_rejected_desc) + "\n\n" + reason.trim()
+                                : getString(R.string.account_rejected_desc);
+                        new androidx.appcompat.app.AlertDialog.Builder(this)
+                                .setTitle(R.string.account_rejected_title)
+                                .setMessage(msg)
+                                .setCancelable(false)
+                                .setPositiveButton(android.R.string.ok, (d, w) -> {
+                                    Intent i = new Intent(this, MainActivity.class);
+                                    i.setFlags(Intent.FLAG_ACTIVITY_NEW_TASK | Intent.FLAG_ACTIVITY_CLEAR_TASK);
+                                    startActivity(i);
+                                    finish();
+                                })
+                                .show();
                     }
                 });
     }
@@ -79,6 +97,6 @@ public class WaitingApprovalActivity extends androidx.appcompat.app.AppCompatAct
 
     @Override
     public void onBackPressed() {
-        // Disable back button during waiting
+        moveTaskToBack(true);
     }
 }

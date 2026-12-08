@@ -113,15 +113,15 @@ public class PaymentMethodsActivity extends androidx.appcompat.app.AppCompatActi
         chip(chipsRow, "QRIS");
         chip(chipsRow, "BANK");
 
-        edDana = input(formBox, "Nomor Akun Dompet Digital DANA", "Contoh: 081234567890");
-        edQris = input(formBox, "Nama Akun QRIS Merchant", "Contoh: KuEditin Official / Nama Toko");
-        edBankName = input(formBox, "Nama Bank", "Contoh: Bank Central Asia (BCA)");
-        edBankNumber = input(formBox, "Nomor Rekening Bank", "Contoh: 1234567890");
+        edDana = input(formBox, getString(R.string.pm_dana_label), getString(R.string.pm_dana_hint));
+        edQris = input(formBox, getString(R.string.pm_qris_label), getString(R.string.pm_qris_hint));
+        edBankName = input(formBox, getString(R.string.pm_bank_label), getString(R.string.pm_bank_hint));
+        edBankNumber = input(formBox, getString(R.string.pm_bank_num_label), getString(R.string.pm_bank_num_hint));
 
         c.addView(card);
 
         TextView info = new TextView(this);
-        info.setText("Catatan: Data rekening dan nomor pembayaran ini digunakan saat melakukan penarikan saldo dompet atau verifikasi transaksi escrow.");
+        info.setText(getString(R.string.pm_info_note));
         info.setTextSize(12);
         info.setTextColor(ContextCompat.getColor(this, R.color.textMuted));
         info.setPadding(dp(4), dp(14), dp(4), dp(16));
@@ -129,7 +129,7 @@ public class PaymentMethodsActivity extends androidx.appcompat.app.AppCompatActi
         c.addView(info);
 
         TextView save = new TextView(this);
-        save.setText("Simpan Metode Pembayaran");
+        save.setText(getString(R.string.pm_btn_save));
         save.setTextSize(15);
         save.setTypeface(null, Typeface.BOLD);
         save.setTextColor(Color.WHITE);

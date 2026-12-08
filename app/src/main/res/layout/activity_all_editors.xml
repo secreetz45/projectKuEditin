@@ -45,14 +45,14 @@
                     android:textColor="@color/textPrimary"
                     android:layout_width="wrap_content"
                     android:layout_height="wrap_content"
-                    android:text="Semua Editor" />
+                    android:text="@string/all_editors_title" />
                 <TextView
                     android:textSize="11sp"
                     android:textColor="@color/textMuted"
                     android:layout_width="wrap_content"
                     android:layout_height="wrap_content"
                     android:layout_marginTop="1dp"
-                    android:text="Kreator &amp; Editor Video Terverifikasi" />
+                    android:text="@string/all_editors_sub" />
             </LinearLayout>
             <FrameLayout
                 android:id="@+id/btn_layout_mode"
@@ -153,7 +153,7 @@
                                 android:id="@+id/filter_all_text"
                                 android:layout_width="wrap_content"
                                 android:layout_height="wrap_content"
-                                android:text="Semua" />
+                                android:text="@string/cat_all" />
                         </LinearLayout>
                         <LinearLayout
                             android:gravity="center"
@@ -172,7 +172,7 @@
                                 android:id="@+id/filter_video_text"
                                 android:layout_width="wrap_content"
                                 android:layout_height="wrap_content"
-                                android:text="Video" />
+                                android:text="@string/cat_video" />
                         </LinearLayout>
                         <LinearLayout
                             android:gravity="center"
@@ -191,7 +191,7 @@
                                 android:id="@+id/filter_uiux_text"
                                 android:layout_width="wrap_content"
                                 android:layout_height="wrap_content"
-                                android:text="UI/UX" />
+                                android:text="@string/cat_uiux" />
                         </LinearLayout>
                         <LinearLayout
                             android:gravity="center"
@@ -210,7 +210,7 @@
                                 android:id="@+id/filter_foto_text"
                                 android:layout_width="wrap_content"
                                 android:layout_height="wrap_content"
-                                android:text="Foto" />
+                                android:text="@string/cat_photo" />
                         </LinearLayout>
                         <LinearLayout
                             android:gravity="center"
@@ -228,7 +228,7 @@
                                 android:id="@+id/filter_motion_text"
                                 android:layout_width="wrap_content"
                                 android:layout_height="wrap_content"
-                                android:text="Motion" />
+                                android:text="@string/cat_motion" />
                         </LinearLayout>
                     </LinearLayout>
                 </HorizontalScrollView>

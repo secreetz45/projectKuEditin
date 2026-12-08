@@ -1,11 +1,12 @@
 <?xml version="1.0" encoding="utf-8"?>
 <LinearLayout xmlns:app="http://schemas.android.com/apk/res-auto" xmlns:android="http://schemas.android.com/apk/res/android"
     android:orientation="vertical"
-    android:background="@color/colorSurface"
+    android:background="@color/colorBackground"
     android:fitsSystemWindows="true"
     android:layout_width="match_parent"
     android:layout_height="match_parent">
     <RelativeLayout
+        android:background="@color/colorSurface"
         android:paddingLeft="12dp"
         android:paddingRight="16dp"
         android:layout_width="match_parent"
@@ -43,9 +44,9 @@
         android:layout_weight="1">
         <LinearLayout
             android:orientation="vertical"
-            android:paddingLeft="24dp"
-            android:paddingTop="28dp"
-            android:paddingRight="24dp"
+            android:paddingLeft="18dp"
+            android:paddingTop="20dp"
+            android:paddingRight="18dp"
             android:paddingBottom="40dp"
             android:layout_width="match_parent"
             android:layout_height="wrap_content">
@@ -67,10 +68,26 @@
             <LinearLayout
                 android:gravity="center"
                 android:orientation="vertical"
+                android:background="@drawable/bg_card_premium"
+                android:padding="18dp"
                 android:layout_width="match_parent"
                 android:layout_height="wrap_content"
-                android:layout_marginTop="20dp"
+                android:layout_marginTop="16dp"
                 android:layout_marginBottom="16dp">
+                <TextView
+                    android:textSize="14sp"
+                    android:textStyle="bold"
+                    android:textColor="@color/colorPrimary"
+                    android:layout_width="match_parent"
+                    android:layout_height="wrap_content"
+                    android:text="@string/reg_c_sec1" />
+                <LinearLayout
+                    android:gravity="center"
+                    android:orientation="vertical"
+                    android:layout_width="match_parent"
+                    android:layout_height="wrap_content"
+                    android:layout_marginTop="14dp"
+                    android:layout_marginBottom="16dp">
                 <FrameLayout
                     android:id="@+id/profile_picker"
                     android:layout_width="84dp"
@@ -119,14 +136,14 @@
                 android:textColorHint="@color/textMuted"
                 android:id="@+id/full_name"
                 android:background="@drawable/bg_input"
-                android:paddingLeft="16dp"
-                android:paddingRight="16dp"
+                android:paddingLeft="14dp"
+                android:paddingRight="14dp"
                 android:layout_width="match_parent"
-                android:layout_height="52dp"
+                android:layout_height="46dp"
                 android:layout_marginTop="6dp"
                 android:hint="@string/form_hint_your_full_name"
                 android:drawablePadding="12dp"
-                android:inputType="text|textEmailAddress"
+                android:inputType="textPersonName|textCapWords"
                 android:drawableStart="@drawable/ic_person"
                 android:drawableTint="@color/textMuted" />
             <TextView
@@ -143,10 +160,10 @@
                 android:textColorHint="@color/textMuted"
                 android:id="@+id/email"
                 android:background="@drawable/bg_input"
-                android:paddingLeft="16dp"
-                android:paddingRight="16dp"
+                android:paddingLeft="14dp"
+                android:paddingRight="14dp"
                 android:layout_width="match_parent"
-                android:layout_height="52dp"
+                android:layout_height="46dp"
                 android:layout_marginTop="6dp"
                 android:hint="@string/form_hint_email_example"
                 android:drawablePadding="12dp"
@@ -167,23 +184,38 @@
                 android:textColorHint="@color/textMuted"
                 android:id="@+id/phone"
                 android:background="@drawable/bg_input"
-                android:paddingLeft="16dp"
-                android:paddingRight="16dp"
+                android:paddingLeft="14dp"
+                android:paddingRight="14dp"
                 android:layout_width="match_parent"
-                android:layout_height="52dp"
+                android:layout_height="46dp"
                 android:layout_marginTop="6dp"
                 android:hint="@string/form_hint_wa_example"
                 android:drawablePadding="12dp"
                 android:inputType="phone"
                 android:drawableStart="@drawable/ic_phone"
                 android:drawableTint="@color/textMuted" />
+            </LinearLayout>
+            <LinearLayout
+                android:orientation="vertical"
+                android:background="@drawable/bg_card_premium"
+                android:padding="18dp"
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:layout_marginTop="16dp">
+                <TextView
+                    android:textSize="14sp"
+                    android:textStyle="bold"
+                    android:textColor="@color/colorPrimary"
+                    android:layout_width="match_parent"
+                    android:layout_height="wrap_content"
+                    android:text="@string/reg_c_sec2" />
             <TextView
                 android:textSize="13sp"
                 android:textStyle="bold"
                 android:textColor="@color/textPrimary"
                 android:layout_width="match_parent"
                 android:layout_height="wrap_content"
-                android:layout_marginTop="16dp"
+                android:layout_marginTop="14dp"
                 android:text="@string/form_password_req" />
             <EditText
                 android:textSize="14sp"
@@ -191,10 +223,10 @@
                 android:textColorHint="@color/textMuted"
                 android:id="@+id/password"
                 android:background="@drawable/bg_input"
-                android:paddingLeft="16dp"
-                android:paddingRight="16dp"
+                android:paddingLeft="14dp"
+                android:paddingRight="14dp"
                 android:layout_width="match_parent"
-                android:layout_height="52dp"
+                android:layout_height="46dp"
                 android:layout_marginTop="6dp"
                 android:hint="@string/form_hint_min_6_chars"
                 android:drawablePadding="12dp"
@@ -215,10 +247,10 @@
                 android:textColorHint="@color/textMuted"
                 android:id="@+id/confirm_password"
                 android:background="@drawable/bg_input"
-                android:paddingLeft="16dp"
-                android:paddingRight="16dp"
+                android:paddingLeft="14dp"
+                android:paddingRight="14dp"
                 android:layout_width="match_parent"
-                android:layout_height="52dp"
+                android:layout_height="46dp"
                 android:layout_marginTop="6dp"
                 android:hint="@string/form_hint_repeat_pass"
                 android:drawablePadding="12dp"
@@ -251,14 +283,15 @@
                     android:layout_height="wrap_content"
                     android:text="@string/terms_link" />
             </LinearLayout>
+            </LinearLayout>
             <FrameLayout
                 android:id="@+id/btn_register"
                 android:background="@drawable/bg_btn"
                 android:focusable="true"
                 android:clickable="true"
                 android:layout_width="match_parent"
-                android:layout_height="50dp"
-                android:layout_marginTop="28dp">
+                android:layout_height="52dp"
+                android:layout_marginTop="24dp">
                 <TextView
                     android:textSize="15sp"
                     android:textStyle="bold"

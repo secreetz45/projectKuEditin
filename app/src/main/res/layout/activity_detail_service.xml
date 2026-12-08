@@ -37,13 +37,7 @@
                 android:textColor="@color/textPrimary"
                 android:layout_width="wrap_content"
                 android:layout_height="wrap_content"
-                android:text="Detail Jasa &amp; Paket" />
-            <TextView
-                android:textSize="11sp"
-                android:textColor="@color/textMuted"
-                android:layout_width="wrap_content"
-                android:layout_height="wrap_content"
-                android:text="Spesifikasi Layanan &amp; Penawaran" />
+                android:text="@string/svc_detail_title" />
         </LinearLayout>
     </LinearLayout>
     <ScrollView
@@ -137,7 +131,7 @@
                         android:layout_width="match_parent"
                         android:layout_height="wrap_content"
                         android:layout_marginTop="12dp"
-                        android:text="Kreator spesialis video profesional di KuEditin. Siap mewujudkan karya visual terbaik Anda."
+                        android:text="Editor video profesional."
                         android:lineSpacingExtra="2dp" />
                     <LinearLayout
                         android:gravity="center"
@@ -160,7 +154,7 @@
                             android:textColor="@color/colorPrimary"
                             android:layout_width="wrap_content"
                             android:layout_height="wrap_content"
-                            android:text="Konsultasi / Chat Editor"
+                            android:text="@string/svc_chat_editor"
                             android:layout_marginStart="8dp" />
                     </LinearLayout>
                 </LinearLayout>
@@ -178,14 +172,7 @@
                     android:textColor="@color/textPrimary"
                     android:layout_width="wrap_content"
                     android:layout_height="wrap_content"
-                    android:text="Pilihan Paket Layanan" />
-                <TextView
-                    android:textSize="12sp"
-                    android:textColor="@color/textMuted"
-                    android:layout_width="wrap_content"
-                    android:layout_height="wrap_content"
-                    android:layout_marginTop="2dp"
-                    android:text="Pilih paket sesuai kebutuhan durasi dan kompleksitas video Anda" />
+                    android:text="@string/svc_choose_pkg" />
                 <LinearLayout
                     android:orientation="vertical"
                     android:id="@+id/container_all_packages"
@@ -227,7 +214,7 @@
                             android:layout_width="wrap_content"
                             android:layout_height="wrap_content"
                             android:layout_marginTop="8dp"
-                            android:text="Paket Jasa Belum Ditambahkan" />
+                            android:text="@string/svc_no_pkg" />
                         <TextView
                             android:textSize="12sp"
                             android:textColor="@color/textMuted"
@@ -235,258 +222,33 @@
                             android:layout_width="wrap_content"
                             android:layout_height="wrap_content"
                             android:layout_marginTop="4dp"
-                            android:text="Editor sedang memperbarui paket layanannya. Hubungi editor via chat untuk penawaran kustom." />
+                            android:text="@string/svc_no_pkg_desc" />
                     </LinearLayout>
                 </com.google.android.material.card.MaterialCardView>
             </LinearLayout>
             <LinearLayout
-                android:orientation="vertical"
-                android:paddingLeft="18dp"
-                android:paddingRight="18dp"
+                android:gravity="center_vertical"
+                android:orientation="horizontal"
+                android:background="@drawable/bg_card_premium"
+                android:padding="14dp"
                 android:layout_width="match_parent"
                 android:layout_height="wrap_content"
-                android:layout_marginTop="22dp">
-                <TextView
-                    android:textSize="16sp"
-                    android:textStyle="bold"
-                    android:textColor="@color/textPrimary"
-                    android:layout_width="wrap_content"
-                    android:layout_height="wrap_content"
-                    android:text="Alur Transaksi &amp; Pengerjaan" />
+                android:layout_marginTop="16dp"
+                android:layout_marginStart="18dp"
+                android:layout_marginEnd="18dp">
+                <ImageView
+                    android:layout_width="18dp"
+                    android:layout_height="18dp"
+                    android:src="@drawable/ic_shield_guard"
+                    app:tint="@color/colorPrimary" />
                 <TextView
                     android:textSize="12sp"
-                    android:textColor="@color/textMuted"
+                    android:textStyle="bold"
+                    android:textColor="@color/textSecondary"
                     android:layout_width="wrap_content"
                     android:layout_height="wrap_content"
-                    android:layout_marginTop="2dp"
-                    android:text="Transparan, terpantau, dan diproteksi sistem Escrow KuEditin" />
-                <com.google.android.material.card.MaterialCardView
-                    android:layout_width="match_parent"
-                    android:layout_height="wrap_content"
-                    android:layout_marginTop="12dp"
-                    app:cardBackgroundColor="@color/cardSurface"
-                    app:cardCornerRadius="14dp"
-                    app:cardElevation="0dp"
-                    app:strokeColor="@color/borderLight"
-                    app:strokeWidth="1dp">
-                    <LinearLayout
-                        android:orientation="vertical"
-                        android:padding="16dp"
-                        android:layout_width="match_parent"
-                        android:layout_height="wrap_content">
-                        <LinearLayout
-                            android:gravity="top"
-                            android:orientation="horizontal"
-                            android:layout_width="match_parent"
-                            android:layout_height="wrap_content">
-                            <TextView
-                                android:textSize="12sp"
-                                android:textStyle="bold"
-                                android:textColor="@color/colorPrimary"
-                                android:gravity="center"
-                                android:background="@drawable/circle_blue_soft"
-                                android:layout_width="24dp"
-                                android:layout_height="24dp"
-                                android:text="1" />
-                            <LinearLayout
-                                android:orientation="vertical"
-                                android:layout_width="0dp"
-                                android:layout_height="wrap_content"
-                                android:layout_weight="1"
-                                android:layout_marginStart="12dp">
-                                <TextView
-                                    android:textSize="14sp"
-                                    android:textStyle="bold"
-                                    android:textColor="@color/textPrimary"
-                                    android:layout_width="wrap_content"
-                                    android:layout_height="wrap_content"
-                                    android:text="Kirim Formulir Brief" />
-                                <TextView
-                                    android:textSize="12sp"
-                                    android:textColor="@color/textMuted"
-                                    android:layout_width="wrap_content"
-                                    android:layout_height="wrap_content"
-                                    android:layout_marginTop="2dp"
-                                    android:text="Lampirkan arahan visual, resolusi, aspek rasio, dan link materi footage Anda." />
-                            </LinearLayout>
-                        </LinearLayout>
-                        <View
-                            android:background="@color/borderLight"
-                            android:layout_width="match_parent"
-                            android:layout_height="1dp"
-                            android:layout_marginTop="12dp"
-                            android:layout_marginBottom="12dp" />
-                        <LinearLayout
-                            android:gravity="top"
-                            android:orientation="horizontal"
-                            android:layout_width="match_parent"
-                            android:layout_height="wrap_content">
-                            <TextView
-                                android:textSize="12sp"
-                                android:textStyle="bold"
-                                android:textColor="@color/colorPrimary"
-                                android:gravity="center"
-                                android:background="@drawable/circle_blue_soft"
-                                android:layout_width="24dp"
-                                android:layout_height="24dp"
-                                android:text="2" />
-                            <LinearLayout
-                                android:orientation="vertical"
-                                android:layout_width="0dp"
-                                android:layout_height="wrap_content"
-                                android:layout_weight="1"
-                                android:layout_marginStart="12dp">
-                                <TextView
-                                    android:textSize="14sp"
-                                    android:textStyle="bold"
-                                    android:textColor="@color/textPrimary"
-                                    android:layout_width="wrap_content"
-                                    android:layout_height="wrap_content"
-                                    android:text="Dana Diamankan di Escrow" />
-                                <TextView
-                                    android:textSize="12sp"
-                                    android:textColor="@color/textMuted"
-                                    android:layout_width="wrap_content"
-                                    android:layout_height="wrap_content"
-                                    android:layout_marginTop="2dp"
-                                    android:text="Bayar dengan QRIS/Transfer. Uang ditahan aman di sistem dan belum diteruskan ke editor." />
-                            </LinearLayout>
-                        </LinearLayout>
-                        <View
-                            android:background="@color/borderLight"
-                            android:layout_width="match_parent"
-                            android:layout_height="1dp"
-                            android:layout_marginTop="12dp"
-                            android:layout_marginBottom="12dp" />
-                        <LinearLayout
-                            android:gravity="top"
-                            android:orientation="horizontal"
-                            android:layout_width="match_parent"
-                            android:layout_height="wrap_content">
-                            <TextView
-                                android:textSize="12sp"
-                                android:textStyle="bold"
-                                android:textColor="@color/colorPrimary"
-                                android:gravity="center"
-                                android:background="@drawable/circle_blue_soft"
-                                android:layout_width="24dp"
-                                android:layout_height="24dp"
-                                android:text="3" />
-                            <LinearLayout
-                                android:orientation="vertical"
-                                android:layout_width="0dp"
-                                android:layout_height="wrap_content"
-                                android:layout_weight="1"
-                                android:layout_marginStart="12dp">
-                                <TextView
-                                    android:textSize="14sp"
-                                    android:textStyle="bold"
-                                    android:textColor="@color/textPrimary"
-                                    android:layout_width="wrap_content"
-                                    android:layout_height="wrap_content"
-                                    android:text="Proses Produksi &amp; Revisi" />
-                                <TextView
-                                    android:textSize="12sp"
-                                    android:textColor="@color/textMuted"
-                                    android:layout_width="wrap_content"
-                                    android:layout_height="wrap_content"
-                                    android:layout_marginTop="2dp"
-                                    android:text="Pantau tahapan editing editor, review preview hasil, dan ajukan revisi jika diperlukan." />
-                            </LinearLayout>
-                        </LinearLayout>
-                        <View
-                            android:background="@color/borderLight"
-                            android:layout_width="match_parent"
-                            android:layout_height="1dp"
-                            android:layout_marginTop="12dp"
-                            android:layout_marginBottom="12dp" />
-                        <LinearLayout
-                            android:gravity="top"
-                            android:orientation="horizontal"
-                            android:layout_width="match_parent"
-                            android:layout_height="wrap_content">
-                            <TextView
-                                android:textSize="12sp"
-                                android:textStyle="bold"
-                                android:textColor="@color/colorPrimary"
-                                android:gravity="center"
-                                android:background="@drawable/circle_blue_soft"
-                                android:layout_width="24dp"
-                                android:layout_height="24dp"
-                                android:text="4" />
-                            <LinearLayout
-                                android:orientation="vertical"
-                                android:layout_width="0dp"
-                                android:layout_height="wrap_content"
-                                android:layout_weight="1"
-                                android:layout_marginStart="12dp">
-                                <TextView
-                                    android:textSize="14sp"
-                                    android:textStyle="bold"
-                                    android:textColor="@color/textPrimary"
-                                    android:layout_width="wrap_content"
-                                    android:layout_height="wrap_content"
-                                    android:text="Selesai &amp; Terima File Master" />
-                                <TextView
-                                    android:textSize="12sp"
-                                    android:textColor="@color/textMuted"
-                                    android:layout_width="wrap_content"
-                                    android:layout_height="wrap_content"
-                                    android:layout_marginTop="2dp"
-                                    android:text="Konfirmasi kepuasan hasil, unduh file video resolusi penuh, dan dana diteruskan ke editor." />
-                            </LinearLayout>
-                        </LinearLayout>
-                    </LinearLayout>
-                </com.google.android.material.card.MaterialCardView>
-            </LinearLayout>
-            <LinearLayout
-                android:paddingLeft="18dp"
-                android:paddingRight="18dp"
-                android:layout_width="match_parent"
-                android:layout_height="wrap_content"
-                android:layout_marginTop="16dp">
-                <com.google.android.material.card.MaterialCardView
-                    android:layout_width="match_parent"
-                    android:layout_height="wrap_content"
-                    app:cardBackgroundColor="@color/cardSurface"
-                    app:cardCornerRadius="14dp"
-                    app:cardElevation="0dp"
-                    app:strokeColor="@color/borderLight"
-                    app:strokeWidth="1dp">
-                    <LinearLayout
-                        android:gravity="center_vertical"
-                        android:orientation="horizontal"
-                        android:padding="16dp"
-                        android:layout_width="match_parent"
-                        android:layout_height="wrap_content">
-                        <ImageView
-                            android:layout_width="24dp"
-                            android:layout_height="24dp"
-                            android:src="@drawable/ic_shield_guard"
-                            app:tint="@color/colorPrimary" />
-                        <LinearLayout
-                            android:orientation="vertical"
-                            android:layout_width="0dp"
-                            android:layout_height="wrap_content"
-                            android:layout_weight="1"
-                            android:layout_marginStart="12dp">
-                            <TextView
-                                android:textSize="13sp"
-                                android:textStyle="bold"
-                                android:textColor="@color/textPrimary"
-                                android:layout_width="wrap_content"
-                                android:layout_height="wrap_content"
-                                android:text="Garansi Transaksi Terlindungi" />
-                            <TextView
-                                android:textSize="11sp"
-                                android:textColor="@color/textMuted"
-                                android:layout_width="wrap_content"
-                                android:layout_height="wrap_content"
-                                android:layout_marginTop="2dp"
-                                android:text="Dana ditahan aman sampai Anda menyetujui hasil pengerjaan video." />
-                        </LinearLayout>
-                    </LinearLayout>
-                </com.google.android.material.card.MaterialCardView>
+                    android:layout_marginStart="10dp"
+                    android:text="@string/svc_escrow_note" />
             </LinearLayout>
         </LinearLayout>
     </ScrollView>
@@ -511,7 +273,7 @@
                 android:id="@+id/txt_bottom_package_name"
                 android:layout_width="wrap_content"
                 android:layout_height="wrap_content"
-                android:text="Paket Dipilih" />
+                android:text="@string/svc_selected_pkg" />
             <TextView
                 android:textSize="18sp"
                 android:textStyle="bold"
@@ -543,7 +305,7 @@
                 android:clickable="true"
                 android:layout_width="wrap_content"
                 android:layout_height="match_parent"
-                android:text="Lanjut ke Brief" />
+                android:text="@string/svc_next_brief" />
         </com.google.android.material.card.MaterialCardView>
     </LinearLayout>
 </FrameLayout>

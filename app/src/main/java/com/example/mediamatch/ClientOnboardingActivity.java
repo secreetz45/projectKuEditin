@@ -28,12 +28,14 @@ public class ClientOnboardingActivity extends androidx.appcompat.app.AppCompatAc
     private final int TOTAL_STEPS = 4;
     private final Map<Integer, List<String>> answers = new HashMap<>();
     
-    private final String[][] questions = {
-        {"Pilih gaya visual karya yang Anda butuhkan", "Modern", "Minimalis", "Dinamis", "Klasik", "Sinematik"},
-        {"Pilih platform distribusi utama untuk konten Anda", "Instagram / TikTok", "YouTube", "Situs Web / Perusahaan", "Televisi / Iklan Komersial", "Dokumentasi Internal"},
-        {"Pilih kualifikasi editor yang Anda butuhkan", "Profesional Senior", "Editor Berpengalaman", "Talenta Kreator Baru", "Pengerjaan Cepat & Efisien"},
-        {"Pilih kategori layanan yang paling sering Anda butuhkan", "Video Editing", "Desain Grafis", "Identitas Visual & Logo", "Desain UI/UX", "Motion Graphics"}
-    };
+    private String[][] getQuestions() {
+        return new String[][]{
+                {getString(R.string.ob_q1), "Modern", "Minimalist", "Dynamic", "Classic", "Cinematic"},
+                {getString(R.string.ob_q2), "Instagram / TikTok", "YouTube", "Website / Company", "TV / Commercial", "Internal Docs"},
+                {getString(R.string.ob_q3), "Senior Pro", "Experienced Editor", "Rising Creator", "Fast Turnaround"},
+                {getString(R.string.ob_q4), getString(R.string.search_cat_video), "Graphic Design", "Logo & Branding", getString(R.string.search_cat_uiux), getString(R.string.search_cat_motion)}
+        };
+    }
 
     @Override
     protected void onCreate(Bundle b) {
@@ -55,10 +57,11 @@ public class ClientOnboardingActivity extends androidx.appcompat.app.AppCompatAc
     }
 
     private void loadStep() {
-        txtStep.setText("Langkah " + currentStep + " dari " + TOTAL_STEPS);
+        String[][] questions = getQuestions();
+        txtStep.setText(getString(R.string.ob_step_fmt, currentStep, TOTAL_STEPS));
         txtQuestion.setText(questions[currentStep-1][0]);
         btnPrev.setVisibility(currentStep == 1 ? View.INVISIBLE : View.VISIBLE);
-        btnNext.setText(currentStep == TOTAL_STEPS ? "MULAI SEKARANG" : "LANJUT");
+        btnNext.setText(currentStep == TOTAL_STEPS ? getString(R.string.ob_start_now) : getString(R.string.ob_next));
 
         // Update Progress Bar
         LinearLayout.LayoutParams lp = (LinearLayout.LayoutParams) progressBar.getLayoutParams();
@@ -111,7 +114,7 @@ public class ClientOnboardingActivity extends androidx.appcompat.app.AppCompatAc
         }
 
         if (selected.isEmpty()) {
-            Toast.makeText(this, "Pilih minimal satu minat", Toast.LENGTH_SHORT).show();
+            Toast.makeText(this, getString(R.string.ob_pick_one), Toast.LENGTH_SHORT).show();
             return;
         }
 

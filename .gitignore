@@ -16,3 +16,8 @@ __pycache__/
 node_modules/
 web-admin/node_modules/
 .firebase/
+/web-admin/
+/firebase.json
+/generate_scrum_team_image.py
+/README_FIREBASE_STATUS.txt
+/app/google-services.json

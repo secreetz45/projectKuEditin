@@ -29,7 +29,8 @@ public class AppNotificationUtil {
     private static ListenerRegistration clientReg;
     private static ListenerRegistration editorReg;
     private static ListenerRegistration supportReg;
-    private static String activeUid = "";
+    private static String activeKey = "";
+    private static boolean permRequestedThisSession = false;
 
     public static void start(Context context) {
         if (context == null || FirebaseAuth.getInstance().getCurrentUser() == null) return;
@@ -38,15 +39,17 @@ public class AppNotificationUtil {
         requestPermissionIfNeeded(context);
 
         String uid = FirebaseAuth.getInstance().getCurrentUser().getUid();
-        if (!uid.equals(activeUid)) {
+        boolean isEditor = NavUtil.isEditor(appCtx);
+        String key = uid + ":" + (isEditor ? "editor" : "client");
+        if (!key.equals(activeKey)) {
             stop();
-            activeUid = uid;
+            activeKey = key;
         }
 
         FirebaseFirestore db = FirebaseFirestore.getInstance();
         final SharedPreferences prefs = appCtx.getSharedPreferences(PREFS_NAME, Context.MODE_PRIVATE);
 
-        if (clientReg == null) {
+        if (!isEditor && clientReg == null) {
             final boolean[] initialLoad = {true};
             clientReg = db.collection("orders").whereEqualTo("clientId", uid)
                     .addSnapshotListener((snap, e) -> {
@@ -73,15 +76,16 @@ public class AppNotificationUtil {
                                     prefs.edit().putString(prefKey, status).apply();
                                     Intent intent = new Intent(appCtx, ClientOrderDetailActivity.class);
                                     intent.putExtra("orderId", id);
-                                    show(appCtx, "Status Pesanan Diperbarui",
-                                            "Proyek bersama " + editor + " kini berstatus: " + status, intent);
+                                    String locSt = LocaleUtil.localizeOrderStatus(appCtx, status);
+                                    show(appCtx, appCtx.getString(R.string.notif_push_status_updated),
+                                            appCtx.getString(R.string.notif_push_client_body, editor, locSt), intent);
                                 }
                             }
                         }
                     });
         }
 
-        if (editorReg == null) {
+        if (isEditor && editorReg == null) {
             final boolean[] initialLoad = {true};
             editorReg = db.collection("orders").whereEqualTo("editorId", uid)
                     .addSnapshotListener((snap, e) -> {
@@ -98,7 +102,7 @@ public class AppNotificationUtil {
                         }
                         for (DocumentChange dc : snap.getDocumentChanges()) {
                             String id = dc.getDocument().getId();
-                            String status = safe(dc.getDocument().getString("status"), "Pesanan diperbarui");
+                            String status = safe(dc.getDocument().getString("status"), "Order diperbarui");
                             String client = safe(dc.getDocument().getString("clientName"), "Klien");
                             String prefKey = "editor_order_" + id;
                             String prevStatus = prefs.getString(prefKey, null);
@@ -107,14 +111,15 @@ public class AppNotificationUtil {
                                 prefs.edit().putString(prefKey, status).apply();
                                 Intent intent = new Intent(appCtx, EditorOrderDetailActivity.class);
                                 intent.putExtra("orderId", id);
-                                show(appCtx, "Pesanan Baru Masuk",
-                                        client + " membuat pesanan baru untuk Anda.", intent);
+                                show(appCtx, appCtx.getString(R.string.notif_push_new_order),
+                                        appCtx.getString(R.string.notif_push_new_order_body, client), intent);
                             } else if (dc.getType() == DocumentChange.Type.MODIFIED && !status.equals(prevStatus)) {
                                 prefs.edit().putString(prefKey, status).apply();
                                 Intent intent = new Intent(appCtx, EditorOrderDetailActivity.class);
                                 intent.putExtra("orderId", id);
-                                show(appCtx, "Pembaruan Pesanan",
-                                        "Pesanan bersama " + client + " kini berstatus: " + status, intent);
+                                String locSt = LocaleUtil.localizeOrderStatus(appCtx, status);
+                                show(appCtx, appCtx.getString(R.string.notif_push_order_update),
+                                        appCtx.getString(R.string.notif_push_order_update_body, client, locSt), intent);
                             }
                         }
                     });
@@ -156,7 +161,7 @@ public class AppNotificationUtil {
         if (clientReg != null) { clientReg.remove(); clientReg = null; }
         if (editorReg != null) { editorReg.remove(); editorReg = null; }
         if (supportReg != null) { supportReg.remove(); supportReg = null; }
-        activeUid = "";
+        activeKey = "";
     }
 
     public static void show(Context context, String title, String message, Intent intent) {
@@ -210,8 +215,10 @@ public class AppNotificationUtil {
     }
 
     public static void requestPermissionIfNeeded(Context context) {
+        if (permRequestedThisSession) return;
         if (Build.VERSION.SDK_INT >= 33 && context instanceof Activity) {
             if (ActivityCompat.checkSelfPermission(context, Manifest.permission.POST_NOTIFICATIONS) != PackageManager.PERMISSION_GRANTED) {
+                permRequestedThisSession = true;
                 ActivityCompat.requestPermissions((Activity) context, new String[]{Manifest.permission.POST_NOTIFICATIONS}, 901);
             }
         }

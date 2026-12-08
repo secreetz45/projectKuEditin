@@ -47,10 +47,10 @@ public class ChangePasswordActivity extends androidx.appcompat.app.AppCompatActi
         }
 
         if (isGoogle) {
-            new android.app.AlertDialog.Builder(this)
-                    .setTitle("Login Akun Google")
-                    .setMessage("Akun Anda terhubung menggunakan Google Sign-In.\n\nKata sandi dikelola secara otomatis & aman langsung melalui Akun Google Anda, sehingga Anda tidak perlu membuat atau mengubah password di KuEditin.")
-                    .setPositiveButton("Mengerti", (d, w) -> finish())
+            new androidx.appcompat.app.AlertDialog.Builder(this)
+                    .setTitle(getString(R.string.cp_google_title))
+                    .setMessage(getString(R.string.cp_google_msg))
+                    .setPositiveButton(getString(R.string.rules_understand), (d, w) -> finish())
                     .setCancelable(false)
                     .show();
         }
@@ -64,7 +64,7 @@ public class ChangePasswordActivity extends androidx.appcompat.app.AppCompatActi
     private void changePassword() {
         FirebaseUser user = auth.getCurrentUser();
         if (user == null || user.getEmail() == null) {
-            Toast.makeText(this, "Akun tidak ditemukan", Toast.LENGTH_SHORT).show();
+            Toast.makeText(this, getString(R.string.cp_acct_not_found), Toast.LENGTH_SHORT).show();
             return;
         }
 
@@ -73,19 +73,19 @@ public class ChangePasswordActivity extends androidx.appcompat.app.AppCompatActi
         String confirm = edtConfirm.getText().toString().trim();
 
         if (oldPass.isEmpty()) {
-            edtOld.setError("Password lama wajib diisi");
+            edtOld.setError(getString(R.string.cp_old_req));
             return;
         }
         if (newPass.length() < 6) {
-            edtNew.setError("Password baru minimal 6 karakter");
+            edtNew.setError(getString(R.string.pass_min_6));
             return;
         }
         if (!newPass.equals(confirm)) {
-            edtConfirm.setError("Konfirmasi password tidak sama");
+            edtConfirm.setError(getString(R.string.pass_confirm_mismatch));
             return;
         }
         if (oldPass.equals(newPass)) {
-            edtNew.setError("Password baru tidak boleh sama dengan password lama");
+            edtNew.setError(getString(R.string.cp_same_pass));
             return;
         }
 

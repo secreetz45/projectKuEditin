@@ -51,13 +51,25 @@ public class OrderClientActivity extends androidx.appcompat.app.AppCompatActivit
         setupTabs();
         setFilter("aktif");
         if (searchOrder != null) {
+            final android.os.Handler searchHandler = new android.os.Handler(android.os.Looper.getMainLooper());
+            final Runnable filterTask = this::filterOrders;
             searchOrder.addTextChangedListener(new TextWatcher() {
                 @Override public void beforeTextChanged(CharSequence s, int start, int count, int after) {}
-                @Override public void onTextChanged(CharSequence s, int start, int before, int count) { filterOrders(); }
+                @Override public void onTextChanged(CharSequence s, int start, int before, int count) {
+                    searchHandler.removeCallbacks(filterTask);
+                    searchHandler.postDelayed(filterTask, 140);
+                }
                 @Override public void afterTextChanged(Editable s) {}
             });
         }
         loadOrders();
+    }
+
+    @Override
+    protected void onResume() {
+        super.onResume();
+        if (LocaleUtil.syncLocaleOnResume(this)) return;
+        if (!orders.isEmpty()) loadOrders();
     }
 
     private void setupTabs() {
@@ -86,21 +98,31 @@ public class OrderClientActivity extends androidx.appcompat.app.AppCompatActivit
     }
 
     private void loadOrders() {
-        if (auth.getCurrentUser() == null) { showMessage("Silakan login untuk melihat order"); return; }
+        if (auth.getCurrentUser() == null) { showMessage(getString(R.string.orders_login_required)); return; }
         String uid = auth.getCurrentUser().getUid();
-        showMessage(getString(R.string.loading_orders));
+        if (orders.isEmpty()) showMessage(getString(R.string.loading_orders));
         db.collection("orders")
                 .whereEqualTo("clientId", uid)
                 .get()
                 .addOnSuccessListener(qs -> {
-                    if (isFinishing()) return;
+                    if (isFinishing() || isDestroyed()) return;
                     orders.clear();
                     for (DocumentSnapshot doc : qs.getDocuments()) {
                         orders.add(OrderItem.fromFirestore(doc));
                     }
                     filterOrders();
                 })
-                .addOnFailureListener(e -> showMessage("Gagal memuat: " + e.getMessage()));
+                .addOnFailureListener(e -> {
+                    if (!isFinishing() && !isDestroyed() && orders.isEmpty()) {
+                        showMessage(getString(R.string.common_load_failed, e.getMessage()));
+                    }
+                });
+    }
+
+    private String localizedFilterLabel() {
+        if ("selesai".equals(filter)) return getString(R.string.orders_tab_done);
+        if ("batal".equals(filter)) return getString(R.string.orders_tab_cancelled);
+        return getString(R.string.orders_tab_active);
     }
 
     private void filterOrders() {
@@ -109,14 +131,18 @@ public class OrderClientActivity extends androidx.appcompat.app.AppCompatActivit
         String keyword = searchOrder != null ? searchOrder.getText().toString().trim().toLowerCase() : "";
         int shown = 0;
         for (OrderItem order : orders) {
-            boolean tab = filter.equals("aktif") ? !order.status.toLowerCase().contains("selesai") && !order.status.toLowerCase().contains("batal")
-                    : filter.equals("selesai") ? order.status.toLowerCase().contains("selesai")
-                    : order.status.toLowerCase().contains("batal");
+            String lowSt = order.status.toLowerCase();
+            boolean isDoneOrder = lowSt.contains("selesai") || lowSt.contains("done") || lowSt.contains("completed");
+            boolean isCancelOrder = lowSt.contains("batal") || lowSt.contains("cancel");
+            boolean tab = filter.equals("aktif") ? !isDoneOrder && !isCancelOrder
+                    : filter.equals("selesai") ? isDoneOrder
+                    : isCancelOrder;
             boolean match = keyword.isEmpty() || order.editorName.toLowerCase().contains(keyword) || order.service.toLowerCase().contains(keyword) || order.status.toLowerCase().contains(keyword);
             if (tab && match) { orderContainer.addView(orderCard(order)); shown++; }
         }
+        String filterLabel = localizedFilterLabel();
         if (orders.isEmpty()) { orderSummary.setText(getString(R.string.empty_orders_client_title)); orderContainer.addView(messageView(getString(R.string.empty_orders_client_desc))); }
-        else { orderSummary.setText(shown + " order " + filter); if (shown == 0) orderContainer.addView(messageView("Tidak ada order " + filter)); }
+        else { orderSummary.setText(getString(R.string.orders_count_summary, shown, filterLabel)); if (shown == 0) orderContainer.addView(messageView(getString(R.string.orders_empty_filter, filterLabel))); }
     }
 
     private View orderCard(OrderItem item) {
@@ -261,8 +287,8 @@ public class OrderClientActivity extends androidx.appcompat.app.AppCompatActivit
             Object created = doc.get("createdAt");
             if (created instanceof com.google.firebase.Timestamp) {
                 Date d = ((com.google.firebase.Timestamp) created).toDate();
-                o.createdText = new SimpleDateFormat("dd MMM yyyy, HH:mm", new Locale("id", "ID")).format(d);
-            } else o.createdText = "baru saja";
+                o.createdText = new SimpleDateFormat("dd MMM yyyy, HH:mm", Locale.getDefault()).format(d);
+            } else o.createdText = "";
             return o;
         }
         static String safe(String v, String f) { return v == null || v.trim().isEmpty() ? f : v; }

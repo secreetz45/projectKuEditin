@@ -8,15 +8,15 @@ import android.app.Activity;
 import android.content.Context;
 import android.content.Intent;
 import android.content.res.ColorStateList;
-import android.content.res.Configuration;
 import android.graphics.Color;
 import android.view.HapticFeedbackConstants;
 import android.view.View;
 import android.view.ViewGroup;
 import android.view.ViewTreeObserver;
-import android.view.animation.DecelerateInterpolator;
 import android.view.animation.PathInterpolator;
 import android.widget.TextView;
+
+import androidx.core.content.ContextCompat;
 
 public class NavUtil {
     private static final int ACTIVE_COLOR = Color.WHITE;
@@ -61,9 +61,7 @@ public class NavUtil {
                 (TextView) navProfile
         };
         int sourceIndex = activity.getIntent().getIntExtra("nav_source_index", -1);
-        boolean isNight = (activity.getResources().getConfiguration().uiMode
-                & Configuration.UI_MODE_NIGHT_MASK) == Configuration.UI_MODE_NIGHT_YES;
-        int inactiveColor = Color.parseColor(isNight ? "#B59CA7" : "#755D66");
+        int inactiveColor = ContextCompat.getColor(activity, R.color.textMuted);
 
         if (pillContainer.getParent() instanceof View) {
             ((View) pillContainer.getParent()).bringToFront();
@@ -79,22 +77,29 @@ public class NavUtil {
                 TextView targetView = navs[activeIndex];
                 int itemWidth = targetView.getWidth();
                 if (itemWidth <= 0) {
-                    itemWidth = (int) (pillContainer.getWidth() / 4f);
+                    int innerWidth = pillContainer.getWidth() - pillContainer.getPaddingLeft() - pillContainer.getPaddingRight();
+                    itemWidth = (int) (innerWidth / 4f);
                 }
                 if (itemWidth <= 0) return true;
 
-                int targetWidth = (int) (itemWidth * 0.85f);
-                float targetX = targetView.getLeft() + (itemWidth / 2f) - (targetWidth / 2f);
+                int targetWidth = Math.max(1, itemWidth - (int) (4 * density));
+                float targetX = targetView.getLeft() + ((itemWidth - targetWidth) / 2f);
 
                 ViewGroup.LayoutParams lp = indicator.getLayoutParams();
                 lp.width = targetWidth;
                 indicator.setLayoutParams(lp);
                 indicator.animate().cancel();
-                indicator.setLayerType(View.LAYER_TYPE_HARDWARE, null);
 
-                if (sourceIndex != -1 && sourceIndex != activeIndex && sourceIndex < navs.length) {
+                for (int i = 0; i < navs.length; i++) {
+                    if (i != activeIndex && (sourceIndex == -1 || i != sourceIndex)) {
+                        setInactiveStyle(navs[i], inactiveColor);
+                    }
+                }
+
+                if (sourceIndex >= 0 && sourceIndex != activeIndex && sourceIndex < navs.length) {
                     TextView sourceView = navs[sourceIndex];
-                    float startX = sourceView.getLeft() + (sourceView.getWidth() / 2f) - (targetWidth / 2f);
+                    int srcWidth = sourceView.getWidth() > 0 ? sourceView.getWidth() : itemWidth;
+                    float startX = sourceView.getLeft() + ((srcWidth - targetWidth) / 2f);
 
                     indicator.setTranslationX(startX);
                     indicator.setVisibility(View.VISIBLE);
@@ -102,50 +107,35 @@ public class NavUtil {
                     indicator.setScaleX(1.0f);
                     indicator.setScaleY(1.0f);
 
-                    setActiveStyle(targetView, density);
-                    if (sourceView != targetView) {
-                        setInactiveStyle(sourceView, inactiveColor);
-                    }
+                    setActiveStyle(sourceView, density);
+                    setInactiveStyle(targetView, inactiveColor);
 
+                    ArgbEvaluator evaluator = new ArgbEvaluator();
                     ValueAnimator anim = ValueAnimator.ofFloat(0f, 1f);
-                    anim.setDuration(200);
+                    anim.setDuration(210);
                     anim.setInterpolator(new PathInterpolator(0.22f, 1f, 0.36f, 1f));
                     anim.addUpdateListener(animation -> {
                         float fraction = animation.getAnimatedFraction();
-                        float currentX = startX + ((targetX - startX) * fraction);
-                        indicator.setTranslationX(currentX);
+                        indicator.setTranslationX(startX + ((targetX - startX) * fraction));
+                        interpolateTab(sourceView, 1.0f - fraction, inactiveColor, evaluator, density);
+                        interpolateTab(targetView, fraction, inactiveColor, evaluator, density);
                     });
                     anim.addListener(new AnimatorListenerAdapter() {
                         @Override
                         public void onAnimationEnd(Animator animation) {
                             indicator.setTranslationX(targetX);
-                            indicator.setScaleX(1.0f);
-                            indicator.setScaleY(1.0f);
-                            indicator.setLayerType(View.LAYER_TYPE_NONE, null);
+                            setActiveStyle(targetView, density);
+                            setInactiveStyle(sourceView, inactiveColor);
                         }
                     });
                     anim.start();
                 } else {
                     indicator.setTranslationX(targetX);
                     indicator.setVisibility(View.VISIBLE);
-                    indicator.setAlpha(0f);
-                    indicator.setScaleX(0.92f);
-                    indicator.setScaleY(0.92f);
-                    indicator.animate()
-                            .alpha(1.0f)
-                            .scaleX(1.0f)
-                            .scaleY(1.0f)
-                            .setDuration(180)
-                            .setInterpolator(new DecelerateInterpolator())
-                            .withEndAction(() -> indicator.setLayerType(View.LAYER_TYPE_NONE, null))
-                            .start();
+                    indicator.setAlpha(1.0f);
+                    indicator.setScaleX(1.0f);
+                    indicator.setScaleY(1.0f);
                     setActiveStyle(targetView, density);
-                }
-
-                for (int i = 0; i < navs.length; i++) {
-                    if (i != activeIndex && (sourceIndex == -1 || i != sourceIndex)) {
-                        setInactiveStyle(navs[i], inactiveColor);
-                    }
                 }
                 return true;
             }
@@ -163,9 +153,8 @@ public class NavUtil {
         int color = (Integer) evaluator.evaluate(p, inactiveColor, ACTIVE_COLOR);
         tv.setTextColor(color);
         tv.setCompoundDrawableTintList(ColorStateList.valueOf(color));
-        float alpha = 0.72f + (0.28f * p);
-        tv.setAlpha(alpha);
-        float scale = 1.0f + (0.05f * p);
+        tv.setAlpha(0.84f + (0.16f * p));
+        float scale = 1.0f + (0.02f * p);
         tv.setScaleX(scale);
         tv.setScaleY(scale);
         tv.setTranslationY(0f);
@@ -176,15 +165,15 @@ public class NavUtil {
         tv.setTextColor(ACTIVE_COLOR);
         tv.setAlpha(1.0f);
         tv.setCompoundDrawableTintList(ColorStateList.valueOf(ACTIVE_COLOR));
-        tv.setScaleX(1.05f);
-        tv.setScaleY(1.05f);
+        tv.setScaleX(1.02f);
+        tv.setScaleY(1.02f);
         tv.setTranslationY(0f);
     }
 
     private static void setInactiveStyle(TextView tv, int inactiveColor) {
         if (tv == null) return;
         tv.setTextColor(inactiveColor);
-        tv.setAlpha(0.72f);
+        tv.setAlpha(0.84f);
         tv.setCompoundDrawableTintList(ColorStateList.valueOf(inactiveColor));
         tv.setScaleX(1.0f);
         tv.setScaleY(1.0f);
@@ -197,8 +186,8 @@ public class NavUtil {
             View tab = activity.findViewById(getNavId(target));
             if (tab != null) {
                 tab.performHapticFeedback(HapticFeedbackConstants.CONTEXT_CLICK);
-                tab.animate().scaleX(0.92f).scaleY(0.92f).setDuration(70)
-                        .withEndAction(() -> tab.animate().scaleX(1.06f).scaleY(1.06f).setDuration(100).start())
+                tab.animate().scaleX(0.95f).scaleY(0.95f).setDuration(70)
+                        .withEndAction(() -> tab.animate().scaleX(1.02f).scaleY(1.02f).setDuration(100).start())
                         .start();
             }
             return;
@@ -206,7 +195,6 @@ public class NavUtil {
         View tab = activity.findViewById(getNavId(target));
         if (tab != null) {
             tab.performHapticFeedback(HapticFeedbackConstants.CONTEXT_CLICK);
-            tab.animate().scaleX(0.9f).scaleY(0.9f).setDuration(60).start();
         }
 
         boolean isEditorMode = isEditor(activity);
@@ -217,10 +205,11 @@ public class NavUtil {
         else targetClass = ProfileActivity.class;
 
         Intent intent = new Intent(activity, targetClass);
+        intent.addFlags(Intent.FLAG_ACTIVITY_NO_ANIMATION);
         intent.putExtra("nav_source_index", current);
         activity.startActivity(intent);
         activity.finish();
-        activity.overridePendingTransition(R.anim.no_anim, R.anim.no_anim);
+        activity.overridePendingTransition(0, 0);
     }
 
     private static int getNavId(int index) {

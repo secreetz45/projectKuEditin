@@ -47,6 +47,21 @@ public class LocaleUtil {
         AppCompatDelegate.setApplicationLocales(LocaleListCompat.forLanguageTags(normalized));
     }
 
+    /** Ensures an already-created Activity matches the saved locale when returning via back stack. */
+    public static boolean syncLocaleOnResume(android.app.Activity activity) {
+        if (activity == null || activity.isFinishing()) return false;
+        String desired = getLanguage(activity);
+        java.util.Locale current = activity.getResources().getConfiguration().getLocales().get(0);
+        String currentLang = current != null ? current.getLanguage() : LANG_ID;
+        if ("in".equalsIgnoreCase(currentLang)) currentLang = LANG_ID;
+        if (!desired.equalsIgnoreCase(currentLang)) {
+            applySavedLocale(activity);
+            activity.recreate();
+            return true;
+        }
+        return false;
+    }
+
     public static String getLanguageDisplayName(Context context) {
         String lang = getLanguage(context);
         if (LANG_EN.equals(lang)) return "English";

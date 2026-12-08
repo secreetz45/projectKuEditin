@@ -1,11 +1,12 @@
 <?xml version="1.0" encoding="utf-8"?>
 <LinearLayout xmlns:app="http://schemas.android.com/apk/res-auto" xmlns:android="http://schemas.android.com/apk/res/android"
     android:orientation="vertical"
-    android:background="@color/colorSurface"
+    android:background="@color/colorBackground"
     android:fitsSystemWindows="true"
     android:layout_width="match_parent"
     android:layout_height="match_parent">
     <RelativeLayout
+        android:background="@color/colorSurface"
         android:paddingLeft="12dp"
         android:paddingRight="16dp"
         android:layout_width="match_parent"
@@ -56,12 +57,100 @@
         android:layout_weight="1">
         <LinearLayout
             android:orientation="vertical"
-            android:paddingLeft="24dp"
-            android:paddingTop="20dp"
-            android:paddingRight="24dp"
+            android:paddingLeft="18dp"
+            android:paddingTop="18dp"
+            android:paddingRight="18dp"
             android:paddingBottom="36dp"
             android:layout_width="match_parent"
             android:layout_height="wrap_content">
+            <LinearLayout
+                android:gravity="center_vertical"
+                android:orientation="horizontal"
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:layout_marginBottom="14dp">
+                <LinearLayout
+                    android:id="@+id/step_pill_1"
+                    android:gravity="center"
+                    android:orientation="horizontal"
+                    android:background="@drawable/bg_step_active"
+                    android:paddingLeft="10dp"
+                    android:paddingTop="6dp"
+                    android:paddingRight="10dp"
+                    android:paddingBottom="6dp"
+                    android:layout_width="0dp"
+                    android:layout_height="wrap_content"
+                    android:layout_weight="1">
+                    <TextView
+                        android:id="@+id/step_pill_1_txt"
+                        android:textSize="11sp"
+                        android:textStyle="bold"
+                        android:textColor="@color/white"
+                        android:maxLines="1"
+                        android:ellipsize="end"
+                        android:layout_width="wrap_content"
+                        android:layout_height="wrap_content"
+                        android:text="@string/reg_e_s1" />
+                </LinearLayout>
+                <View
+                    android:background="@color/borderLight"
+                    android:layout_width="8dp"
+                    android:layout_height="1.5dp"
+                    android:layout_marginStart="4dp"
+                    android:layout_marginEnd="4dp" />
+                <LinearLayout
+                    android:id="@+id/step_pill_2"
+                    android:gravity="center"
+                    android:orientation="horizontal"
+                    android:background="@drawable/bg_step_todo"
+                    android:paddingLeft="10dp"
+                    android:paddingTop="6dp"
+                    android:paddingRight="10dp"
+                    android:paddingBottom="6dp"
+                    android:layout_width="0dp"
+                    android:layout_height="wrap_content"
+                    android:layout_weight="1">
+                    <TextView
+                        android:id="@+id/step_pill_2_txt"
+                        android:textSize="11sp"
+                        android:textStyle="bold"
+                        android:textColor="@color/textMuted"
+                        android:maxLines="1"
+                        android:ellipsize="end"
+                        android:layout_width="wrap_content"
+                        android:layout_height="wrap_content"
+                        android:text="@string/reg_e_s2" />
+                </LinearLayout>
+                <View
+                    android:background="@color/borderLight"
+                    android:layout_width="8dp"
+                    android:layout_height="1.5dp"
+                    android:layout_marginStart="4dp"
+                    android:layout_marginEnd="4dp" />
+                <LinearLayout
+                    android:id="@+id/step_pill_3"
+                    android:gravity="center"
+                    android:orientation="horizontal"
+                    android:background="@drawable/bg_step_todo"
+                    android:paddingLeft="10dp"
+                    android:paddingTop="6dp"
+                    android:paddingRight="10dp"
+                    android:paddingBottom="6dp"
+                    android:layout_width="0dp"
+                    android:layout_height="wrap_content"
+                    android:layout_weight="1">
+                    <TextView
+                        android:id="@+id/step_pill_3_txt"
+                        android:textSize="11sp"
+                        android:textStyle="bold"
+                        android:textColor="@color/textMuted"
+                        android:maxLines="1"
+                        android:ellipsize="end"
+                        android:layout_width="wrap_content"
+                        android:layout_height="wrap_content"
+                        android:text="@string/reg_e_s3" />
+                </LinearLayout>
+            </LinearLayout>
             <TextView
                 android:textSize="12sp"
                 android:textStyle="bold"
@@ -73,10 +162,12 @@
             <LinearLayout
                 android:orientation="vertical"
                 android:id="@+id/step_1_container"
+                android:background="@drawable/bg_card_premium"
+                android:padding="18dp"
                 android:visibility="visible"
                 android:layout_width="match_parent"
                 android:layout_height="wrap_content"
-                android:layout_marginTop="16dp">
+                android:layout_marginTop="12dp">
                 <TextView
                     android:textSize="20sp"
                     android:textStyle="bold"
@@ -84,13 +175,6 @@
                     android:layout_width="match_parent"
                     android:layout_height="wrap_content"
                     android:text="@string/form_personal_info" />
-                <TextView
-                    android:textSize="13sp"
-                    android:textColor="@color/textSecondary"
-                    android:layout_width="match_parent"
-                    android:layout_height="wrap_content"
-                    android:layout_marginTop="4dp"
-                    android:text="@string/form_personal_info_sub" />
                 <LinearLayout
                     android:gravity="center"
                     android:orientation="vertical"
@@ -146,14 +230,14 @@
                     android:textColorHint="@color/textMuted"
                     android:id="@+id/edt_name"
                     android:background="@drawable/bg_input"
-                    android:paddingLeft="16dp"
-                    android:paddingRight="16dp"
+                    android:paddingLeft="14dp"
+                    android:paddingRight="14dp"
                     android:layout_width="match_parent"
-                    android:layout_height="52dp"
+                    android:layout_height="46dp"
                     android:layout_marginTop="6dp"
                     android:hint="@string/form_hint_your_full_name"
                     android:drawablePadding="12dp"
-                    android:inputType="text|textEmailAddress"
+                    android:inputType="textPersonName|textCapWords"
                     android:drawableStart="@drawable/ic_person"
                     android:drawableTint="@color/textMuted" />
                 <TextView
@@ -170,10 +254,10 @@
                     android:textColorHint="@color/textMuted"
                     android:id="@+id/edt_email"
                     android:background="@drawable/bg_input"
-                    android:paddingLeft="16dp"
-                    android:paddingRight="16dp"
+                    android:paddingLeft="14dp"
+                    android:paddingRight="14dp"
                     android:layout_width="match_parent"
-                    android:layout_height="52dp"
+                    android:layout_height="46dp"
                     android:layout_marginTop="6dp"
                     android:hint="@string/form_hint_email_example"
                     android:drawablePadding="12dp"
@@ -194,10 +278,10 @@
                     android:textColorHint="@color/textMuted"
                     android:id="@+id/edt_phone"
                     android:background="@drawable/bg_input"
-                    android:paddingLeft="16dp"
-                    android:paddingRight="16dp"
+                    android:paddingLeft="14dp"
+                    android:paddingRight="14dp"
                     android:layout_width="match_parent"
-                    android:layout_height="52dp"
+                    android:layout_height="46dp"
                     android:layout_marginTop="6dp"
                     android:hint="@string/form_hint_wa_example"
                     android:drawablePadding="12dp"
@@ -218,10 +302,10 @@
                     android:textColorHint="@color/textMuted"
                     android:id="@+id/edt_pass"
                     android:background="@drawable/bg_input"
-                    android:paddingLeft="16dp"
-                    android:paddingRight="16dp"
+                    android:paddingLeft="14dp"
+                    android:paddingRight="14dp"
                     android:layout_width="match_parent"
-                    android:layout_height="52dp"
+                    android:layout_height="46dp"
                     android:layout_marginTop="6dp"
                     android:hint="@string/form_hint_min_6_chars"
                     android:drawablePadding="12dp"
@@ -242,10 +326,10 @@
                     android:textColorHint="@color/textMuted"
                     android:id="@+id/edt_pass_confirm"
                     android:background="@drawable/bg_input"
-                    android:paddingLeft="16dp"
-                    android:paddingRight="16dp"
+                    android:paddingLeft="14dp"
+                    android:paddingRight="14dp"
                     android:layout_width="match_parent"
-                    android:layout_height="52dp"
+                    android:layout_height="46dp"
                     android:layout_marginTop="6dp"
                     android:hint="@string/form_hint_repeat_pass"
                     android:drawablePadding="12dp"
@@ -256,10 +340,12 @@
             <LinearLayout
                 android:orientation="vertical"
                 android:id="@+id/step_2_container"
+                android:background="@drawable/bg_card_premium"
+                android:padding="18dp"
                 android:visibility="gone"
                 android:layout_width="match_parent"
                 android:layout_height="wrap_content"
-                android:layout_marginTop="16dp">
+                android:layout_marginTop="12dp">
                 <TextView
                     android:textSize="20sp"
                     android:textStyle="bold"
@@ -267,13 +353,6 @@
                     android:layout_width="match_parent"
                     android:layout_height="wrap_content"
                     android:text="@string/form_skills_portfolio" />
-                <TextView
-                    android:textSize="13sp"
-                    android:textColor="@color/textSecondary"
-                    android:layout_width="match_parent"
-                    android:layout_height="wrap_content"
-                    android:layout_marginTop="4dp"
-                    android:text="@string/form_skills_portfolio_sub" />
                 <TextView
                     android:textSize="13sp"
                     android:textStyle="bold"
@@ -337,10 +416,10 @@
                     android:textColorHint="@color/textMuted"
                     android:id="@+id/edt_portfolio"
                     android:background="@drawable/bg_input"
-                    android:paddingLeft="16dp"
-                    android:paddingRight="16dp"
+                    android:paddingLeft="14dp"
+                    android:paddingRight="14dp"
                     android:layout_width="match_parent"
-                    android:layout_height="52dp"
+                    android:layout_height="46dp"
                     android:layout_marginTop="6dp"
                     android:hint="https://drive.google.com/..."
                     android:drawablePadding="12dp"
@@ -361,10 +440,10 @@
                     android:textColorHint="@color/textMuted"
                     android:id="@+id/edt_exp_years"
                     android:background="@drawable/bg_input"
-                    android:paddingLeft="16dp"
-                    android:paddingRight="16dp"
+                    android:paddingLeft="14dp"
+                    android:paddingRight="14dp"
                     android:layout_width="match_parent"
-                    android:layout_height="52dp"
+                    android:layout_height="46dp"
                     android:layout_marginTop="6dp"
                     android:hint="@string/form_hint_exp"
                     android:inputType="text" />
@@ -372,10 +451,12 @@
             <LinearLayout
                 android:orientation="vertical"
                 android:id="@+id/step_3_container"
+                android:background="@drawable/bg_card_premium"
+                android:padding="18dp"
                 android:visibility="gone"
                 android:layout_width="match_parent"
                 android:layout_height="wrap_content"
-                android:layout_marginTop="16dp">
+                android:layout_marginTop="12dp">
                 <TextView
                     android:textSize="20sp"
                     android:textStyle="bold"
@@ -383,13 +464,6 @@
                     android:layout_width="match_parent"
                     android:layout_height="wrap_content"
                     android:text="@string/form_pro_profile" />
-                <TextView
-                    android:textSize="13sp"
-                    android:textColor="@color/textSecondary"
-                    android:layout_width="match_parent"
-                    android:layout_height="wrap_content"
-                    android:layout_marginTop="4dp"
-                    android:text="@string/form_pro_profile_sub" />
                 <TextView
                     android:textSize="13sp"
                     android:textStyle="bold"
@@ -404,10 +478,10 @@
                     android:textColorHint="@color/textMuted"
                     android:id="@+id/edt_editor_type"
                     android:background="@drawable/bg_input"
-                    android:paddingLeft="16dp"
-                    android:paddingRight="16dp"
+                    android:paddingLeft="14dp"
+                    android:paddingRight="14dp"
                     android:layout_width="match_parent"
-                    android:layout_height="52dp"
+                    android:layout_height="46dp"
                     android:layout_marginTop="6dp"
                     android:hint="@string/form_hint_tagline"
                     android:inputType="text" />
@@ -425,7 +499,7 @@
                     android:textColorHint="@color/textMuted"
                     android:gravity="start|top"
                     android:id="@+id/edt_goals"
-                    android:background="@drawable/bg_input"
+                    android:background="@drawable/bg_textarea"
                     android:padding="14dp"
                     android:layout_width="match_parent"
                     android:layout_height="110dp"
@@ -458,18 +532,18 @@
                 android:layout_marginTop="32dp">
                 <FrameLayout
                     android:id="@+id/btn_prev_container"
-                    android:background="@drawable/bg_input"
+                    android:background="@drawable/bg_btn_outline"
                     android:focusable="true"
                     android:visibility="invisible"
                     android:clickable="true"
                     android:layout_width="0dp"
-                    android:layout_height="50dp"
+                    android:layout_height="52dp"
                     android:layout_weight="1"
                     android:layout_marginEnd="8dp">
                     <TextView
                         android:textSize="14sp"
                         android:textStyle="bold"
-                        android:textColor="@color/textPrimary"
+                        android:textColor="@color/colorPrimary"
                         android:gravity="center"
                         android:id="@+id/btn_prev"
                         android:background="?attr/selectableItemBackground"
@@ -485,7 +559,7 @@
                     android:focusable="true"
                     android:clickable="true"
                     android:layout_width="0dp"
-                    android:layout_height="50dp"
+                    android:layout_height="52dp"
                     android:layout_weight="1.6"
                     android:layout_marginStart="8dp">
                     <TextView

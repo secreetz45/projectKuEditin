@@ -57,7 +57,7 @@ public class SuccessRegisterActivity extends androidx.appcompat.app.AppCompatAct
         badge.addView(checkIcon, tickP);
 
         TextView title = new TextView(this);
-        title.setText("Pendaftaran Akun Berhasil");
+        title.setText(getString(R.string.succ_reg_title));
         title.setTextSize(22);
         title.setTypeface(null, android.graphics.Typeface.BOLD);
         title.setTextColor(ContextCompat.getColor(this, R.color.textPrimary));
@@ -67,7 +67,7 @@ public class SuccessRegisterActivity extends androidx.appcompat.app.AppCompatAct
         inner.addView(title, tp);
 
         TextView sub = new TextView(this);
-        sub.setText("Akun Anda telah berhasil dibuat.\nSilakan masuk untuk melanjutkan ke dashboard KuEditin.");
+        sub.setText(getString(R.string.succ_reg_sub));
         sub.setTextSize(14);
         sub.setTextColor(ContextCompat.getColor(this, R.color.textSecondary));
         sub.setGravity(Gravity.CENTER);
@@ -77,7 +77,7 @@ public class SuccessRegisterActivity extends androidx.appcompat.app.AppCompatAct
         inner.addView(sub, sp);
 
         TextView btn = new TextView(this);
-        btn.setText("Lanjut ke Halaman Masuk");
+        btn.setText(getString(R.string.succ_reg_btn));
         btn.setTextSize(15);
         btn.setTypeface(null, android.graphics.Typeface.BOLD);
         btn.setTextColor(Color.WHITE);

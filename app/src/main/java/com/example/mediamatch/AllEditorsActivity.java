@@ -56,7 +56,7 @@ public class AllEditorsActivity extends androidx.appcompat.app.AppCompatActivity
                 int nextCols = currentCols == 1 ? 2 : 1;
                 getSharedPreferences("app_settings", MODE_PRIVATE).edit().putInt("feed_grid_mode", nextCols).apply();
                 updateLayoutModeIcon();
-                Toast.makeText(this, nextCols == 1 ? "Mode 1 Kolom (List) Aktif" : "Mode 2 Kolom (Grid) Aktif", Toast.LENGTH_SHORT).show();
+                Toast.makeText(this, nextCols == 1 ? getString(R.string.common_view_list_on) : getString(R.string.common_view_grid_on), Toast.LENGTH_SHORT).show();
                 filterEditors();
             });
         }
@@ -68,11 +68,16 @@ public class AllEditorsActivity extends androidx.appcompat.app.AppCompatActivity
         setupFilter(R.id.filter_foto, "Foto");
         setupFilter(R.id.filter_motion, "Motion");
 
+        final android.os.Handler searchHandler = new android.os.Handler(android.os.Looper.getMainLooper());
+        final Runnable filterTask = () -> {
+            currentPage = 1;
+            filterEditors();
+        };
         searchEditor.addTextChangedListener(new TextWatcher() {
             @Override public void beforeTextChanged(CharSequence s, int start, int count, int after) {}
             @Override public void onTextChanged(CharSequence s, int start, int before, int count) {
-                currentPage = 1;
-                filterEditors();
+                searchHandler.removeCallbacks(filterTask);
+                searchHandler.postDelayed(filterTask, 140);
             }
             @Override public void afterTextChanged(Editable s) {}
         });
@@ -85,6 +90,18 @@ public class AllEditorsActivity extends androidx.appcompat.app.AppCompatActivity
     protected void onStart() {
         super.onStart();
         PresenceUtil.online();
+        if (editorListener == null) {
+            loadEditorsFromFirebase();
+        }
+    }
+
+    @Override
+    protected void onStop() {
+        super.onStop();
+        if (editorListener != null) {
+            editorListener.remove();
+            editorListener = null;
+        }
     }
 
     @Override
@@ -94,22 +111,28 @@ public class AllEditorsActivity extends androidx.appcompat.app.AppCompatActivity
     }
 
     private void loadEditorsFromFirebase() {
-        editorContainer.removeAllViews();
-        editorContainer.addView(createMessageState("Memuat editor..."));
+        if (editors.isEmpty()) {
+            editorContainer.removeAllViews();
+            editorContainer.addView(createMessageState("Memuat editor..."));
+        }
 
         if (editorListener != null) editorListener.remove();
         editorListener = db.collection("user")
                 .whereEqualTo("role", "editor")
                 .addSnapshotListener((queryDocumentSnapshots, e) -> {
+                    if (isFinishing() || isDestroyed()) return;
                     if (e != null) {
-                        editorContainer.removeAllViews();
-                        editorContainer.addView(createMessageState("Gagal memuat editor: " + e.getMessage()));
+                        if (editors.isEmpty()) {
+                            editorContainer.removeAllViews();
+                            editorContainer.addView(createMessageState("Gagal memuat editor: " + e.getMessage()));
+                        }
                         return;
                     }
 
                     if (queryDocumentSnapshots != null) {
                         editors.clear();
                         for (DocumentSnapshot doc : queryDocumentSnapshots.getDocuments()) {
+                            if (HomeClientActivity.EditorItem.isHiddenFromCatalog(doc)) continue;
                             editors.add(EditorItem.fromFirestore(doc));
                         }
                         filterEditors();
@@ -174,9 +197,9 @@ public class AllEditorsActivity extends androidx.appcompat.app.AppCompatActivity
 
         if (filtered.isEmpty()) {
             if (editors.isEmpty()) {
-                editorContainer.addView(createMessageState("Belum ada editor terdaftar"));
+                editorContainer.addView(createMessageState(getString(R.string.common_no_editors)));
             } else {
-                editorContainer.addView(createMessageState("Editor tidak ditemukan"));
+                editorContainer.addView(createMessageState(getString(R.string.common_editors_not_found)));
             }
             return;
         }
@@ -235,7 +258,7 @@ public class AllEditorsActivity extends androidx.appcompat.app.AppCompatActivity
         // Pagination "Muat Lebih Banyak" Button
         if (totalItems > maxItemsToShow) {
             TextView btnLoadMore = new TextView(this);
-            btnLoadMore.setText("Muat Lebih Banyak Editor (" + (totalItems - maxItemsToShow) + " lainnya)");
+            btnLoadMore.setText(getString(R.string.common_load_more_cnt, totalItems - maxItemsToShow));
             btnLoadMore.setTextColor(getResources().getColor(R.color.colorPrimary));
             btnLoadMore.setTextSize(13);
             btnLoadMore.setTypeface(null, android.graphics.Typeface.BOLD);
@@ -261,8 +284,8 @@ public class AllEditorsActivity extends androidx.appcompat.app.AppCompatActivity
     private View createEditorGridCard(EditorItem item) {
         MaterialCardView card = new MaterialCardView(this);
         card.setCardBackgroundColor(getResources().getColor(R.color.cardSurface));
-        card.setRadius(dp(18));
-        card.setCardElevation(dp(3));
+        card.setRadius(dp(12));
+        card.setCardElevation(0);
         card.setStrokeColor(getResources().getColor(R.color.borderLight));
         card.setStrokeWidth(dp(1));
         card.setClickable(true);
@@ -311,7 +334,7 @@ public class AllEditorsActivity extends androidx.appcompat.app.AppCompatActivity
         // Rating Badge (Top Right of Image)
         boolean hasRating = !("0.0".equals(item.rating) || "0".equals(item.rating));
         TextView ratingBadge = new TextView(this);
-        ratingBadge.setText(hasRating ? item.rating : "Baru");
+        ratingBadge.setText(hasRating ? item.rating : "5.0");
         ratingBadge.setTextSize(11);
         ratingBadge.setTypeface(null, android.graphics.Typeface.BOLD);
         ratingBadge.setTextColor(Color.WHITE);
@@ -418,7 +441,7 @@ public class AllEditorsActivity extends androidx.appcompat.app.AppCompatActivity
     private View createMessageState(String message) {
         TextView empty = new TextView(this);
         empty.setText(message);
-        empty.setTextColor(Color.parseColor("#64748B"));
+        empty.setTextColor(getResources().getColor(R.color.textMuted));
         empty.setTextSize(15);
         empty.setGravity(Gravity.CENTER);
         empty.setPadding(dp(16), dp(22), dp(16), dp(22));

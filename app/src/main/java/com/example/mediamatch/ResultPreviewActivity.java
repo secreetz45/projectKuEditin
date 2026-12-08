@@ -79,7 +79,7 @@ public class ResultPreviewActivity extends androidx.appcompat.app.AppCompatActiv
         titleBar.addView(btnBack, new LinearLayout.LayoutParams(dp(36), dp(36)));
 
         TextView backTitle = new TextView(this);
-        backTitle.setText("Pratinjau Hasil Proyek");
+        backTitle.setText(getString(R.string.preview_title));
         backTitle.setTextSize(18);
         backTitle.setTypeface(null, android.graphics.Typeface.BOLD);
         backTitle.setTextColor(ContextCompat.getColor(this, R.color.textPrimary));
@@ -112,7 +112,7 @@ public class ResultPreviewActivity extends androidx.appcompat.app.AppCompatActiv
         previewInner.addView(lockIcon, new LinearLayout.LayoutParams(dp(44), dp(44)));
 
         TextView lockTitle = new TextView(this);
-        lockTitle.setText("Akses Berkas Terkunci");
+        lockTitle.setText(getString(R.string.preview_locked_title));
         lockTitle.setTextSize(16);
         lockTitle.setTypeface(null, android.graphics.Typeface.BOLD);
         lockTitle.setTextColor(ContextCompat.getColor(this, R.color.textPrimary));
@@ -121,7 +121,7 @@ public class ResultPreviewActivity extends androidx.appcompat.app.AppCompatActiv
         previewInner.addView(lockTitle);
 
         TextView lockSub = new TextView(this);
-        lockSub.setText("Selesaikan verifikasi pembayaran untuk membuka dan mengunduh berkas master hasil pekerjaan");
+        lockSub.setText(getString(R.string.preview_locked_sub));
         lockSub.setTextSize(13);
         lockSub.setTextColor(ContextCompat.getColor(this, R.color.textSecondary));
         lockSub.setGravity(Gravity.CENTER);
@@ -137,7 +137,7 @@ public class ResultPreviewActivity extends androidx.appcompat.app.AppCompatActiv
         payCard.addView(payBox);
 
         TextView title = new TextView(this);
-        title.setText("Total Nominal Pelunasan");
+        title.setText(getString(R.string.preview_pay_total));
         title.setTextSize(13);
         title.setTextColor(ContextCompat.getColor(this, R.color.textMuted));
         payBox.addView(title);
@@ -151,7 +151,7 @@ public class ResultPreviewActivity extends androidx.appcompat.app.AppCompatActiv
         payBox.addView(total);
 
         TextView note = new TextView(this);
-        note.setText("Pindai QR kode berikut melalui aplikasi m-Banking atau E-Wallet untuk menyelesaikan transaksi.");
+        note.setText(getString(R.string.preview_qr_note));
         note.setTextSize(12);
         note.setTextColor(ContextCompat.getColor(this, R.color.textSecondary));
         note.setLineSpacing(dp(2), 1.15f);
@@ -166,12 +166,12 @@ public class ResultPreviewActivity extends androidx.appcompat.app.AppCompatActiv
         qp.setMargins(0, dp(16), 0, dp(8));
         payBox.addView(qr, qp);
 
-        TextView paid = button("Saya Sudah Melakukan Pembayaran", true);
+        TextView paid = button(getString(R.string.preview_btn_paid), true);
         paid.setOnClickListener(v -> markPaid());
         root.addView(paid, margin(0, 0, 0, 10));
 
         TextView cancel = new TextView(this);
-        cancel.setText("Kembali ke Halaman Sebelumnya");
+        cancel.setText(getString(R.string.preview_btn_back));
         cancel.setTextSize(14);
         cancel.setTextColor(ContextCompat.getColor(this, R.color.textMuted));
         cancel.setGravity(Gravity.CENTER);
@@ -194,7 +194,7 @@ public class ResultPreviewActivity extends androidx.appcompat.app.AppCompatActiv
         statusBox.addView(checkIcon, new LinearLayout.LayoutParams(dp(28), dp(28)));
 
         TextView success = new TextView(this);
-        success.setText("Pembayaran Terverifikasi (Lunas)\nBerkas master proyek siap dibuka dan diunduh.");
+        success.setText(getString(R.string.preview_unlocked_msg));
         success.setTextSize(13);
         success.setTextColor(ContextCompat.getColor(this, R.color.textPrimary));
         success.setLineSpacing(dp(2), 1.15f);
@@ -272,18 +272,18 @@ public class ResultPreviewActivity extends androidx.appcompat.app.AppCompatActiv
             root.addView(fileCard, margin(4, 0, 0, 16));
         }
 
-        TextView download = button("Unduh Berkas ke Perangkat", true);
+        TextView download = button(getString(R.string.preview_btn_download), true);
         download.setOnClickListener(v -> downloadOrOpen());
         root.addView(download, margin(0, 0, 0, 12));
 
-        TextView open = button("Buka Berkas", false);
+        TextView open = button(getString(R.string.preview_btn_open), false);
         open.setOnClickListener(v -> FileBase64Util.openFile(this, resultUrl, resultBase64, resultName, resultMime));
         root.addView(open);
     }
 
     private void markPaid() {
         if (orderId.isEmpty()) {
-            Toast.makeText(this, "Data pesanan tidak ditemukan", Toast.LENGTH_SHORT).show();
+            Toast.makeText(this, getString(R.string.ed_ord_not_found), Toast.LENGTH_SHORT).show();
             return;
         }
         Map<String, Object> m = new HashMap<>();
@@ -292,40 +292,21 @@ public class ResultPreviewActivity extends androidx.appcompat.app.AppCompatActiv
         m.put("resultPaymentAt", FieldValue.serverTimestamp());
         m.put("paymentStatus", "LUNAS");
         db.collection("orders").document(orderId).update(m).addOnSuccessListener(v -> {
-            Toast.makeText(this, "Pembayaran berhasil diverifikasi", Toast.LENGTH_SHORT).show();
+            Toast.makeText(this, getString(R.string.preview_paid_ok), Toast.LENGTH_SHORT).show();
             resultPaid = true;
             root.removeAllViews();
             render();
-        }).addOnFailureListener(e -> Toast.makeText(this, "Gagal memperbarui status pembayaran: " + e.getMessage(), Toast.LENGTH_LONG).show());
+        }).addOnFailureListener(e -> Toast.makeText(this, getString(R.string.common_update_failed, e.getMessage()), Toast.LENGTH_LONG).show());
     }
 
     private void loadImage(ImageView img) {
-        if (!resultBase64.isEmpty()) {
-            try {
-                byte[] bytes = android.util.Base64.decode(resultBase64, android.util.Base64.DEFAULT);
-                Bitmap bmp = BitmapFactory.decodeByteArray(bytes, 0, bytes.length);
-                img.setImageBitmap(bmp);
-            } catch (Exception e) {
-                img.setImageResource(android.R.drawable.ic_menu_report_image);
-            }
-            return;
-        }
-        if (resultUrl.isEmpty()) {
+        String source = !resultBase64.isEmpty() ? resultBase64 : resultUrl;
+        if (source == null || source.trim().isEmpty()) {
             img.setImageResource(android.R.drawable.ic_menu_report_image);
             return;
         }
-        ExecutorService ex = Executors.newSingleThreadExecutor();
-        ex.execute(() -> {
-            try {
-                HttpURLConnection c = (HttpURLConnection) new URL(resultUrl).openConnection();
-                c.connect();
-                InputStream is = c.getInputStream();
-                Bitmap bmp = BitmapFactory.decodeStream(is);
-                runOnUiThread(() -> img.setImageBitmap(bmp));
-            } catch (Exception e) {
-                runOnUiThread(() -> img.setImageResource(android.R.drawable.ic_menu_report_image));
-            }
-        });
+        img.setImageResource(android.R.drawable.ic_menu_gallery);
+        ImageLoader.loadFull(img, source);
     }
 
     private void downloadOrOpen() {
@@ -341,7 +322,7 @@ public class ResultPreviewActivity extends androidx.appcompat.app.AppCompatActiv
             req.setDestinationInExternalPublicDir(Environment.DIRECTORY_DOWNLOADS, resultName);
             DownloadManager dm = (DownloadManager) getSystemService(Context.DOWNLOAD_SERVICE);
             if (dm != null) dm.enqueue(req);
-            Toast.makeText(this, "Berkas sedang diunduh ke folder Download", Toast.LENGTH_LONG).show();
+            Toast.makeText(this, getString(R.string.preview_downloading), Toast.LENGTH_LONG).show();
         } catch (Exception e) {
             Toast.makeText(this, "Membuka berkas...", Toast.LENGTH_SHORT).show();
             FileBase64Util.openFile(this, resultUrl, resultBase64, resultName, resultMime);

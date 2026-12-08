@@ -15,7 +15,7 @@
     <item
         android:icon="@drawable/ic_nav_chat"
         android:id="@+id/nav_chat_editor"
-        android:title="Pesan" />
+        android:title="@string/nav_chat" />
     <item
         android:icon="@drawable/ic_nav_profile"
         android:id="@+id/nav_profile_editor"

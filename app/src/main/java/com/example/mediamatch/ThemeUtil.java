@@ -8,6 +8,7 @@ public class ThemeUtil {
 
     public static void initTheme(Context context) {
         if (context == null) return;
+        LocaleUtil.applySavedLocale(context);
         SharedPreferences pref = context.getSharedPreferences("app_settings", Context.MODE_PRIVATE);
         String theme = pref.getString("theme_mode", "light");
 

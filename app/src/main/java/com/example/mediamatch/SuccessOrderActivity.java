@@ -55,25 +55,25 @@ public class SuccessOrderActivity extends androidx.appcompat.app.AppCompatActivi
         } else {
             finalOrderId = "#ORD-" + (int)(100000 + Math.random() * 899999);
         }
-        String dateStr = new SimpleDateFormat("dd MMM yyyy, HH:mm", new Locale("id", "ID")).format(new Date());
+        String dateStr = new SimpleDateFormat("dd MMM yyyy, HH:mm", Locale.getDefault()).format(new Date());
 
         if (txtOrderId != null) txtOrderId.setText(finalOrderId);
         if (txtDate != null) txtDate.setText(dateStr);
-        if (txtTitle != null) txtTitle.setText(safe(judul, "Proyek Editing"));
+        if (txtTitle != null) txtTitle.setText(safe(judul, "Creative Project"));
         if (txtEditor != null) txtEditor.setText(safe(editorName, "Editor Pro"));
-        if (txtPackage != null) txtPackage.setText(safe(packageName, "Paket Jasa"));
+        if (txtPackage != null) txtPackage.setText(safe(packageName, getString(R.string.form_video_pkg_default)));
         if (txtTotalPrice != null) txtTotalPrice.setText(rupiah(price));
 
         boolean isReceiptOnly = getIntent().getBooleanExtra("isReceiptOnly", false);
         if (isReceiptOnly && txtHeadline != null) {
-            txtHeadline.setText("Bukti Transaksi Resmi");
+            txtHeadline.setText(getString(R.string.succ_receipt_only_title));
         }
 
         View btnViewOrder = findViewById(R.id.btn_view_order);
         if (btnViewOrder != null) {
             if (isReceiptOnly) {
                 if (btnViewOrder instanceof TextView) {
-                    ((TextView) btnViewOrder).setText("Tutup Bukti Transaksi");
+                    ((TextView) btnViewOrder).setText(getString(R.string.succ_receipt_close));
                 }
                 btnViewOrder.setOnClickListener(v -> finish());
             } else {

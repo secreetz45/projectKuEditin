@@ -1,6 +1,6 @@
 package com.example.mediamatch;
 
-import android.app.AlertDialog;
+import androidx.appcompat.app.AlertDialog;
 import android.app.Dialog;
 import android.graphics.Color;
 import android.graphics.Typeface;
@@ -113,6 +113,7 @@ public class MainActivity extends AppCompatActivity {
     @Override
     protected void onResume() {
         super.onResume();
+        if (LocaleUtil.syncLocaleOnResume(this)) return;
         if (isNavigatingToRegister) {
             isNavigatingToRegister = false;
         }
@@ -167,24 +168,24 @@ public class MainActivity extends AppCompatActivity {
         logo.animate()
                 .alpha(1f)
                 .translationY(0)
-                .setDuration(900)
-                .setStartDelay(200)
+                .setDuration(360)
+                .setStartDelay(40)
                 .setInterpolator(new DecelerateInterpolator(1.5f))
                 .start();
 
         card.animate()
                 .alpha(1f)
                 .translationY(0)
-                .setDuration(1000)
-                .setStartDelay(450)
+                .setDuration(420)
+                .setStartDelay(100)
                 .setInterpolator(new DecelerateInterpolator(1.2f))
                 .start();
 
         footer.animate()
                 .alpha(1f)
                 .translationY(0)
-                .setDuration(800)
-                .setStartDelay(800)
+                .setDuration(360)
+                .setStartDelay(180)
                 .setInterpolator(new DecelerateInterpolator())
                 .start();
     }
@@ -300,8 +301,12 @@ public class MainActivity extends AppCompatActivity {
                         .getResult(ApiException.class);
                 firebaseAuthWithGoogle(account);
             } catch (ApiException e) {
-                android.util.Log.e("GoogleSignIn", "Google sign in failed, statusCode=" + e.getStatusCode(), e);
-                Toast.makeText(this, "Login Google gagal: code " + e.getStatusCode() + " (" + e.getMessage() + ")", Toast.LENGTH_LONG).show();
+                if (e.getStatusCode() == 12501) {
+                    Toast.makeText(this, "Login Google dibatalkan", Toast.LENGTH_SHORT).show();
+                } else {
+                    android.util.Log.e("GoogleSignIn", "Google sign in failed, statusCode=" + e.getStatusCode(), e);
+                    Toast.makeText(this, "Login Google gagal: code " + e.getStatusCode(), Toast.LENGTH_LONG).show();
+                }
             } catch (Exception e) {
                 android.util.Log.e("GoogleSignIn", "Unexpected sign in failure", e);
                 Toast.makeText(this, "Login Google gagal: " + e.getMessage(), Toast.LENGTH_SHORT).show();
@@ -539,12 +544,34 @@ public class MainActivity extends AppCompatActivity {
                     } else if ("editor".equalsIgnoreCase(role)) {
                         String status = snapshot.getString("status");
                         String s = status == null ? "" : status.toLowerCase().trim();
-                        boolean isApproved = snapshot.getBoolean("isApproved") != null && snapshot.getBoolean("isApproved");
-                        if (snapshot.getBoolean("isVerified") != null && snapshot.getBoolean("isVerified")) isApproved = true;
+                        boolean isApproved = Boolean.TRUE.equals(snapshot.getBoolean("isApproved"))
+                                || Boolean.TRUE.equals(snapshot.getBoolean("isVerified"));
 
-                        boolean isPending = ("pending_hrd".equals(s) || "pending".equals(s) || "menunggu".equals(s)) && !isApproved;
+                        boolean isRejected = "rejected".equals(s) || "ditolak".equals(s)
+                                || (Boolean.FALSE.equals(snapshot.getBoolean("isApproved"))
+                                && !"pending_hrd".equals(s)
+                                && !"pending".equals(s)
+                                && !"menunggu".equals(s)
+                                && !"waiting_approval".equals(s)
+                                && !"approved".equals(s));
 
-                        if (isPending) {
+                        boolean isPending = ("pending_hrd".equals(s)
+                                || "pending".equals(s)
+                                || "menunggu".equals(s)
+                                || "waiting_approval".equals(s)) && !isApproved;
+
+                        if (isRejected) {
+                            String emailStr = snapshot.getString("email");
+                            if (emailStr == null || emailStr.trim().isEmpty()) {
+                                emailStr = auth.getCurrentUser() != null ? auth.getCurrentUser().getEmail() : "";
+                            }
+                            String rejectedReason = snapshot.getString("rejectedReason");
+                            if (rejectedReason == null || rejectedReason.trim().isEmpty()) {
+                                rejectedReason = warningNote;
+                            }
+                            showAccountBlockedDialog("rejected", rejectedReason, emailStr, null, null);
+                            return;
+                        } else if (isPending) {
                             startActivity(new Intent(this, WaitingApprovalActivity.class));
                         } else {
                             Intent intent = new Intent(this, EditorHomeActivity.class);
@@ -568,21 +595,26 @@ public class MainActivity extends AppCompatActivity {
         String badgeColorHex;
         String baseMessage;
         String durationText = "";
-        if ("disabled".equalsIgnoreCase(accountStatus) || "nonaktif".equalsIgnoreCase(accountStatus)) {
-            title = "Akun Dinonaktifkan";
-            badgeText = "NONAKTIF";
-            badgeColorHex = "#64748B";
-            baseMessage = "Akun Anda telah dinonaktifkan oleh Admin KuEditin.";
-        } else if ("suspended".equalsIgnoreCase(accountStatus)) {
-            title = "Akun Ditangguhkan (Suspend)";
-            badgeText = "SUSPEND";
-            badgeColorHex = "#D97706";
-            baseMessage = "Akun Anda sedang ditangguhkan sementara oleh Admin KuEditin.";
-        } else {
-            title = "Akun Diblokir (Ban)";
-            badgeText = "BANNED";
+        if ("rejected".equalsIgnoreCase(accountStatus) || "ditolak".equalsIgnoreCase(accountStatus)) {
+            title = getString(R.string.account_rejected_title);
+            badgeText = getString(R.string.account_rejected_badge);
             badgeColorHex = "#DC2626";
-            baseMessage = "Akun Anda telah diblokir oleh Admin KuEditin.";
+            baseMessage = getString(R.string.account_rejected_desc);
+        } else if ("disabled".equalsIgnoreCase(accountStatus) || "nonaktif".equalsIgnoreCase(accountStatus)) {
+            title = getString(R.string.account_disabled_title);
+            badgeText = getString(R.string.account_disabled_badge);
+            badgeColorHex = "#64748B";
+            baseMessage = getString(R.string.account_disabled_desc);
+        } else if ("suspended".equalsIgnoreCase(accountStatus)) {
+            title = getString(R.string.account_suspended_title);
+            badgeText = getString(R.string.account_suspended_badge);
+            badgeColorHex = "#D97706";
+            baseMessage = getString(R.string.account_suspended_desc);
+        } else {
+            title = getString(R.string.account_banned_title);
+            badgeText = getString(R.string.account_banned_badge);
+            badgeColorHex = "#DC2626";
+            baseMessage = getString(R.string.account_banned_desc);
             if (banUntilTs != null) {
                 java.text.SimpleDateFormat fmt = new java.text.SimpleDateFormat("dd MMM yyyy, HH:mm", new java.util.Locale("id", "ID"));
                 durationText = "Masa Ban: " + (banDurationLabel != null && !banDurationLabel.isEmpty() ? banDurationLabel + " • " : "")
@@ -643,7 +675,7 @@ public class MainActivity extends AppCompatActivity {
         reasonBox.setLayoutParams(rbLp);
 
         TextView reasonLbl = new TextView(this);
-        reasonLbl.setText("ALASAN DARI ADMIN");
+        reasonLbl.setText(getString(R.string.account_admin_reason_label));
         reasonLbl.setTextSize(10.5f);
         reasonLbl.setTypeface(null, Typeface.BOLD);
         reasonLbl.setTextColor(getResources().getColor(R.color.colorPrimary));
@@ -652,7 +684,7 @@ public class MainActivity extends AppCompatActivity {
         TextView reasonVal = new TextView(this);
         reasonVal.setText(warningNote != null && !warningNote.trim().isEmpty()
                 ? warningNote.trim()
-                : "Pelanggaran ketentuan layanan KuEditin.");
+                : getString(R.string.account_default_reason));
         reasonVal.setTextSize(13.5f);
         reasonVal.setTextColor(getResources().getColor(R.color.textPrimary));
         reasonVal.setPadding(0, dp(4), 0, 0);
@@ -660,7 +692,7 @@ public class MainActivity extends AppCompatActivity {
         card.addView(reasonBox);
 
         TextView tvHint = new TextView(this);
-        tvHint.setText("Jika ingin mengajukan banding atau bertanya, hubungi Asisten KuEditin. Balasan resmi akan dikirim oleh kueditinsupport.");
+        tvHint.setText(getString(R.string.account_blocked_hint));
         tvHint.setTextSize(12);
         tvHint.setTextColor(getResources().getColor(R.color.textMuted));
         tvHint.setPadding(0, dp(14), 0, 0);
@@ -669,7 +701,7 @@ public class MainActivity extends AppCompatActivity {
         new AlertDialog.Builder(this)
                 .setView(card)
                 .setCancelable(false)
-                .setPositiveButton("Hubungi Bantuan", (d, w) -> {
+                .setPositiveButton(R.string.account_contact_support, (d, w) -> {
                     Intent helpIntent = new Intent(this, HelpCenterActivity.class);
                     if (email != null && !email.trim().isEmpty()) {
                         helpIntent.putExtra(HelpCenterActivity.EXTRA_PREFILL_EMAIL, email.trim());
@@ -681,7 +713,7 @@ public class MainActivity extends AppCompatActivity {
                     startActivity(helpIntent);
                     TransitionUtil.slideRight(this);
                 })
-                .setNegativeButton("Tutup", null)
+                .setNegativeButton(R.string.common_close, null)
                 .show();
     }
 

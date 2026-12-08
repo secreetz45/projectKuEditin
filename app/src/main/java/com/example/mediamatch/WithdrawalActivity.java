@@ -30,6 +30,8 @@ public class WithdrawalActivity extends AppCompatActivity {
     private EditText edAmount, edAccount;
 
     private String selectedMethod = "DANA";
+    private long availableBalance = 0;
+    private boolean isSubmitting = false;
 
     @Override
     protected void onCreate(Bundle b) {
@@ -73,15 +75,15 @@ public class WithdrawalActivity extends AppCompatActivity {
     }
 
     private void setupChips() {
-        if (chipDana != null) chipDana.setOnClickListener(v -> selectMethod("DANA", "Nomor HP DANA *"));
-        if (chipGopay != null) chipGopay.setOnClickListener(v -> selectMethod("GoPay", "Nomor HP GoPay *"));
-        if (chipOvo != null) chipOvo.setOnClickListener(v -> selectMethod("OVO", "Nomor HP OVO *"));
-        if (chipShopeepay != null) chipShopeepay.setOnClickListener(v -> selectMethod("ShopeePay", "Nomor HP ShopeePay *"));
+        if (chipDana != null) chipDana.setOnClickListener(v -> selectMethod("DANA", getString(R.string.wd_phone_fmt, "DANA")));
+        if (chipGopay != null) chipGopay.setOnClickListener(v -> selectMethod("GoPay", getString(R.string.wd_phone_fmt, "GoPay")));
+        if (chipOvo != null) chipOvo.setOnClickListener(v -> selectMethod("OVO", getString(R.string.wd_phone_fmt, "OVO")));
+        if (chipShopeepay != null) chipShopeepay.setOnClickListener(v -> selectMethod("ShopeePay", getString(R.string.wd_phone_fmt, "ShopeePay")));
 
-        if (chipBca != null) chipBca.setOnClickListener(v -> selectMethod("Bank BCA", "Nomor Rekening BCA *"));
-        if (chipMandiri != null) chipMandiri.setOnClickListener(v -> selectMethod("Bank Mandiri", "Nomor Rekening Mandiri *"));
-        if (chipBri != null) chipBri.setOnClickListener(v -> selectMethod("Bank BRI", "Nomor Rekening BRI *"));
-        if (chipBni != null) chipBni.setOnClickListener(v -> selectMethod("Bank BNI", "Nomor Rekening BNI *"));
+        if (chipBca != null) chipBca.setOnClickListener(v -> selectMethod("Bank BCA", getString(R.string.wd_acct_fmt, "BCA")));
+        if (chipMandiri != null) chipMandiri.setOnClickListener(v -> selectMethod("Bank Mandiri", getString(R.string.wd_acct_fmt, "Mandiri")));
+        if (chipBri != null) chipBri.setOnClickListener(v -> selectMethod("Bank BRI", getString(R.string.wd_acct_fmt, "BRI")));
+        if (chipBni != null) chipBni.setOnClickListener(v -> selectMethod("Bank BNI", getString(R.string.wd_acct_fmt, "BNI")));
     }
 
     private void selectMethod(String method, String labelText) {
@@ -114,10 +116,11 @@ public class WithdrawalActivity extends AppCompatActivity {
         String uid = auth.getCurrentUser().getUid();
 
         db.collection("user").document(uid).get().addOnSuccessListener(doc -> {
-            if (isFinishing() || doc == null || !doc.exists()) return;
+            if (isFinishing() || isDestroyed() || doc == null || !doc.exists()) return;
             Long balanceVal = doc.getLong("saldo");
             if (balanceVal == null) balanceVal = doc.getLong("balance");
             long bal = balanceVal == null ? 0 : balanceVal;
+            availableBalance = bal;
 
             if (txtBalance != null) {
                 txtBalance.setText(rupiah(bal));
@@ -126,8 +129,9 @@ public class WithdrawalActivity extends AppCompatActivity {
     }
 
     private void submit() {
+        if (isSubmitting) return;
         if (auth.getCurrentUser() == null) {
-            Toast.makeText(this, "Silakan login terlebih dahulu", Toast.LENGTH_SHORT).show();
+            Toast.makeText(this, getString(R.string.common_login_required), Toast.LENGTH_SHORT).show();
             return;
         }
 
@@ -135,33 +139,56 @@ public class WithdrawalActivity extends AppCompatActivity {
         String account = edAccount != null ? edAccount.getText().toString().trim() : "";
 
         if (amount.isEmpty()) {
-            if (edAmount != null) edAmount.setError("Nominal penarikan wajib diisi");
-            Toast.makeText(this, "Masukkan nominal penarikan", Toast.LENGTH_SHORT).show();
+            if (edAmount != null) edAmount.setError(getString(R.string.wd_amount_req));
+            Toast.makeText(this, getString(R.string.wd_amount_req), Toast.LENGTH_SHORT).show();
+            return;
+        }
+
+        long reqAmount = 0;
+        try {
+            reqAmount = Long.parseLong(amount.replaceAll("[^0-9]", ""));
+        } catch (Exception ignored) {}
+        if (reqAmount <= 0) {
+            if (edAmount != null) edAmount.setError(getString(R.string.wd_amount_gt0));
+            return;
+        }
+        if (availableBalance > 0 && reqAmount > availableBalance) {
+            if (edAmount != null) edAmount.setError(getString(R.string.wd_balance_insufficient, rupiah(availableBalance)));
             return;
         }
 
         if (account.isEmpty()) {
-            if (edAccount != null) edAccount.setError("Nomor tujuan wajib diisi");
-            Toast.makeText(this, "Masukkan nomor HP E-Wallet atau rekening bank tujuan", Toast.LENGTH_SHORT).show();
+            if (edAccount != null) edAccount.setError(getString(R.string.wd_account_req));
+            Toast.makeText(this, getString(R.string.wd_account_req), Toast.LENGTH_SHORT).show();
             return;
         }
+
+        isSubmitting = true;
+        View btnSubmit = findViewById(R.id.btn_submit_withdrawal);
+        if (btnSubmit != null) btnSubmit.setEnabled(false);
 
         Map<String, Object> m = new HashMap<>();
         m.put("uid", auth.getCurrentUser().getUid());
         m.put("method", selectedMethod);
-        m.put("amount", amount);
+        m.put("amount", String.valueOf(reqAmount));
         m.put("account", account);
         m.put("status", "Menunggu Proses");
         m.put("createdAt", FieldValue.serverTimestamp());
 
-        Toast.makeText(this, "Mengirim pengajuan penarikan...", Toast.LENGTH_SHORT).show();
+        Toast.makeText(this, getString(R.string.wd_submitting), Toast.LENGTH_SHORT).show();
 
         db.collection("withdrawals").add(m)
                 .addOnSuccessListener(r -> {
-                    Toast.makeText(this, "Pengajuan penarikan ke " + selectedMethod + " berhasil dikirim!", Toast.LENGTH_LONG).show();
+                    isSubmitting = false;
+                    if (isFinishing() || isDestroyed()) return;
+                    Toast.makeText(this, getString(R.string.wd_submitted_ok, selectedMethod), Toast.LENGTH_LONG).show();
                     finish();
                 })
-                .addOnFailureListener(e -> Toast.makeText(this, "Gagal mengirim: " + e.getMessage(), Toast.LENGTH_LONG).show());
+                .addOnFailureListener(e -> {
+                    isSubmitting = false;
+                    if (btnSubmit != null) btnSubmit.setEnabled(true);
+                    Toast.makeText(this, getString(R.string.common_update_failed, e.getMessage()), Toast.LENGTH_LONG).show();
+                });
     }
 
     @Override

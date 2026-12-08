@@ -14,6 +14,8 @@
         <item name="android:windowLightStatusBar">false</item>
         <item name="android:windowLightNavigationBar" tools:targetApi="27">false</item>
         <item name="android:alertDialogTheme">@style/AppAlertDialogDark</item>
+        <item name="alertDialogTheme">@style/AppCompatAlertDialogTheme</item>
+        <item name="materialAlertDialogTheme">@style/AppCompatAlertDialogTheme</item>
         <item name="colorAccent">@color/colorAccent</item>
         <item name="colorPrimary">@color/colorPrimary</item>
         <item name="colorPrimaryDark">@color/colorPrimaryDark</item>
@@ -23,9 +25,14 @@
 
     <style name="AppAlertDialogDark" parent="@android:style/Theme.Material.Dialog.Alert">
         <item name="android:colorAccent">@color/colorPrimary</item>
+        <item name="android:colorPrimary">@color/colorPrimary</item>
         <item name="android:colorBackground">@color/cardSurface</item>
         <item name="android:colorBackgroundFloating">@color/cardSurface</item>
         <item name="android:textColorPrimary">@color/textPrimary</item>
         <item name="android:textColorSecondary">@color/textSecondary</item>
+        <item name="android:buttonBarButtonStyle">@style/AlertDialogPositiveButton</item>
+        <item name="android:buttonBarPositiveButtonStyle">@style/AlertDialogPositiveButton</item>
+        <item name="android:buttonBarNegativeButtonStyle">@style/AlertDialogNegativeButton</item>
+        <item name="android:buttonBarNeutralButtonStyle">@style/AlertDialogNeutralButton</item>
     </style>
 </resources>

@@ -97,13 +97,16 @@ public class SearchActivity extends AppCompatActivity {
         setupRecentItems();
         setupPopularTags();
 
+        final android.os.Handler searchHandler = new android.os.Handler(android.os.Looper.getMainLooper());
+        final Runnable filterRunnable = this::applyFilters;
         searchInput.addTextChangedListener(new TextWatcher() {
             @Override public void beforeTextChanged(CharSequence s, int start, int count, int after) {}
             @Override public void onTextChanged(CharSequence s, int start, int before, int count) {
                 if (btnClearQuery != null) {
                     btnClearQuery.setVisibility(s.length() > 0 ? View.VISIBLE : View.GONE);
                 }
-                applyFilters();
+                searchHandler.removeCallbacks(filterRunnable);
+                searchHandler.postDelayed(filterRunnable, 140);
             }
             @Override public void afterTextChanged(Editable s) {}
         });
@@ -218,9 +221,11 @@ public class SearchActivity extends AppCompatActivity {
 
     private void loadEditors() {
         db.collection("user").whereEqualTo("role", "editor").get().addOnSuccessListener(snapshot -> {
+            if (isFinishing() || isDestroyed()) return;
             allEditors.clear();
             if (snapshot != null) {
                 for (DocumentSnapshot doc : snapshot.getDocuments()) {
+                    if (HomeClientActivity.EditorItem.isHiddenFromCatalog(doc)) continue;
                     HomeClientActivity.EditorItem item = HomeClientActivity.EditorItem.fromFirestore(doc);
                     allEditors.add(item);
                 }
@@ -391,7 +396,7 @@ public class SearchActivity extends AppCompatActivity {
 
         if (txtResultsHeader != null) {
             txtResultsHeader.setVisibility(View.VISIBLE);
-            txtResultsHeader.setText("Hasil Pencarian & Filter (" + matched.size() + " Editor)");
+            txtResultsHeader.setText(getString(R.string.search_results_fmt, matched.size()));
         }
 
         if (matched.isEmpty()) {
@@ -409,7 +414,7 @@ public class SearchActivity extends AppCompatActivity {
             empty.addView(iv);
 
             TextView t1 = new TextView(this);
-            t1.setText("Editor atau jasa tidak ditemukan");
+            t1.setText(getString(R.string.search_empty_title));
             t1.setTextSize(15);
             t1.setTypeface(null, Typeface.BOLD);
             t1.setTextColor(getResources().getColor(R.color.textPrimary));
@@ -418,7 +423,7 @@ public class SearchActivity extends AppCompatActivity {
             empty.addView(t1);
 
             TextView t2 = new TextView(this);
-            t2.setText("Coba ubah kata kunci atau sesuaikan kembali filter pencarian Anda");
+            t2.setText(getString(R.string.search_empty_sub));
             t2.setTextColor(Color.parseColor("#94A3B8"));
             t2.setTextSize(12.5f);
             t2.setGravity(Gravity.CENTER);
@@ -439,8 +444,8 @@ public class SearchActivity extends AppCompatActivity {
     private View createServiceResultCard(HomeClientActivity.EditorItem item) {
         MaterialCardView card = new MaterialCardView(this);
         card.setCardBackgroundColor(getResources().getColor(R.color.cardSurface));
-        card.setRadius(dp(16));
-        card.setCardElevation(dp(2));
+        card.setRadius(dp(12));
+        card.setCardElevation(0);
         card.setStrokeColor(getResources().getColor(R.color.borderLight));
         card.setStrokeWidth(dp(1));
 
@@ -469,7 +474,7 @@ public class SearchActivity extends AppCompatActivity {
             boolean isNight = (getResources().getConfiguration().uiMode
                     & android.content.res.Configuration.UI_MODE_NIGHT_MASK) == android.content.res.Configuration.UI_MODE_NIGHT_YES;
             TextView verifiedChip = new TextView(this);
-            verifiedChip.setText("Terverifikasi");
+            verifiedChip.setText(getString(R.string.common_verified));
             verifiedChip.setTextSize(10f);
             verifiedChip.setTypeface(null, Typeface.BOLD);
             verifiedChip.setTextColor(Color.parseColor(isNight ? "#86EFAC" : "#166534"));
@@ -483,7 +488,7 @@ public class SearchActivity extends AppCompatActivity {
 
         boolean hasRating = !"0.0".equals(item.rating) && !"0".equals(item.rating);
         TextView ratingBadge = new TextView(this);
-        ratingBadge.setText(hasRating ? item.rating : "Baru");
+        ratingBadge.setText(hasRating ? item.rating : "5.0");
         ratingBadge.setTextSize(10.5f);
         ratingBadge.setTypeface(null, Typeface.BOLD);
         ratingBadge.setTextColor(Color.WHITE);
@@ -521,7 +526,7 @@ public class SearchActivity extends AppCompatActivity {
         row.addView(author);
 
         TextView price = new TextView(this);
-        price.setText(item.price.equals("Rp0") ? "Hubungi Editor" : "Mulai " + item.price);
+        price.setText(item.price.equals("Rp0") ? "Hubungi" : item.price);
         price.setTextColor(getResources().getColor(R.color.colorPrimary));
         price.setTextSize(13f);
         price.setTypeface(null, Typeface.BOLD);

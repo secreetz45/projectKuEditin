@@ -1,11 +1,12 @@
 <?xml version="1.0" encoding="utf-8"?>
 <LinearLayout xmlns:app="http://schemas.android.com/apk/res-auto" xmlns:android="http://schemas.android.com/apk/res/android"
     android:orientation="vertical"
-    android:background="@color/colorSurface"
+    android:background="@color/colorBackground"
     android:fitsSystemWindows="true"
     android:layout_width="match_parent"
     android:layout_height="match_parent">
     <RelativeLayout
+        android:background="@color/colorSurface"
         android:paddingLeft="12dp"
         android:paddingRight="16dp"
         android:layout_width="match_parent"
@@ -43,9 +44,9 @@
         android:layout_weight="1">
         <LinearLayout
             android:orientation="vertical"
-            android:paddingLeft="24dp"
-            android:paddingTop="20dp"
-            android:paddingRight="24dp"
+            android:paddingLeft="18dp"
+            android:paddingTop="18dp"
+            android:paddingRight="18dp"
             android:paddingBottom="40dp"
             android:layout_width="match_parent"
             android:layout_height="wrap_content">
@@ -54,16 +55,73 @@
                 android:textColor="@color/textSecondary"
                 android:layout_width="match_parent"
                 android:layout_height="wrap_content"
-                android:layout_marginBottom="24dp"
+                android:layout_marginBottom="16dp"
                 android:text="@string/form_catalog_desc"
                 android:lineSpacingExtra="2dp" />
+            <LinearLayout
+                android:orientation="vertical"
+                android:background="@drawable/bg_card_premium"
+                android:padding="18dp"
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content">
             <TextView
                 android:textSize="15sp"
                 android:textStyle="bold"
-                android:textColor="@color/textPrimary"
+                android:textColor="@color/colorPrimary"
                 android:layout_width="match_parent"
                 android:layout_height="wrap_content"
                 android:text="@string/form_sec_editor_profile" />
+            <TextView
+                android:textSize="13sp"
+                android:textStyle="bold"
+                android:textColor="@color/textPrimary"
+                android:layout_width="wrap_content"
+                android:layout_height="wrap_content"
+                android:layout_marginTop="12dp"
+                android:text="@string/banner_label" />
+            <com.google.android.material.card.MaterialCardView
+                android:layout_width="match_parent"
+                android:layout_height="96dp"
+                android:layout_marginTop="6dp"
+                app:cardCornerRadius="14dp"
+                app:cardElevation="0dp"
+                app:strokeColor="@color/borderLight"
+                app:strokeWidth="1dp">
+                <FrameLayout
+                    android:background="@drawable/bg_editor_hero_banner"
+                    android:layout_width="match_parent"
+                    android:layout_height="match_parent">
+                    <ImageView
+                        android:id="@+id/img_service_banner_preview"
+                        android:visibility="gone"
+                        android:scaleType="centerCrop"
+                        android:layout_width="match_parent"
+                        android:layout_height="match_parent" />
+                    <TextView
+                        android:textSize="12sp"
+                        android:textStyle="bold"
+                        android:textColor="@color/white"
+                        android:id="@+id/btn_upload_banner"
+                        android:background="@drawable/bg_badge_rating_dark"
+                        android:paddingLeft="12dp"
+                        android:paddingTop="6dp"
+                        android:paddingRight="12dp"
+                        android:paddingBottom="6dp"
+                        android:layout_gravity="center"
+                        android:focusable="true"
+                        android:clickable="true"
+                        android:layout_width="wrap_content"
+                        android:layout_height="wrap_content"
+                        android:text="@string/banner_upload_btn" />
+                </FrameLayout>
+            </com.google.android.material.card.MaterialCardView>
+            <TextView
+                android:textSize="11sp"
+                android:textColor="@color/textMuted"
+                android:layout_width="wrap_content"
+                android:layout_height="wrap_content"
+                android:layout_marginTop="4dp"
+                android:text="@string/banner_tap_hint" />
             <TextView
                 android:textSize="13sp"
                 android:textStyle="bold"
@@ -78,10 +136,10 @@
                 android:textColorHint="@color/textMuted"
                 android:id="@+id/input_kategori"
                 android:background="@drawable/bg_input"
-                android:paddingLeft="16dp"
-                android:paddingRight="16dp"
+                android:paddingLeft="14dp"
+                android:paddingRight="14dp"
                 android:layout_width="match_parent"
-                android:layout_height="52dp"
+                android:layout_height="46dp"
                 android:layout_marginTop="6dp"
                 android:hint="@string/form_hint_main_skill"
                 android:inputType="text|textCapWords" />
@@ -99,10 +157,10 @@
                 android:textColorHint="@color/textMuted"
                 android:id="@+id/input_experience"
                 android:background="@drawable/bg_input"
-                android:paddingLeft="16dp"
-                android:paddingRight="16dp"
+                android:paddingLeft="14dp"
+                android:paddingRight="14dp"
                 android:layout_width="match_parent"
-                android:layout_height="52dp"
+                android:layout_height="46dp"
                 android:layout_marginTop="6dp"
                 android:hint="@string/form_hint_exp_hours"
                 android:inputType="text|textCapWords" />
@@ -120,10 +178,10 @@
                 android:textColorHint="@color/textMuted"
                 android:id="@+id/input_software_tools"
                 android:background="@drawable/bg_input"
-                android:paddingLeft="16dp"
-                android:paddingRight="16dp"
+                android:paddingLeft="14dp"
+                android:paddingRight="14dp"
                 android:layout_width="match_parent"
-                android:layout_height="52dp"
+                android:layout_height="46dp"
                 android:layout_marginTop="6dp"
                 android:hint="@string/form_hint_software"
                 android:inputType="text|textCapWords" />
@@ -141,17 +199,25 @@
                 android:textColorHint="@color/textMuted"
                 android:gravity="start|top"
                 android:id="@+id/input_deskripsi"
-                android:background="@drawable/bg_input"
+                android:background="@drawable/bg_textarea"
                 android:padding="14dp"
                 android:layout_width="match_parent"
-                android:layout_height="100dp"
+                android:layout_height="104dp"
                 android:layout_marginTop="6dp"
                 android:hint="@string/form_hint_bio"
                 android:inputType="text|textMultiLine" />
+            </LinearLayout>
+            <LinearLayout
+                android:orientation="vertical"
+                android:background="@drawable/bg_card_premium"
+                android:padding="18dp"
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:layout_marginTop="16dp">
             <TextView
-                android:textSize="13sp"
+                android:textSize="15sp"
                 android:textStyle="bold"
-                android:textColor="@color/textPrimary"
+                android:textColor="@color/colorPrimary"
                 android:layout_width="wrap_content"
                 android:layout_height="wrap_content"
                 android:layout_marginTop="18dp"
@@ -174,9 +240,9 @@
             <LinearLayout
                 android:gravity="center"
                 android:orientation="horizontal"
-                android:background="@drawable/bg_input"
+                android:background="@drawable/bg_upload"
                 android:layout_width="match_parent"
-                android:layout_height="48dp"
+                android:layout_height="52dp"
                 android:layout_marginTop="8dp">
                 <ImageView
                     android:layout_width="18dp"
@@ -208,20 +274,28 @@
                 android:textColorHint="@color/textMuted"
                 android:id="@+id/input_sample_link"
                 android:background="@drawable/bg_input"
-                android:paddingLeft="16dp"
-                android:paddingRight="16dp"
+                android:paddingLeft="14dp"
+                android:paddingRight="14dp"
                 android:layout_width="match_parent"
-                android:layout_height="52dp"
+                android:layout_height="46dp"
                 android:layout_marginTop="6dp"
                 android:hint="@string/form_hint_ext_portfolio"
                 android:drawablePadding="12dp"
                 android:inputType="text"
                 android:drawableStart="@drawable/ic_link"
                 android:drawableTint="@color/textMuted" />
+            </LinearLayout>
+            <LinearLayout
+                android:orientation="vertical"
+                android:background="@drawable/bg_card_premium"
+                android:padding="18dp"
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:layout_marginTop="16dp">
             <TextView
                 android:textSize="15sp"
                 android:textStyle="bold"
-                android:textColor="@color/textPrimary"
+                android:textColor="@color/colorPrimary"
                 android:layout_width="match_parent"
                 android:layout_height="wrap_content"
                 android:layout_marginTop="28dp"
@@ -251,21 +325,22 @@
                 android:textColor="@color/textPrimary"
                 android:layout_width="match_parent"
                 android:layout_height="wrap_content"
-                android:layout_marginTop="28dp"
+                android:layout_marginTop="22dp"
                 android:text="@string/form_sec_addons" />
             <EditText
-                android:textSize="13sp"
+                android:textSize="14sp"
                 android:textColor="@color/textPrimary"
                 android:textColorHint="@color/textMuted"
                 android:gravity="start|top"
                 android:id="@+id/input_custom_services"
-                android:background="@drawable/bg_input"
+                android:background="@drawable/bg_textarea"
                 android:padding="14dp"
                 android:layout_width="match_parent"
-                android:layout_height="90dp"
+                android:layout_height="96dp"
                 android:layout_marginTop="8dp"
                 android:hint="@string/form_hint_addons"
                 android:inputType="text|textMultiLine" />
+            </LinearLayout>
             <TextView
                 android:textSize="15sp"
                 android:textStyle="bold"
@@ -276,8 +351,8 @@
                 android:focusable="true"
                 android:clickable="true"
                 android:layout_width="match_parent"
-                android:layout_height="50dp"
-                android:layout_marginTop="28dp"
+                android:layout_height="52dp"
+                android:layout_marginTop="24dp"
                 android:text="@string/form_save_service" />
         </LinearLayout>
     </ScrollView>

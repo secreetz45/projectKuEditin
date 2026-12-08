@@ -299,7 +299,7 @@
                                 android:id="@+id/txt_rules_title"
                                 android:layout_width="0dp"
                                 android:layout_height="wrap_content"
-                                android:text="Aturan &amp; Panduan Penggunaan"
+                                android:text="@string/terms_title"
                                 android:layout_weight="1" />
                             <ImageView
                                 android:layout_width="18dp"

@@ -36,6 +36,7 @@ public class PaymentActivity extends androidx.appcompat.app.AppCompatActivity {
     private TextView txtPaymentTitle, txtPaymentPackage, txtPaymentEditor, txtPaymentPrice, txtPaymentCountdown;
     private ImageView imgPaymentQr;
     private CountDownTimer countDownTimer;
+    private boolean isCreatingOrder = false;
 
     @Override
     protected void onCreate(Bundle b) {
@@ -87,7 +88,15 @@ public class PaymentActivity extends androidx.appcompat.app.AppCompatActivity {
         if (txtPaymentPrice != null) txtPaymentPrice.setText(rupiah(price));
 
         if (imgPaymentQr != null) {
-            imgPaymentQr.setImageBitmap(makeQr(String.valueOf(price > 0 ? price : 100000)));
+            final String qrValue = String.valueOf(price > 0 ? price : 100000);
+            new Thread(() -> {
+                Bitmap qr = makeQr(qrValue);
+                runOnUiThread(() -> {
+                    if (!isFinishing() && !isDestroyed() && imgPaymentQr != null) {
+                        imgPaymentQr.setImageBitmap(qr);
+                    }
+                });
+            }).start();
         }
 
         View btnCopyAmount = findViewById(R.id.btn_copy_amount);
@@ -115,10 +124,14 @@ public class PaymentActivity extends androidx.appcompat.app.AppCompatActivity {
     }
 
     private void createPaidOrder() {
+        if (isCreatingOrder) return;
         if (auth.getCurrentUser() == null) {
             Toast.makeText(this, "Silakan login terlebih dahulu", Toast.LENGTH_SHORT).show();
             return;
         }
+        isCreatingOrder = true;
+        View btnPaid = findViewById(R.id.btn_paid_confirm);
+        if (btnPaid != null) btnPaid.setEnabled(false);
 
         String uid = auth.getCurrentUser().getUid();
 
@@ -162,6 +175,7 @@ public class PaymentActivity extends androidx.appcompat.app.AppCompatActivity {
         Toast.makeText(this, "Memproses pembayaran...", Toast.LENGTH_SHORT).show();
 
         db.collection("orders").add(data).addOnSuccessListener(r -> {
+            if (isFinishing() || isDestroyed()) return;
             Toast.makeText(this, "Pembayaran berhasil!", Toast.LENGTH_SHORT).show();
             Intent intent = new Intent(this, SuccessOrderActivity.class);
             intent.putExtra("orderId", r.getId());
@@ -172,22 +186,29 @@ public class PaymentActivity extends androidx.appcompat.app.AppCompatActivity {
             intent.putExtra("price", price);
             startActivity(intent);
             finish();
-        }).addOnFailureListener(e -> Toast.makeText(this, "Gagal membuat order: " + e.getMessage(), Toast.LENGTH_LONG).show());
+        }).addOnFailureListener(e -> {
+            isCreatingOrder = false;
+            if (btnPaid != null) btnPaid.setEnabled(true);
+            Toast.makeText(this, "Gagal membuat order: " + e.getMessage(), Toast.LENGTH_LONG).show();
+        });
     }
 
     private Bitmap makeQr(String value) {
         try {
-            int size = 720;
+            int size = 400;
             BitMatrix matrix = new MultiFormatWriter().encode(value, BarcodeFormat.QR_CODE, size, size);
-            Bitmap bmp = Bitmap.createBitmap(size, size, Bitmap.Config.RGB_565);
-            for (int x = 0; x < size; x++) {
-                for (int y = 0; y < size; y++) {
-                    bmp.setPixel(x, y, matrix.get(x, y) ? Color.BLACK : Color.WHITE);
+            int[] pixels = new int[size * size];
+            for (int y = 0; y < size; y++) {
+                int offset = y * size;
+                for (int x = 0; x < size; x++) {
+                    pixels[offset + x] = matrix.get(x, y) ? Color.BLACK : Color.WHITE;
                 }
             }
+            Bitmap bmp = Bitmap.createBitmap(size, size, Bitmap.Config.RGB_565);
+            bmp.setPixels(pixels, 0, size, 0, 0, size, size);
             return bmp;
         } catch (Exception e) {
-            Bitmap bmp = Bitmap.createBitmap(360, 360, Bitmap.Config.RGB_565);
+            Bitmap bmp = Bitmap.createBitmap(200, 200, Bitmap.Config.RGB_565);
             bmp.eraseColor(Color.WHITE);
             return bmp;
         }

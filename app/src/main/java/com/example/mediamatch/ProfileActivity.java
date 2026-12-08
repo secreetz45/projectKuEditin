@@ -1,7 +1,7 @@
 package com.example.mediamatch;
 
 import android.app.Activity;
-import android.app.AlertDialog;
+import androidx.appcompat.app.AlertDialog;
 import android.content.Intent;
 import android.os.Bundle;
 import android.view.View;
@@ -84,6 +84,12 @@ public class ProfileActivity extends androidx.appcompat.app.AppCompatActivity {
         super.onStart();
         PresenceUtil.online();
         loadProfile();
+    }
+
+    @Override
+    protected void onResume() {
+        super.onResume();
+        LocaleUtil.syncLocaleOnResume(this);
     }
 
     @Override
@@ -356,44 +362,18 @@ public class ProfileActivity extends androidx.appcompat.app.AppCompatActivity {
     }
 
     private void showPricingRulesDialog() {
-        String message = "Kebijakan & Aturan Tarif Paket Editor KuEditin:\n\n" +
-                "1. Biaya Layanan Platform (Komisi 10%)\n" +
-                "- Setiap transaksi proyek atau paket jasa editor yang selesai dikenakan biaya layanan platform sebesar 10%.\n" +
-                "- Pendapatan bersih editor adalah 90% dari total nilai transaksi pesanan.\n\n" +
-                "2. Pencairan Saldo (Penarikan Dana)\n" +
-                "- Pendapatan bersih dapat ditarik kapan saja melalui menu Pengaturan ke dompet digital atau rekening bank.\n\n" +
-                "3. Status Verifikasi Editor\n" +
-                "- Status 'Editor Pro' dan 'Editor Standar' diverifikasi oleh tim kurasi HRD berdasarkan portofolio dan kualitas hasil kerja.\n\n" +
-                "4. Waktu Pengerjaan & Ketentuan Revisi\n" +
-                "- Estimasi waktu pengerjaan dan batas jumlah revisi disepakati secara jelas bersama klien pada paket layanan.\n\n" +
-                "5. Panduan Rentang Tarif Paket\n" +
-                "- Editor Standar: Rp50.000 - Rp300.000 per proyek.\n" +
-                "- Editor Pro: Rp300.000 - Rp2.000.000+ per proyek.\n\n" +
-                "6. Penyesuaian Biaya Proyek\n" +
-                "- Editor berhak mendiskusikan penyesuaian biaya tambahan apabila spesifikasi proyek memiliki tingkat kesulitan khusus.";
-
         new AlertDialog.Builder(this)
-                .setTitle("Aturan Tarif & Paket Editor")
-                .setMessage(message)
-                .setPositiveButton("Saya Mengerti", null)
+                .setTitle(getString(R.string.profile_rules_editor))
+                .setMessage(getString(R.string.rules_editor_body))
+                .setPositiveButton(getString(R.string.rules_understand), null)
                 .show();
     }
 
     private void showClientRulesDialog() {
-        String message = "Panduan & Aturan Penggunaan Klien KuEditin:\n\n" +
-                "1. Pemesanan & Detail Brief\n" +
-                "- Klien wajib memberikan instruksi dan spesifikasi brief pesanan secara jelas saat membuat pesanan atau berdiskusi dengan editor.\n\n" +
-                "2. Komunikasi Resmi\n" +
-                "- Diskusi proyek, pengiriman materi, dan instruksi pengerjaan dilakukan secara langsung melalui fitur pesan resmi di aplikasi KuEditin.\n\n" +
-                "3. Keamanan Transaksi Escrow\n" +
-                "- Pembayaran diproses dan diamankan melalui sistem rekening bersama (Escrow) KuEditin sebelum pengerjaan proyek dimulai.\n\n" +
-                "4. Pengajuan Revisi\n" +
-                "- Pengajuan revisi dilakukan sesuai kesepakatan paket bersama editor melalui halaman detail pesanan.";
-
         new AlertDialog.Builder(this)
-                .setTitle("Aturan & Panduan Klien")
-                .setMessage(message)
-                .setPositiveButton("Saya Mengerti", null)
+                .setTitle(getString(R.string.profile_rules_client))
+                .setMessage(getString(R.string.rules_client_body))
+                .setPositiveButton(getString(R.string.rules_understand), null)
                 .show();
     }
 

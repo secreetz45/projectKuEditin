@@ -36,14 +36,14 @@
                 android:textColor="@color/textPrimary"
                 android:layout_width="wrap_content"
                 android:layout_height="wrap_content"
-                android:text="Notifikasi" />
+                android:text="@string/notif_title" />
             <TextView
                 android:textSize="11sp"
                 android:textColor="@color/textMuted"
                 android:layout_width="wrap_content"
                 android:layout_height="wrap_content"
                 android:layout_marginTop="1dp"
-                android:text="Aktivitas Pesanan &amp; Escrow" />
+                android:text="@string/notif_sub" />
         </LinearLayout>
         <TextView
             android:textSize="11sp"
@@ -57,7 +57,7 @@
             android:paddingBottom="5dp"
             android:layout_width="wrap_content"
             android:layout_height="wrap_content"
-            android:text="0 Notifikasi"
+            android:text="0"
             android:layout_centerVertical="true"
             android:layout_alignParentEnd="true" />
     </RelativeLayout>

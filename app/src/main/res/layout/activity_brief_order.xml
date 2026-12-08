@@ -37,13 +37,6 @@
                 android:layout_width="wrap_content"
                 android:layout_height="wrap_content"
                 android:text="@string/form_brief_title" />
-            <TextView
-                android:textSize="11sp"
-                android:textColor="@color/textMuted"
-                android:layout_width="wrap_content"
-                android:layout_height="wrap_content"
-                android:layout_marginTop="1dp"
-                android:text="@string/form_brief_sub" />
         </LinearLayout>
     </RelativeLayout>
     <View
@@ -179,10 +172,10 @@
                     android:textColorHint="@color/textMuted"
                     android:id="@+id/input_title"
                     android:background="@drawable/bg_input"
-                    android:paddingLeft="16dp"
-                    android:paddingRight="16dp"
+                    android:paddingLeft="14dp"
+                    android:paddingRight="14dp"
                     android:layout_width="match_parent"
-                    android:layout_height="52dp"
+                    android:layout_height="46dp"
                     android:layout_marginTop="6dp"
                     android:hint="@string/form_hint_proj_title"
                     android:inputType="text|textCapWords" />
@@ -316,11 +309,11 @@
                     android:textColorHint="@color/textMuted"
                     android:id="@+id/input_custom_ratio"
                     android:background="@drawable/bg_input"
-                    android:paddingLeft="16dp"
-                    android:paddingRight="16dp"
+                    android:paddingLeft="14dp"
+                    android:paddingRight="14dp"
                     android:visibility="gone"
                     android:layout_width="match_parent"
-                    android:layout_height="52dp"
+                    android:layout_height="46dp"
                     android:layout_marginTop="8dp"
                     android:hint="@string/form_hint_custom_ratio"
                     android:inputType="text" />
@@ -377,10 +370,10 @@
                     android:textColorHint="@color/textMuted"
                     android:id="@+id/input_cloud_link"
                     android:background="@drawable/bg_input"
-                    android:paddingLeft="16dp"
-                    android:paddingRight="16dp"
+                    android:paddingLeft="14dp"
+                    android:paddingRight="14dp"
                     android:layout_width="match_parent"
-                    android:layout_height="52dp"
+                    android:layout_height="46dp"
                     android:layout_marginTop="6dp"
                     android:hint="https://drive.google.com/drive/folders/..."
                     android:drawablePadding="10dp"
@@ -417,7 +410,7 @@
                         android:paddingBottom="3dp"
                         android:layout_width="wrap_content"
                         android:layout_height="wrap_content"
-                        android:text="ESCROW PROTECTED"
+                        android:text="@string/brief_escrow_badge"
                         android:layout_centerVertical="true"
                         android:layout_alignParentEnd="true" />
                 </RelativeLayout>

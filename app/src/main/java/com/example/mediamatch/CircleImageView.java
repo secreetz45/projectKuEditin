@@ -4,18 +4,24 @@ import android.content.Context;
 import android.graphics.Bitmap;
 import android.graphics.BitmapShader;
 import android.graphics.Canvas;
-import android.graphics.Color;
+import android.graphics.Matrix;
 import android.graphics.Paint;
 import android.graphics.Shader;
 import android.graphics.drawable.BitmapDrawable;
 import android.graphics.drawable.Drawable;
 import android.util.AttributeSet;
+
 import androidx.core.content.ContextCompat;
 
 public class CircleImageView extends android.widget.ImageView {
     private final Paint imagePaint = new Paint(Paint.ANTI_ALIAS_FLAG);
     private final Paint bgPaint = new Paint(Paint.ANTI_ALIAS_FLAG);
     private final Paint borderPaint = new Paint(Paint.ANTI_ALIAS_FLAG);
+    private final Matrix shaderMatrix = new Matrix();
+    private BitmapShader cachedShader;
+    private Bitmap cachedBitmap;
+    private int cachedW = -1;
+    private int cachedH = -1;
 
     public CircleImageView(Context context) {
         super(context);
@@ -36,8 +42,8 @@ public class CircleImageView extends android.widget.ImageView {
         setScaleType(ScaleType.CENTER_CROP);
         bgPaint.setColor(ContextCompat.getColor(getContext(), R.color.colorPrimaryLight));
         borderPaint.setStyle(Paint.Style.STROKE);
-        borderPaint.setStrokeWidth(5f);
-        borderPaint.setColor(Color.WHITE);
+        borderPaint.setStrokeWidth(4f);
+        borderPaint.setColor(ContextCompat.getColor(getContext(), R.color.cardSurface));
     }
 
     @Override
@@ -60,28 +66,31 @@ public class CircleImageView extends android.widget.ImageView {
             if (drawable instanceof BitmapDrawable) {
                 Bitmap bitmap = ((BitmapDrawable) drawable).getBitmap();
                 if (bitmap != null && !bitmap.isRecycled() && bitmap.getWidth() > 0 && bitmap.getHeight() > 0) {
-                    BitmapShader shader = new BitmapShader(bitmap, Shader.TileMode.CLAMP, Shader.TileMode.CLAMP);
-                    imagePaint.setShader(shader);
+                    if (bitmap != cachedBitmap || width != cachedW || height != cachedH || cachedShader == null) {
+                        cachedBitmap = bitmap;
+                        cachedW = width;
+                        cachedH = height;
+                        cachedShader = new BitmapShader(bitmap, Shader.TileMode.CLAMP, Shader.TileMode.CLAMP);
 
-                    float scale = Math.max((float) width / bitmap.getWidth(), (float) height / bitmap.getHeight());
-                    if (!Float.isNaN(scale) && !Float.isInfinite(scale) && scale > 0) {
-                        android.graphics.Matrix matrix = new android.graphics.Matrix();
-                        matrix.setScale(scale, scale);
-                        float dx = (width - bitmap.getWidth() * scale) / 2f;
-                        float dy = (height - bitmap.getHeight() * scale) / 2f;
-                        matrix.postTranslate(dx, dy);
-                        shader.setLocalMatrix(matrix);
-
-                        canvas.drawCircle(cx, cy, radius - 4f, imagePaint);
+                        float scale = Math.max((float) width / bitmap.getWidth(), (float) height / bitmap.getHeight());
+                        if (!Float.isNaN(scale) && !Float.isInfinite(scale) && scale > 0) {
+                            shaderMatrix.reset();
+                            shaderMatrix.setScale(scale, scale);
+                            float dx = (width - bitmap.getWidth() * scale) / 2f;
+                            float dy = (height - bitmap.getHeight() * scale) / 2f;
+                            shaderMatrix.postTranslate(dx, dy);
+                            cachedShader.setLocalMatrix(shaderMatrix);
+                        }
+                        imagePaint.setShader(cachedShader);
                     }
-                    imagePaint.setShader(null);
+                    canvas.drawCircle(cx, cy, radius - 4f, imagePaint);
                 }
             } else if (drawable != null) {
                 super.onDraw(canvas);
                 return;
             }
 
-            canvas.drawCircle(cx, cy, radius - 3f, borderPaint);
+            canvas.drawCircle(cx, cy, radius - 2.5f, borderPaint);
         } catch (Exception e) {
             try {
                 super.onDraw(canvas);

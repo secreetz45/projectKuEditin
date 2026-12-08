@@ -32,6 +32,7 @@ public class EditorHomeActivity extends androidx.appcompat.app.AppCompatActivity
 
     private final List<OrderItem> orders = new ArrayList<>();
     private ListenerRegistration dashboardListener;
+    private ListenerRegistration profileListener;
 
     @Override
     protected void onCreate(Bundle b) {
@@ -94,19 +95,50 @@ public class EditorHomeActivity extends androidx.appcompat.app.AppCompatActivity
 
         NavUtil.setupClientNav(this, 0);
 
-        loadEditorData();
         loadDashboard();
     }
 
-    private void loadEditorData() {
+    private void startProfileGuardListener() {
         if (auth.getCurrentUser() == null) return;
-        db.collection("user").document(auth.getCurrentUser().getUid()).get()
-                .addOnSuccessListener(doc -> {
-                    if (isFinishing() || doc == null || !doc.exists()) return;
+        if (profileListener != null) profileListener.remove();
+        profileListener = db.collection("user").document(auth.getCurrentUser().getUid())
+                .addSnapshotListener((doc, err) -> {
+                    if (isFinishing() || isDestroyed() || err != null || doc == null || !doc.exists()) return;
+
+                    String status = doc.getString("status");
+                    String s = status == null ? "" : status.toLowerCase().trim();
+                    String acct = doc.getString("account_status");
+                    String a = acct == null ? "" : acct.toLowerCase().trim();
+                    boolean isApproved = Boolean.TRUE.equals(doc.getBoolean("isApproved"))
+                            || Boolean.TRUE.equals(doc.getBoolean("isVerified"));
+
+                    boolean blocked = "rejected".equals(s) || "ditolak".equals(s)
+                            || "banned".equals(a) || "suspended".equals(a) || "disabled".equals(a) || "nonaktif".equals(a)
+                            || "banned".equals(s) || "suspended".equals(s) || "disabled".equals(s) || "nonaktif".equals(s);
+
+                    boolean isPending = ("pending_hrd".equals(s) || "pending".equals(s) || "menunggu".equals(s) || "waiting_approval".equals(s)) && !isApproved;
+
+                    if (blocked || (Boolean.FALSE.equals(doc.getBoolean("isApproved")) && !"approved".equals(s) && !isPending)) {
+                        try { auth.signOut(); } catch (Exception ignored) {}
+                        LogoutUtil.clearManualLogout(this);
+                        Toast.makeText(this, R.string.account_rejected_desc, Toast.LENGTH_LONG).show();
+                        Intent i = new Intent(this, MainActivity.class);
+                        i.setFlags(Intent.FLAG_ACTIVITY_NEW_TASK | Intent.FLAG_ACTIVITY_CLEAR_TASK);
+                        startActivity(i);
+                        finish();
+                        return;
+                    }
+                    if (isPending) {
+                        Intent i = new Intent(this, WaitingApprovalActivity.class);
+                        i.setFlags(Intent.FLAG_ACTIVITY_NEW_TASK | Intent.FLAG_ACTIVITY_CLEAR_TASK);
+                        startActivity(i);
+                        finish();
+                        return;
+                    }
 
                     String nama = safe(doc.getString("nama"), "Editor");
                     if (welcome != null) {
-                        welcome.setText("Selamat Datang, " + nama);
+                        welcome.setText(getString(R.string.editor_welcome_name, nama));
                     }
 
                     Boolean working = doc.getBoolean("isWorking");
@@ -120,18 +152,18 @@ public class EditorHomeActivity extends androidx.appcompat.app.AppCompatActivity
         if (auth.getCurrentUser() == null) return;
         db.collection("user").document(auth.getCurrentUser().getUid())
                 .update("isWorking", working)
-                .addOnSuccessListener(v -> Toast.makeText(this, working ? "Status: Siap Menerima Order" : "Status: Off Order", Toast.LENGTH_SHORT).show())
-                .addOnFailureListener(e -> Toast.makeText(this, "Gagal update status: " + e.getMessage(), Toast.LENGTH_SHORT).show());
+                .addOnSuccessListener(v -> Toast.makeText(this, working ? R.string.editor_status_ready_toast : R.string.editor_status_off_toast, Toast.LENGTH_SHORT).show())
+                .addOnFailureListener(e -> Toast.makeText(this, getString(R.string.common_update_failed, e.getMessage()), Toast.LENGTH_SHORT).show());
     }
 
     private void loadDashboard() {
         if (auth.getCurrentUser() == null) {
-            showMessage("Silakan login sebagai editor");
+            showMessage(getString(R.string.ed_home_login_required));
             return;
         }
 
         String uid = auth.getCurrentUser().getUid();
-        if (orderContainer != null) {
+        if (orders.isEmpty() && orderContainer != null) {
             orderContainer.removeAllViews();
             orderContainer.addView(messageView(getString(R.string.loading_performance)));
         }
@@ -140,9 +172,9 @@ public class EditorHomeActivity extends androidx.appcompat.app.AppCompatActivity
         dashboardListener = db.collection("orders")
                 .whereEqualTo("editorId", uid)
                 .addSnapshotListener((snap, e) -> {
-                    if (isFinishing()) return;
+                    if (isFinishing() || isDestroyed()) return;
                     if (e != null) {
-                        showMessage("Gagal memuat data: " + e.getMessage());
+                        showMessage(getString(R.string.common_load_failed, e.getMessage()));
                         return;
                     }
 
@@ -165,10 +197,10 @@ public class EditorHomeActivity extends androidx.appcompat.app.AppCompatActivity
 
         for (OrderItem o : orders) {
             long netPrice = (o.price * 90) / 100; // Net 90% after 10% platform fee
-            if ("Selesai".equalsIgnoreCase(o.status) || o.progress >= 100) {
+            if (o.isCompleted()) {
                 done++;
                 estimatedRevenue += netPrice;
-            } else if (!o.status.toLowerCase().contains("batal")) {
+            } else if (!o.status.toLowerCase().contains("batal") && !o.status.toLowerCase().contains("cancel")) {
                 active++;
                 estimatedRevenue += netPrice;
             }
@@ -184,20 +216,20 @@ public class EditorHomeActivity extends androidx.appcompat.app.AppCompatActivity
                 performanceSummary.setText(getString(R.string.empty_performance_editor));
             } else {
                 int percent = (done * 100) / total;
-                performanceSummary.setText("Penyelesaian Proyek: " + percent + "% • Potongan Sistem 10%");
+                performanceSummary.setText(getString(R.string.ed_home_progress_pct, percent) + " • Net 90%");
             }
         }
 
         orderContainer.removeAllViews();
         List<OrderItem> activeList = new ArrayList<>();
         for (OrderItem o : orders) {
-            if (!("Selesai".equalsIgnoreCase(o.status) || o.progress >= 100)) {
+            if (!o.isCompleted() && !o.status.toLowerCase().contains("batal") && !o.status.toLowerCase().contains("cancel")) {
                 activeList.add(o);
             }
         }
 
         if (activeList.isEmpty()) {
-            orderContainer.addView(messageView("Tidak ada order aktif saat ini."));
+            orderContainer.addView(messageView(getString(R.string.ed_home_no_active_orders)));
             return;
         }
 
@@ -209,8 +241,8 @@ public class EditorHomeActivity extends androidx.appcompat.app.AppCompatActivity
     private View orderCard(OrderItem item) {
         MaterialCardView card = new MaterialCardView(this);
         card.setCardBackgroundColor(getResources().getColor(R.color.cardSurface));
-        card.setRadius(dp(20));
-        card.setCardElevation(dp(3));
+        card.setRadius(dp(12));
+        card.setCardElevation(0);
         card.setStrokeColor(getResources().getColor(R.color.borderLight));
         card.setStrokeWidth(dp(1));
         card.setClickable(true);
@@ -254,7 +286,7 @@ public class EditorHomeActivity extends androidx.appcompat.app.AppCompatActivity
 
         // Status Badge Pill
         TextView statusBadge = new TextView(this);
-        statusBadge.setText(item.status);
+        statusBadge.setText(LocaleUtil.localizeOrderStatus(this, item.status));
         statusBadge.setTextSize(11);
         statusBadge.setTextColor(getResources().getColor(R.color.textSecondary));
         statusBadge.setBackgroundResource(R.drawable.bg_chip);
@@ -269,7 +301,7 @@ public class EditorHomeActivity extends androidx.appcompat.app.AppCompatActivity
         footLp.setMargins(0, dp(12), 0, 0);
         footer.setLayoutParams(footLp);
 
-        TextView progressTv = text("Progres: " + item.progress + "%", 12, getResources().getColor(R.color.textMuted), true);
+        TextView progressTv = text(getString(R.string.ed_home_progress_pct, item.progress), 12, getResources().getColor(R.color.textMuted), true);
         LinearLayout.LayoutParams prLp = new LinearLayout.LayoutParams(0, -2, 1);
         footer.addView(progressTv, prLp);
 
@@ -323,18 +355,47 @@ public class EditorHomeActivity extends androidx.appcompat.app.AppCompatActivity
         super.onStart();
         PresenceUtil.online();
         AppNotificationUtil.start(this);
+        startProfileGuardListener();
+        if (dashboardListener == null) loadDashboard();
+    }
+
+    @Override
+    protected void onResume() {
+        super.onResume();
+        LocaleUtil.syncLocaleOnResume(this);
+    }
+
+    @Override
+    protected void onStop() {
+        super.onStop();
+        if (dashboardListener != null) {
+            dashboardListener.remove();
+            dashboardListener = null;
+        }
+        if (profileListener != null) {
+            profileListener.remove();
+            profileListener = null;
+        }
     }
 
     @Override
     protected void onDestroy() {
         super.onDestroy();
         if (dashboardListener != null) dashboardListener.remove();
+        if (profileListener != null) profileListener.remove();
     }
 
     static class OrderItem {
-        String id, clientName, service, status, clientPhoto;
+        String id, clientName, service, status, clientPhoto, resultUrl, resultBase64;
         int progress;
         long price;
+
+        boolean isCompleted() {
+            String s = status == null ? "" : status.toLowerCase(Locale.ROOT);
+            boolean hasResult = (resultUrl != null && !resultUrl.trim().isEmpty())
+                    || (resultBase64 != null && !resultBase64.trim().isEmpty());
+            return s.contains("selesai") || s.contains("done") || s.contains("completed") || (progress >= 100 && hasResult);
+        }
 
         static OrderItem fromFirestore(DocumentSnapshot doc) {
             OrderItem o = new OrderItem();
@@ -343,6 +404,8 @@ public class EditorHomeActivity extends androidx.appcompat.app.AppCompatActivity
             o.clientPhoto = safe(doc.getString("clientPhoto"), "");
             o.service = safe(doc.getString("service"), safe(doc.getString("packageName"), "Jasa Kreatif"));
             o.status = safe(doc.getString("status"), "Menunggu konfirmasi");
+            o.resultUrl = safe(doc.getString("resultUrl"), "");
+            o.resultBase64 = safe(doc.getString("resultBase64"), "");
 
             Long p = doc.getLong("progress");
             Long price = doc.getLong("hargaMulai");

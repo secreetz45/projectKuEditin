@@ -38,6 +38,8 @@ public class BriefOrderActivity extends androidx.appcompat.app.AppCompatActivity
     private String fileMime = "";
     private String fileUrl = "";
     private String selectedRatio = "9:16 Vertical (Reels/TikTok)";
+    private boolean isUploadingFile = false;
+    private boolean isSubmitting = false;
 
     private String editorId, editorName, service, packageName, packageType;
     private long price;
@@ -177,18 +179,18 @@ public class BriefOrderActivity extends androidx.appcompat.app.AppCompatActivity
 
         if (t.isEmpty()) {
             inputTitle.setBackgroundResource(R.drawable.bg_input_error);
-            Toast.makeText(this, "Judul proyek wajib diisi", Toast.LENGTH_SHORT).show();
+            Toast.makeText(this, getString(R.string.brief_title_req), Toast.LENGTH_SHORT).show();
             return;
         }
 
         if (br.isEmpty()) {
             inputBrief.setBackgroundResource(R.drawable.bg_textarea_error);
-            Toast.makeText(this, "Instruksi brief proyek wajib diisi", Toast.LENGTH_SHORT).show();
+            Toast.makeText(this, getString(R.string.brief_desc_req), Toast.LENGTH_SHORT).show();
             return;
         }
 
         if (auth.getCurrentUser() == null) {
-            Toast.makeText(this, "Silakan masuk ke akun Anda terlebih dahulu", Toast.LENGTH_SHORT).show();
+            Toast.makeText(this, getString(R.string.common_login_required), Toast.LENGTH_SHORT).show();
             return;
         }
 
@@ -199,8 +201,8 @@ public class BriefOrderActivity extends androidx.appcompat.app.AppCompatActivity
         if ("custom".equals(selectedRatio)) {
             String customVal = inputCustomRatio != null ? inputCustomRatio.getText().toString().trim() : "";
             if (customVal.isEmpty()) {
-                if (inputCustomRatio != null) inputCustomRatio.setError("Tuliskan rasio kustom Anda");
-                Toast.makeText(this, "Tuliskan rasio atau format kustom Anda", Toast.LENGTH_SHORT).show();
+                if (inputCustomRatio != null) inputCustomRatio.setError(getString(R.string.brief_custom_ratio_req));
+                Toast.makeText(this, getString(R.string.brief_custom_ratio_req), Toast.LENGTH_SHORT).show();
                 return;
             }
             finalRatio = "Custom (" + customVal + ")";
@@ -214,11 +216,24 @@ public class BriefOrderActivity extends androidx.appcompat.app.AppCompatActivity
 
         final String finalFullBrief = fullBrief;
 
+        if (isUploadingFile) {
+            Toast.makeText(this, getString(R.string.brief_wait_upload), Toast.LENGTH_SHORT).show();
+            return;
+        }
+        if (isSubmitting) return;
+        isSubmitting = true;
+        View btnSubmitBrief = findViewById(R.id.btn_submit_brief);
+        if (btnSubmitBrief != null) btnSubmitBrief.setEnabled(false);
+
         db.collection("user").document(uid).get().addOnSuccessListener(me -> {
+            if (isFinishing() || isDestroyed()) return;
             String clientName = safe(me.getString("nama"), email);
             String clientPhoto = safe(me.getString("fotoProfil"), "");
 
             db.collection("user").document(editorId).get().addOnSuccessListener(ed -> {
+                isSubmitting = false;
+                if (btnSubmitBrief != null) btnSubmitBrief.setEnabled(true);
+                if (isFinishing() || isDestroyed()) return;
                 String editorPhoto = safe(ed.getString("fotoProfil"), "");
 
                 Intent pay = new Intent(this, PaymentActivity.class);
@@ -241,8 +256,16 @@ public class BriefOrderActivity extends androidx.appcompat.app.AppCompatActivity
                 pay.putExtra("fileUrl", fileUrl);
                 pay.putExtra("fileLocalUri", fileUri == null ? "" : fileUri.toString());
                 startActivity(pay);
-            }).addOnFailureListener(e -> Toast.makeText(this, "Gagal memuat editor: " + e.getMessage(), Toast.LENGTH_LONG).show());
-        }).addOnFailureListener(e -> Toast.makeText(this, "Gagal memuat profil: " + e.getMessage(), Toast.LENGTH_LONG).show());
+            }).addOnFailureListener(e -> {
+                isSubmitting = false;
+                if (btnSubmitBrief != null) btnSubmitBrief.setEnabled(true);
+                Toast.makeText(this, "Gagal memuat editor: " + e.getMessage(), Toast.LENGTH_LONG).show();
+            });
+        }).addOnFailureListener(e -> {
+            isSubmitting = false;
+            if (btnSubmitBrief != null) btnSubmitBrief.setEnabled(true);
+            Toast.makeText(this, "Gagal memuat profil: " + e.getMessage(), Toast.LENGTH_LONG).show();
+        });
     }
 
     @Override
@@ -260,6 +283,7 @@ public class BriefOrderActivity extends androidx.appcompat.app.AppCompatActivity
 
             fileUrl = "";
             fileBase64 = "";
+            isUploadingFile = true;
 
             if (btnUploadFile != null) {
                 btnUploadFile.setText("Memproses berkas...\n" + fileName);
@@ -269,6 +293,7 @@ public class BriefOrderActivity extends androidx.appcompat.app.AppCompatActivity
             CloudinaryUtil.uploadUri(this, fileUri, "mediamatch/order_bahan", new CloudinaryUtil.Callback() {
                 @Override
                 public void onSuccess(String url, String publicId, String name, String mime) {
+                    isUploadingFile = false;
                     fileUrl = url;
                     fileName = name;
                     fileMime = mime;
@@ -280,6 +305,7 @@ public class BriefOrderActivity extends androidx.appcompat.app.AppCompatActivity
 
                 @Override
                 public void onError(String message) {
+                    isUploadingFile = false;
                     fileUrl = "";
                     if (btnUploadFile != null) {
                         btnUploadFile.setText("Gagal mengunggah berkas\n" + message);

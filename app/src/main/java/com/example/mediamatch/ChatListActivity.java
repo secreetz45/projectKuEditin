@@ -30,6 +30,7 @@ public class ChatListActivity extends androidx.appcompat.app.AppCompatActivity {
 
     private ListenerRegistration chatListener;
     private final List<DocumentSnapshot> allChatDocs = new ArrayList<>();
+    private final List<java.util.AbstractMap.SimpleEntry<com.google.firebase.database.DatabaseReference, com.google.firebase.database.ValueEventListener>> presenceListeners = new ArrayList<>();
 
     @Override
     protected void onCreate(Bundle b) {
@@ -46,17 +47,20 @@ public class ChatListActivity extends androidx.appcompat.app.AppCompatActivity {
         ChatUnreadUtil.listenUnreadBadge((TextView) findViewById(R.id.nav_chat), true);
 
         if (searchChat != null) {
+            final android.os.Handler searchHandler = new android.os.Handler(android.os.Looper.getMainLooper());
+            final Runnable filterTask = this::filterChats;
             searchChat.addTextChangedListener(new TextWatcher() {
                 @Override public void beforeTextChanged(CharSequence s, int start, int count, int after) {}
                 @Override public void onTextChanged(CharSequence s, int start, int before, int count) {
-                    filterChats();
+                    searchHandler.removeCallbacks(filterTask);
+                    searchHandler.postDelayed(filterTask, 140);
                 }
                 @Override public void afterTextChanged(Editable s) {}
             });
         }
 
         if (auth.getCurrentUser() == null) {
-            showMessage("Silakan login terlebih dahulu");
+            showMessage(getString(R.string.common_login_required));
             return;
         }
         myId = auth.getCurrentUser().getUid();
@@ -67,12 +71,39 @@ public class ChatListActivity extends androidx.appcompat.app.AppCompatActivity {
     protected void onStart() {
         super.onStart();
         PresenceUtil.online();
+        if (chatListener == null && myId != null) {
+            loadChats();
+        }
+    }
+
+    @Override
+    protected void onResume() {
+        super.onResume();
+        LocaleUtil.syncLocaleOnResume(this);
+    }
+
+    @Override
+    protected void onStop() {
+        super.onStop();
+        if (chatListener != null) {
+            chatListener.remove();
+            chatListener = null;
+        }
+        clearPresenceListeners();
     }
 
     @Override
     protected void onDestroy() {
         super.onDestroy();
         if (chatListener != null) chatListener.remove();
+        clearPresenceListeners();
+    }
+
+    private void clearPresenceListeners() {
+        for (java.util.AbstractMap.SimpleEntry<com.google.firebase.database.DatabaseReference, com.google.firebase.database.ValueEventListener> entry : presenceListeners) {
+            entry.getKey().removeEventListener(entry.getValue());
+        }
+        presenceListeners.clear();
     }
 
     private void loadChats() {
@@ -85,7 +116,7 @@ public class ChatListActivity extends androidx.appcompat.app.AppCompatActivity {
                 .addSnapshotListener((snap, e) -> {
                     if (isFinishing()) return;
                     if (e != null) {
-                        showMessage("Gagal memuat chat: " + e.getMessage());
+                        showMessage(getString(R.string.common_load_failed, e.getMessage()));
                         return;
                     }
 
@@ -100,10 +131,11 @@ public class ChatListActivity extends androidx.appcompat.app.AppCompatActivity {
 
     private void filterChats() {
         if (container == null) return;
+        clearPresenceListeners();
         container.removeAllViews();
 
         if (allChatDocs.isEmpty()) {
-            showMessage("Belum ada riwayat chat\nBuka profil editor lalu tekan tombol Chat.");
+            showMessage(getString(R.string.chat_empty_list));
             return;
         }
 
@@ -116,7 +148,7 @@ public class ChatListActivity extends androidx.appcompat.app.AppCompatActivity {
             String editorName = safe(doc.getString("editorName"), "Editor");
             String clientName = safe(doc.getString("clientName"), "Client");
             String otherName = myId.equals(clientId) ? editorName : clientName;
-            String lastMessage = safe(doc.getString("lastMessage"), "Belum ada pesan");
+            String lastMessage = safe(doc.getString("lastMessage"), getString(R.string.chat_no_msg));
 
             boolean nameMatch = keyword.isEmpty() || otherName.toLowerCase().contains(keyword);
 
@@ -127,7 +159,7 @@ public class ChatListActivity extends androidx.appcompat.app.AppCompatActivity {
         }
 
         if (shownCount == 0) {
-            showMessage("Obrolan tidak ditemukan");
+            showMessage(getString(R.string.chat_search_empty));
         }
     }
 
@@ -138,7 +170,7 @@ public class ChatListActivity extends androidx.appcompat.app.AppCompatActivity {
         String editorName = safe(doc.getString("editorName"), "Editor");
         String clientName = safe(doc.getString("clientName"), "Client");
         String otherName = myId.equals(clientId) ? editorName : clientName;
-        String last = safe(doc.getString("lastMessage"), "Belum ada pesan");
+        String last = safe(doc.getString("lastMessage"), getString(R.string.chat_no_msg));
 
         LinearLayout card = new LinearLayout(this);
         card.setOrientation(LinearLayout.HORIZONTAL);
@@ -191,23 +223,26 @@ public class ChatListActivity extends androidx.appcompat.app.AppCompatActivity {
                 }
             });
 
-            FirebaseDatabase.getInstance().getReference("status").child(otherId)
-                    .addValueEventListener(new com.google.firebase.database.ValueEventListener() {
-                        @Override public void onDataChange(com.google.firebase.database.DataSnapshot snapshot) {
-                            String state = snapshot.child("state").getValue(String.class);
-                            Long last = snapshot.child("lastChanged").getValue(Long.class);
-                            if (PresenceUtil.isFreshOnline(state, last)) {
-                                statusView.setText("Online");
-                                statusView.setTextColor(Color.parseColor("#22C55E"));
-                            } else {
-                                statusView.setText(PresenceUtil.lastOnlineText(last));
-                                statusView.setTextColor(Color.parseColor("#64748B"));
-                            }
-                        }
-                        @Override public void onCancelled(com.google.firebase.database.DatabaseError error) {
-                            statusView.setText("Offline");
-                        }
-                    });
+            com.google.firebase.database.DatabaseReference ref = FirebaseDatabase.getInstance().getReference("status").child(otherId);
+            com.google.firebase.database.ValueEventListener vel = new com.google.firebase.database.ValueEventListener() {
+                @Override public void onDataChange(com.google.firebase.database.DataSnapshot snapshot) {
+                    if (isFinishing() || isDestroyed()) return;
+                    String state = snapshot.child("state").getValue(String.class);
+                    Long last = snapshot.child("lastChanged").getValue(Long.class);
+                    if (PresenceUtil.isFreshOnline(state, last)) {
+                        statusView.setText("Online");
+                        statusView.setTextColor(Color.parseColor("#22C55E"));
+                    } else {
+                        statusView.setText(PresenceUtil.lastOnlineText(ChatListActivity.this, last));
+                        statusView.setTextColor(getResources().getColor(R.color.textMuted));
+                    }
+                }
+                @Override public void onCancelled(com.google.firebase.database.DatabaseError error) {
+                    if (!isFinishing() && !isDestroyed()) statusView.setText(getString(R.string.presence_offline));
+                }
+            };
+            ref.addValueEventListener(vel);
+            presenceListeners.add(new java.util.AbstractMap.SimpleEntry<>(ref, vel));
         }
 
         card.setOnClickListener(v -> {
@@ -241,8 +276,9 @@ public class ChatListActivity extends androidx.appcompat.app.AppCompatActivity {
 
     private void showMessage(String msg) {
         if (container == null) return;
+        clearPresenceListeners();
         container.removeAllViews();
-        TextView tv = text(msg, 15, Color.parseColor("#64748B"), false);
+        TextView tv = text(msg, 15, getResources().getColor(R.color.textMuted), false);
         tv.setGravity(Gravity.CENTER);
         tv.setPadding(dp(18), dp(30), dp(18), dp(30));
         tv.setBackgroundResource(R.drawable.bg_empty_state);

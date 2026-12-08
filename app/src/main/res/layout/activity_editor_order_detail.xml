@@ -36,14 +36,7 @@
                 android:textColor="@color/textPrimary"
                 android:layout_width="wrap_content"
                 android:layout_height="wrap_content"
-                android:text="Console Proyek Editor" />
-            <TextView
-                android:textSize="11sp"
-                android:textColor="@color/textMuted"
-                android:layout_width="wrap_content"
-                android:layout_height="wrap_content"
-                android:layout_marginTop="1dp"
-                android:text="Studio Workspace &amp; Delivery" />
+                android:text="@string/ed_ord_title" />
         </LinearLayout>
     </RelativeLayout>
     <View
@@ -78,7 +71,7 @@
                     android:id="@+id/txt_editor_title"
                     android:layout_width="match_parent"
                     android:layout_height="wrap_content"
-                    android:text="Judul Proyek Video" />
+                    android:text="@string/order_proj_title" />
                 <LinearLayout
                     android:orientation="horizontal"
                     android:layout_width="match_parent"
@@ -90,7 +83,7 @@
                         android:id="@+id/txt_editor_client"
                         android:layout_width="0dp"
                         android:layout_height="wrap_content"
-                        android:text="Klien: -"
+                        android:text="-"
                         android:layout_weight="1" />
                     <TextView
                         android:textSize="11sp"
@@ -104,7 +97,7 @@
                         android:paddingBottom="3dp"
                         android:layout_width="wrap_content"
                         android:layout_height="wrap_content"
-                        android:text="Paket Jasa" />
+                        android:text="@string/form_video_pkg_default" />
                 </LinearLayout>
                 <View
                     android:background="@color/borderLight"
@@ -127,7 +120,7 @@
                             android:textColor="@color/textMuted"
                             android:layout_width="wrap_content"
                             android:layout_height="wrap_content"
-                            android:text="Nilai Kontrak Klien" />
+                            android:text="@string/ed_ord_contract" />
                         <TextView
                             android:textSize="15sp"
                             android:textStyle="bold"
@@ -148,7 +141,7 @@
                             android:textColor="@color/textMuted"
                             android:layout_width="wrap_content"
                             android:layout_height="wrap_content"
-                            android:text="Pendapatan Bersih (Net)" />
+                            android:text="@string/ed_ord_net" />
                         <TextView
                             android:textSize="18sp"
                             android:textStyle="bold"
@@ -181,7 +174,7 @@
                         android:textColor="@color/colorPrimary"
                         android:layout_width="wrap_content"
                         android:layout_height="wrap_content"
-                        android:text="Lihat Bukti Transaksi"
+                        android:text="@string/order_view_receipt"
                         android:layout_marginStart="8dp" />
                 </LinearLayout>
                 <View
@@ -200,7 +193,7 @@
                         android:id="@+id/txt_pipeline_section_title"
                         android:layout_width="wrap_content"
                         android:layout_height="wrap_content"
-                        android:text="WORKFLOW PRODUKSI KREATIF"
+                        android:text="@string/order_workflow_section"
                         android:layout_alignParentStart="true" />
                     <TextView
                         android:textSize="10sp"
@@ -223,6 +216,9 @@
                         android:orientation="vertical"
                         android:id="@+id/step_pipeline_1"
                         android:background="@drawable/bg_pipeline_step_active"
+                        android:foreground="?attr/selectableItemBackground"
+                        android:clickable="true"
+                        android:focusable="true"
                         android:paddingLeft="4dp"
                         android:paddingTop="8dp"
                         android:paddingRight="4dp"
@@ -255,6 +251,9 @@
                         android:orientation="vertical"
                         android:id="@+id/step_pipeline_2"
                         android:background="@drawable/bg_pipeline_step_inactive"
+                        android:foreground="?attr/selectableItemBackground"
+                        android:clickable="true"
+                        android:focusable="true"
                         android:paddingLeft="4dp"
                         android:paddingTop="8dp"
                         android:paddingRight="4dp"
@@ -287,6 +286,9 @@
                         android:orientation="vertical"
                         android:id="@+id/step_pipeline_3"
                         android:background="@drawable/bg_pipeline_step_inactive"
+                        android:foreground="?attr/selectableItemBackground"
+                        android:clickable="true"
+                        android:focusable="true"
                         android:paddingLeft="4dp"
                         android:paddingTop="8dp"
                         android:paddingRight="4dp"
@@ -319,6 +321,9 @@
                         android:orientation="vertical"
                         android:id="@+id/step_pipeline_4"
                         android:background="@drawable/bg_pipeline_step_inactive"
+                        android:foreground="?attr/selectableItemBackground"
+                        android:clickable="true"
+                        android:focusable="true"
                         android:paddingLeft="4dp"
                         android:paddingTop="8dp"
                         android:paddingRight="4dp"
@@ -346,6 +351,29 @@
                             android:text="Master 4K" />
                     </LinearLayout>
                 </LinearLayout>
+                <TextView
+                    android:textSize="11sp"
+                    android:textColor="@color/textMuted"
+                    android:id="@+id/txt_workflow_editor_hint"
+                    android:visibility="gone"
+                    android:layout_width="match_parent"
+                    android:layout_height="wrap_content"
+                    android:layout_marginTop="8dp"
+                    android:text="@string/ed_ord_workflow_hint" />
+                <TextView
+                    android:textSize="12sp"
+                    android:textStyle="bold"
+                    android:textColor="@color/colorPrimary"
+                    android:gravity="center"
+                    android:id="@+id/btn_edit_workflow"
+                    android:background="@drawable/bg_btn_secondary"
+                    android:focusable="true"
+                    android:clickable="true"
+                    android:visibility="gone"
+                    android:layout_width="match_parent"
+                    android:layout_height="38dp"
+                    android:layout_marginTop="8dp"
+                    android:text="@string/ed_ord_edit_workflow" />
                 <LinearLayout
                     android:gravity="center_vertical"
                     android:orientation="horizontal"
@@ -411,7 +439,7 @@
                     android:textColor="@color/colorPrimary"
                     android:layout_width="wrap_content"
                     android:layout_height="wrap_content"
-                    android:text="INSTRUKSI BRIEF DARI KLIEN" />
+                    android:text="@string/ed_ord_brief" />
                 <TextView
                     android:textSize="14sp"
                     android:textColor="@color/textPrimary"
@@ -439,7 +467,7 @@
                         android:id="@+id/txt_open_bahan_label"
                         android:layout_width="wrap_content"
                         android:layout_height="wrap_content"
-                        android:text="Unduh File Bahan Mentah" />
+                        android:text="@string/ed_ord_download_raw" />
                 </LinearLayout>
                 <LinearLayout
                     android:gravity="center"
@@ -458,7 +486,7 @@
                         android:id="@+id/txt_open_cloud_link_label"
                         android:layout_width="wrap_content"
                         android:layout_height="wrap_content"
-                        android:text="Buka Link Bahan Cloud (Google Drive / Dropbox)" />
+                        android:text="@string/ed_ord_open_cloud" />
                 </LinearLayout>
                 <LinearLayout
                     android:gravity="center"
@@ -476,7 +504,7 @@
                         android:textColor="@color/colorPrimary"
                         android:layout_width="wrap_content"
                         android:layout_height="wrap_content"
-                        android:text="Salin Link Bahan ke Clipboard" />
+                        android:text="@string/ed_ord_copy_cloud" />
                 </LinearLayout>
             </LinearLayout>
             <LinearLayout
@@ -493,7 +521,7 @@
                     android:id="@+id/txt_delivery_section_title"
                     android:layout_width="wrap_content"
                     android:layout_height="wrap_content"
-                    android:text="PENGIRIMAN &amp; UPDATE STATUS PROYEK" />
+                    android:text="@string/ed_ord_update_sec" />
                 <LinearLayout
                     android:orientation="horizontal"
                     android:id="@+id/layout_status_actions"
@@ -511,7 +539,7 @@
                         android:clickable="true"
                         android:layout_width="0dp"
                         android:layout_height="50dp"
-                        android:text="Konfirmasi Order"
+                        android:text="@string/ed_ord_confirm"
                         android:layout_weight="1"
                         android:layout_marginEnd="6dp" />
                     <TextView
@@ -526,7 +554,7 @@
                         android:clickable="true"
                         android:layout_width="0dp"
                         android:layout_height="50dp"
-                        android:text="Siap Review"
+                        android:text="@string/ed_ord_ready_review"
                         android:layout_weight="1"
                         android:layout_marginEnd="6dp" />
                     <TextView
@@ -541,7 +569,7 @@
                         android:clickable="true"
                         android:layout_width="0dp"
                         android:layout_height="50dp"
-                        android:text="Selesaikan Proyek"
+                        android:text="@string/ed_ord_finish"
                         android:layout_weight="1" />
                 </LinearLayout>
                 <LinearLayout
@@ -559,7 +587,7 @@
                         android:id="@+id/btn_accept_revision"
                         android:layout_width="wrap_content"
                         android:layout_height="wrap_content"
-                        android:text="Terima Revisi &amp; Kerjakan Ulang" />
+                        android:text="@string/ed_ord_accept_rev" />
                 </LinearLayout>
                 <LinearLayout
                     android:gravity="center"
@@ -578,7 +606,7 @@
                         android:id="@+id/txt_upload_result_label"
                         android:layout_width="wrap_content"
                         android:layout_height="wrap_content"
-                        android:text="Upload / Kirim File Hasil Proyek" />
+                        android:text="@string/ed_ord_upload_res" />
                 </LinearLayout>
                 <LinearLayout
                     android:gravity="center"
@@ -596,7 +624,7 @@
                         android:textColor="@color/textPrimary"
                         android:layout_width="wrap_content"
                         android:layout_height="wrap_content"
-                        android:text="Atur Persentase Progres (0% - 100%)" />
+                        android:text="@string/ed_ord_set_progress" />
                 </LinearLayout>
                 <LinearLayout
                     android:gravity="center"
@@ -614,7 +642,7 @@
                         android:textColor="@color/textPrimary"
                         android:layout_width="wrap_content"
                         android:layout_height="wrap_content"
-                        android:text="Kirim Hasil via Link Cloud (Drive / Dropbox)" />
+                        android:text="@string/ed_ord_send_link" />
                 </LinearLayout>
                 <LinearLayout
                     android:gravity="center"
@@ -633,7 +661,7 @@
                         android:id="@+id/txt_open_result_label"
                         android:layout_width="wrap_content"
                         android:layout_height="wrap_content"
-                        android:text="Lihat File Hasil Video" />
+                        android:text="@string/ed_ord_view_result" />
                 </LinearLayout>
             </LinearLayout>
         </LinearLayout>

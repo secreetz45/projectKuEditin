@@ -1,7 +1,7 @@
 package com.example.mediamatch;
 
 import android.app.Activity;
-import android.app.AlertDialog;
+import androidx.appcompat.app.AlertDialog;
 import android.content.Intent;
 import android.graphics.Color;
 import android.os.Bundle;
@@ -129,13 +129,13 @@ public class ClientOrderDetailActivity extends androidx.appcompat.app.AppCompatA
 
     private void load() {
         if (orderId == null || orderId.isEmpty()) {
-            Toast.makeText(this, "Order tidak ditemukan", Toast.LENGTH_SHORT).show();
+            Toast.makeText(this, getString(R.string.ed_ord_not_found), Toast.LENGTH_SHORT).show();
             finish();
             return;
         }
         db.collection("orders").document(orderId).get()
                 .addOnSuccessListener(this::render)
-                .addOnFailureListener(e -> Toast.makeText(this, "Gagal memuat: " + e.getMessage(), Toast.LENGTH_LONG).show());
+                .addOnFailureListener(e -> Toast.makeText(this, getString(R.string.common_load_failed, e.getMessage()), Toast.LENGTH_LONG).show());
     }
 
     private void render(DocumentSnapshot d) {
@@ -172,7 +172,7 @@ public class ClientOrderDetailActivity extends androidx.appcompat.app.AppCompatA
 
         String deadline = "-";
         if (d.getTimestamp("deadline") != null) {
-            deadline = new SimpleDateFormat("dd MMMM yyyy", new Locale("id", "ID")).format(d.getTimestamp("deadline").toDate());
+            deadline = new SimpleDateFormat("dd MMMM yyyy", Locale.getDefault()).format(d.getTimestamp("deadline").toDate());
         }
 
         // Bind data to views
@@ -185,11 +185,11 @@ public class ClientOrderDetailActivity extends androidx.appcompat.app.AppCompatA
         if (txtProgress != null) txtProgress.setText(progressVal + "%");
 
         // Creative Workflow & Pipeline Update
-        updateCreativePipeline(currentJudul, currentPackage, status, progressVal);
+        updateCreativePipeline(d, currentJudul, currentPackage, status, progressVal);
 
         TextView txtHeaderOrderInfo = findViewById(R.id.txt_header_order_info);
         if (txtHeaderOrderInfo != null) {
-            txtHeaderOrderInfo.setText("Pesanan " + currentPackage + " • " + editorName);
+            txtHeaderOrderInfo.setText(getString(R.string.client_ord_header_fmt, currentPackage, editorName));
         }
 
         String paymentCode = safe(d.getString("paymentCode"), "#ORD-" + (orderId != null && !orderId.isEmpty() ? (orderId.length() > 6 ? orderId.substring(orderId.length() - 6).toUpperCase(Locale.ROOT) : orderId.toUpperCase(Locale.ROOT)) : "966736"));
@@ -203,15 +203,15 @@ public class ClientOrderDetailActivity extends androidx.appcompat.app.AppCompatA
 
         // Result Button Status
         boolean hasResult = !resultUrl.isEmpty() || !resultBase64.isEmpty();
-        boolean isDone = status.toLowerCase().contains("selesai");
+        boolean isDone = status.toLowerCase().contains("selesai") || status.toLowerCase().contains("done") || status.toLowerCase().contains("completed");
 
         String resultText;
         if (!hasResult) {
-            resultText = "File hasil belum dikirim editor";
+            resultText = getString(R.string.client_ord_no_result);
         } else if (resultPaid || remainingPayment <= 0) {
-            resultText = "Preview / Download File Hasil (" + resultName + ")";
+            resultText = getString(R.string.client_ord_preview_result, resultName);
         } else {
-            resultText = "Preview hasil terkunci (Lunasi " + rupiah(remainingPayment) + ")";
+            resultText = getString(R.string.client_ord_preview_locked, rupiah(remainingPayment));
         }
 
         if (btnOpenResult != null) {
@@ -239,11 +239,11 @@ public class ClientOrderDetailActivity extends androidx.appcompat.app.AppCompatA
 
         if (btnGiveRating != null) {
             if (alreadyRated) {
-                btnGiveRating.setText("Rating Sudah Diberikan");
+                btnGiveRating.setText(getString(R.string.client_ord_rated));
                 btnGiveRating.setEnabled(false);
-                btnGiveRating.setTextColor(Color.parseColor("#64748B"));
+                btnGiveRating.setTextColor(getResources().getColor(R.color.textMuted));
             } else {
-                btnGiveRating.setText("Beri Penilaian & Rating untuk Editor");
+                btnGiveRating.setText(getString(R.string.client_ord_give_rating));
                 btnGiveRating.setEnabled(true);
                 btnGiveRating.setTextColor(getResources().getColor(R.color.colorPrimary));
                 btnGiveRating.setOnClickListener(v -> showRatingDialog());
@@ -251,8 +251,12 @@ public class ClientOrderDetailActivity extends androidx.appcompat.app.AppCompatA
         }
     }
 
+    private boolean isAcceptingProject = false;
+
     private void acceptProjectAndFinish() {
-        if (orderId == null || orderId.isEmpty()) return;
+        if (orderId == null || orderId.isEmpty() || isAcceptingProject) return;
+        isAcceptingProject = true;
+        if (btnAcceptProject != null) btnAcceptProject.setEnabled(false);
 
         Map<String, Object> update = new HashMap<>();
         update.put("status", "Selesai");
@@ -261,6 +265,8 @@ public class ClientOrderDetailActivity extends androidx.appcompat.app.AppCompatA
 
         db.collection("orders").document(orderId).update(update)
                 .addOnSuccessListener(v -> {
+                    isAcceptingProject = false;
+                    if (isFinishing() || isDestroyed()) return;
                     long platformFee = (totalPrice * 10) / 100;
                     long editorNetRevenue = totalPrice - platformFee;
 
@@ -269,11 +275,15 @@ public class ClientOrderDetailActivity extends androidx.appcompat.app.AppCompatA
                                 .update("saldo", FieldValue.increment(editorNetRevenue));
                     }
 
-                    Toast.makeText(this, "Selamat! Proyek diterima & telah selesai.", Toast.LENGTH_SHORT).show();
+                    Toast.makeText(this, getString(R.string.client_ord_completed_toast), Toast.LENGTH_SHORT).show();
                     load();
                     showRatingDialog();
                 })
-                .addOnFailureListener(e -> Toast.makeText(this, "Gagal memperbarui status: " + e.getMessage(), Toast.LENGTH_SHORT).show());
+                .addOnFailureListener(e -> {
+                    isAcceptingProject = false;
+                    if (btnAcceptProject != null) btnAcceptProject.setEnabled(true);
+                    Toast.makeText(this, getString(R.string.common_update_failed, e.getMessage()), Toast.LENGTH_SHORT).show();
+                });
     }
 
     private void requestRevision() {
@@ -285,7 +295,7 @@ public class ClientOrderDetailActivity extends androidx.appcompat.app.AppCompatA
 
         db.collection("orders").document(orderId).update(update)
                 .addOnSuccessListener(v -> {
-                    Toast.makeText(this, "Pengajuan revisi terkirim ke editor. Buka chat untuk diskusi revisi.", Toast.LENGTH_LONG).show();
+                    Toast.makeText(this, getString(R.string.client_ord_revision_toast), Toast.LENGTH_LONG).show();
                     load();
 
                     Intent i = new Intent(this, ChatRoomActivity.class);
@@ -293,7 +303,7 @@ public class ClientOrderDetailActivity extends androidx.appcompat.app.AppCompatA
                     i.putExtra("otherName", editorName);
                     startActivity(i);
                 })
-                .addOnFailureListener(e -> Toast.makeText(this, "Gagal mengajukan revisi: " + e.getMessage(), Toast.LENGTH_SHORT).show());
+                .addOnFailureListener(e -> Toast.makeText(this, getString(R.string.common_update_failed, e.getMessage()), Toast.LENGTH_SHORT).show());
     }
 
     private void openResultPreview() {
@@ -311,6 +321,7 @@ public class ClientOrderDetailActivity extends androidx.appcompat.app.AppCompatA
     @Override
     protected void onResume() {
         super.onResume();
+        if (LocaleUtil.syncLocaleOnResume(this)) return;
         if (orderId != null) load();
     }
 
@@ -320,11 +331,11 @@ public class ClientOrderDetailActivity extends androidx.appcompat.app.AppCompatA
         box.setPadding(dp(22), dp(22), dp(22), dp(22));
         box.setBackgroundColor(getResources().getColor(R.color.cardSurface));
 
-        TextView title = text("Bagaimana hasil kerjanya?", 18, getResources().getColor(R.color.textPrimary), true);
+        TextView title = text(getString(R.string.client_ord_rating_title), 18, getResources().getColor(R.color.textPrimary), true);
         title.setGravity(Gravity.CENTER);
         box.addView(title);
 
-        TextView sub = text("Berikan penilaian & ulasan untuk " + safe(editorName, "Editor"), 13, getResources().getColor(R.color.textMuted), false);
+        TextView sub = text(getString(R.string.client_ord_rating_sub, safe(editorName, "Editor")), 13, getResources().getColor(R.color.textMuted), false);
         sub.setGravity(Gravity.CENTER);
         sub.setPadding(0, dp(4), 0, 0);
         box.addView(sub);
@@ -354,7 +365,7 @@ public class ClientOrderDetailActivity extends androidx.appcompat.app.AppCompatA
         box.addView(stars);
 
         EditText review = new EditText(this);
-        review.setHint("Tulis ulasan pengalaman Anda mengenai hasil proyek ini...");
+        review.setHint(getString(R.string.client_ord_rating_hint));
         review.setMinLines(3);
         review.setGravity(Gravity.TOP | Gravity.START);
         review.setBackgroundResource(R.drawable.bg_input);
@@ -367,17 +378,17 @@ public class ClientOrderDetailActivity extends androidx.appcompat.app.AppCompatA
 
         AlertDialog dialog = new AlertDialog.Builder(this)
                 .setView(box)
-                .setNegativeButton("Nanti", null)
-                .setPositiveButton("Kirim Penilaian", null)
+                .setNegativeButton(getString(R.string.common_cancel), null)
+                .setPositiveButton(getString(R.string.client_ord_rating_send), null)
                 .create();
 
         dialog.setOnShowListener(d -> {
             dialog.getButton(AlertDialog.BUTTON_POSITIVE).setTextColor(getResources().getColor(R.color.colorPrimary));
-            dialog.getButton(AlertDialog.BUTTON_NEGATIVE).setTextColor(getResources().getColor(R.color.textMuted));
+            dialog.getButton(AlertDialog.BUTTON_NEGATIVE).setTextColor(getResources().getColor(R.color.textSecondary));
             dialog.getButton(AlertDialog.BUTTON_POSITIVE).setOnClickListener(v -> {
                 String comment = review.getText().toString().trim();
                 if (comment.isEmpty()) {
-                    Toast.makeText(this, "Mohon berikan ulasan singkat", Toast.LENGTH_SHORT).show();
+                    Toast.makeText(this, getString(R.string.client_ord_rating_empty), Toast.LENGTH_SHORT).show();
                     return;
                 }
                 submitRating(rating[0], comment);
@@ -442,16 +453,16 @@ public class ClientOrderDetailActivity extends androidx.appcompat.app.AppCompatA
                     m.put("reviewCount", count);
                     db.collection("user").document(editorId).update(m)
                             .addOnSuccessListener(v -> {
-                                Toast.makeText(this, "Terima kasih, rating berhasil dikirim", Toast.LENGTH_LONG).show();
+                                Toast.makeText(this, getString(R.string.client_ord_rating_thanks), Toast.LENGTH_LONG).show();
                                 load();
                             })
                             .addOnFailureListener(e -> {
-                                Toast.makeText(this, "Rating berhasil dikirim", Toast.LENGTH_LONG).show();
+                                Toast.makeText(this, getString(R.string.client_ord_rating_thanks), Toast.LENGTH_LONG).show();
                                 load();
                             });
                 })
                 .addOnFailureListener(e -> {
-                    Toast.makeText(this, "Rating berhasil dikirim", Toast.LENGTH_LONG).show();
+                    Toast.makeText(this, getString(R.string.client_ord_rating_thanks), Toast.LENGTH_LONG).show();
                     load();
                 });
     }
@@ -478,25 +489,26 @@ public class ClientOrderDetailActivity extends androidx.appcompat.app.AppCompatA
         return NumberFormat.getCurrencyInstance(new Locale("in", "ID")).format(v).replace(",00", "");
     }
 
-    private void updateCreativePipeline(String judul, String paket, String status, long progressVal) {
-        CreativeWorkflowHelper.CreativeWorkflow wf = CreativeWorkflowHelper.getWorkflow(judul, paket);
+    private void updateCreativePipeline(DocumentSnapshot doc, String judul, String paket, String status, long progressVal) {
+        CreativeWorkflowHelper.CreativeWorkflow wf = CreativeWorkflowHelper.getWorkflow(this, judul, paket);
+        CreativeWorkflowHelper.applyCustomWorkflow(wf, doc);
         if (txtPipelineSectionTitle != null) txtPipelineSectionTitle.setText(wf.sectionTitle);
         if (txtResultSectionTitle != null) txtResultSectionTitle.setText(wf.resultHeaderTitle);
 
         int stageIndex;
         String stLow = status.toLowerCase(Locale.ROOT);
-        if (stLow.contains("selesai") || progressVal >= 100) {
+        if (stLow.contains("selesai") || stLow.contains("done") || stLow.contains("completed")) {
             stageIndex = 3;
         } else if (stLow.contains("review") || progressVal >= 75) {
             stageIndex = 2;
-        } else if (stLow.contains("proses") || progressVal >= 25) {
+        } else if (progressVal >= 40) {
             stageIndex = 1;
         } else {
             stageIndex = 0;
         }
 
         if (txtPipelineStageLabel != null) {
-            txtPipelineStageLabel.setText("STAGE " + (stageIndex + 1) + " / 4");
+            txtPipelineStageLabel.setText(getString(R.string.ed_ord_stage_label, stageIndex + 1));
         }
 
         View[] steps = {stepPipeline1, stepPipeline2, stepPipeline3, stepPipeline4};
@@ -544,11 +556,11 @@ public class ClientOrderDetailActivity extends androidx.appcompat.app.AppCompatA
         box.setPadding(dp(22), dp(22), dp(22), dp(22));
         box.setBackgroundColor(getResources().getColor(R.color.cardSurface));
 
-        TextView title = text("BUKTI TRANSAKSI ESCROW", 16, getResources().getColor(R.color.colorPrimary), true);
+        TextView title = text(getString(R.string.client_ord_receipt_title), 16, getResources().getColor(R.color.colorPrimary), true);
         title.setGravity(Gravity.CENTER);
         box.addView(title);
 
-        TextView sub = text("KuEditin Creative Marketplace", 12, getResources().getColor(R.color.textMuted), false);
+        TextView sub = text(getString(R.string.ed_ord_receipt_sub), 12, getResources().getColor(R.color.textMuted), false);
         sub.setGravity(Gravity.CENTER);
         sub.setPadding(0, dp(2), 0, dp(14));
         box.addView(sub);
@@ -561,12 +573,12 @@ public class ClientOrderDetailActivity extends androidx.appcompat.app.AppCompatA
         rows.setOrientation(LinearLayout.VERTICAL);
         rows.setPadding(0, dp(12), 0, dp(12));
 
-        rows.addView(createReceiptRow("Kode Transaksi", paymentCode, true));
-        rows.addView(createReceiptRow("Paket Jasa", paket, false));
-        rows.addView(createReceiptRow("Proyek", judul, false));
-        rows.addView(createReceiptRow("Total Nilai", rupiah(totalPrice), true));
-        rows.addView(createReceiptRow("Status Proteksi", "Diamankan Escrow", false));
-        rows.addView(createReceiptRow("Status Order", status, false));
+        rows.addView(createReceiptRow(getString(R.string.order_tx_code), paymentCode, true));
+        rows.addView(createReceiptRow(getString(R.string.ed_ord_receipt_pkg), paket, false));
+        rows.addView(createReceiptRow(getString(R.string.ed_ord_receipt_proj), judul, false));
+        rows.addView(createReceiptRow(getString(R.string.order_total_cost), rupiah(totalPrice), true));
+        rows.addView(createReceiptRow(getString(R.string.order_escrow_status), getString(R.string.client_ord_receipt_protected), false));
+        rows.addView(createReceiptRow(getString(R.string.ed_ord_receipt_status), LocaleUtil.localizeOrderStatus(this, status), false));
 
         box.addView(rows);
 
@@ -574,14 +586,14 @@ public class ClientOrderDetailActivity extends androidx.appcompat.app.AppCompatA
         div2.setBackgroundColor(getResources().getColor(R.color.borderLight));
         box.addView(div2, new LinearLayout.LayoutParams(-1, dp(1)));
 
-        TextView note = text("Dana Anda disimpan secara aman di rekening escrow KuEditin hingga pesanan disetujui.", 11, getResources().getColor(R.color.textMuted), false);
+        TextView note = text(getString(R.string.client_ord_receipt_note), 11, getResources().getColor(R.color.textMuted), false);
         note.setGravity(Gravity.CENTER);
         note.setPadding(0, dp(12), 0, dp(16));
         box.addView(note);
 
         AlertDialog dialog = new AlertDialog.Builder(this)
                 .setView(box)
-                .setPositiveButton("Tutup", null)
+                .setPositiveButton(getString(R.string.common_close), null)
                 .create();
 
         dialog.setOnShowListener(d -> {

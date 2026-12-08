@@ -36,14 +36,7 @@
                 android:textColor="@color/textPrimary"
                 android:layout_width="wrap_content"
                 android:layout_height="wrap_content"
-                android:text="Detail Pesanan" />
-            <TextView
-                android:textSize="11sp"
-                android:textColor="@color/textMuted"
-                android:layout_width="wrap_content"
-                android:layout_height="wrap_content"
-                android:layout_marginTop="1dp"
-                android:text="Status &amp; Hasil Pengerjaan Video" />
+                android:text="@string/order_detail_title" />
         </LinearLayout>
     </RelativeLayout>
     <View
@@ -72,7 +65,8 @@
                 android:layout_width="match_parent"
                 android:layout_height="wrap_content"
                 android:layout_marginBottom="16dp"
-                android:text="Pantau tahapan editing, unduh hasil render, dan berikan revisi" />
+                android:visibility="gone"
+                android:text="Pantau progres dan review hasil." />
             <LinearLayout
                 android:orientation="vertical"
                 android:background="@drawable/bg_payment_card"
@@ -134,7 +128,7 @@
                             android:textColor="@color/textMuted"
                             android:layout_width="wrap_content"
                             android:layout_height="wrap_content"
-                            android:text="Total Biaya" />
+                            android:text="@string/order_total_cost" />
                         <TextView
                             android:textSize="17sp"
                             android:textStyle="bold"
@@ -160,7 +154,7 @@
                         android:textColor="@color/textMuted"
                         android:layout_width="wrap_content"
                         android:layout_height="wrap_content"
-                        android:text="Kode Transaksi"
+                        android:text="@string/order_tx_code"
                         android:layout_alignParentStart="true" />
                     <TextView
                         android:textSize="13sp"
@@ -181,7 +175,7 @@
                         android:textColor="@color/textMuted"
                         android:layout_width="wrap_content"
                         android:layout_height="wrap_content"
-                        android:text="Metode Pembayaran"
+                        android:text="@string/order_pay_method"
                         android:layout_alignParentStart="true" />
                     <TextView
                         android:textSize="13sp"
@@ -189,7 +183,7 @@
                         android:id="@+id/txt_payment_method"
                         android:layout_width="wrap_content"
                         android:layout_height="wrap_content"
-                        android:text="QRIS Standar Nasional Escrow"
+                        android:text="@string/order_qris_escrow"
                         android:layout_alignParentEnd="true" />
                 </RelativeLayout>
                 <RelativeLayout
@@ -201,7 +195,7 @@
                         android:textColor="@color/textMuted"
                         android:layout_width="wrap_content"
                         android:layout_height="wrap_content"
-                        android:text="Status Proteksi Escrow"
+                        android:text="@string/order_escrow_status"
                         android:layout_alignParentStart="true" />
                     <TextView
                         android:textSize="12sp"
@@ -209,7 +203,7 @@
                         android:textColor="@color/statusSuccessText"
                         android:layout_width="wrap_content"
                         android:layout_height="wrap_content"
-                        android:text="Diamankan di Rekening Bersama"
+                        android:text="@string/order_escrow_held"
                         android:layout_alignParentEnd="true" />
                 </RelativeLayout>
                 <View
@@ -238,7 +232,7 @@
                         android:textColor="@color/colorPrimary"
                         android:layout_width="wrap_content"
                         android:layout_height="wrap_content"
-                        android:text="Lihat Bukti Transaksi"
+                        android:text="@string/order_view_receipt"
                         android:layout_marginStart="8dp" />
                 </LinearLayout>
             </LinearLayout>
@@ -255,14 +249,14 @@
                     android:textColor="@color/colorPrimary"
                     android:layout_width="wrap_content"
                     android:layout_height="wrap_content"
-                    android:text="INFORMASI &amp; INSTRUKSI BRIEF" />
+                    android:text="@string/order_brief_section" />
                 <TextView
                     android:textSize="12sp"
                     android:textColor="@color/textMuted"
                     android:layout_width="wrap_content"
                     android:layout_height="wrap_content"
                     android:layout_marginTop="10dp"
-                    android:text="Judul Proyek Video" />
+                    android:text="@string/order_proj_title" />
                 <TextView
                     android:textSize="15sp"
                     android:textStyle="bold"
@@ -278,7 +272,7 @@
                     android:layout_width="wrap_content"
                     android:layout_height="wrap_content"
                     android:layout_marginTop="12dp"
-                    android:text="Catatan Instruksi Editing" />
+                    android:text="@string/order_proj_notes" />
                 <TextView
                     android:textSize="14sp"
                     android:textColor="@color/textPrimary"
@@ -308,7 +302,7 @@
                             android:textColor="@color/textMuted"
                             android:layout_width="wrap_content"
                             android:layout_height="wrap_content"
-                            android:text="Target Deadline" />
+                            android:text="@string/order_deadline" />
                         <TextView
                             android:textSize="14sp"
                             android:textStyle="bold"
@@ -330,7 +324,7 @@
                             android:textColor="@color/textMuted"
                             android:layout_width="wrap_content"
                             android:layout_height="wrap_content"
-                            android:text="Progres Studio" />
+                            android:text="@string/order_studio_progress" />
                         <TextView
                             android:textSize="15sp"
                             android:textStyle="bold"
@@ -358,7 +352,7 @@
                         android:id="@+id/txt_pipeline_section_title"
                         android:layout_width="wrap_content"
                         android:layout_height="wrap_content"
-                        android:text="WORKFLOW PRODUKSI KREATIF"
+                        android:text="@string/order_workflow_section"
                         android:layout_alignParentStart="true" />
                     <TextView
                         android:textSize="10sp"
@@ -570,7 +564,7 @@
                     android:id="@+id/txt_result_section_title"
                     android:layout_width="wrap_content"
                     android:layout_height="wrap_content"
-                    android:text="HASIL MASTER KARYA &amp; REVIEW" />
+                    android:text="@string/order_result_section" />
                 <com.google.android.material.card.MaterialCardView
                     android:id="@+id/btn_result_container"
                     android:layout_width="match_parent"
@@ -591,7 +585,7 @@
                         android:clickable="true"
                         android:layout_width="match_parent"
                         android:layout_height="match_parent"
-                        android:text="Preview / Unduh Hasil Proyek" />
+                        android:text="@string/order_preview_result" />
                 </com.google.android.material.card.MaterialCardView>
                 <LinearLayout
                     android:orientation="horizontal"
@@ -617,7 +611,7 @@
                             android:id="@+id/btn_accept_project"
                             android:layout_width="wrap_content"
                             android:layout_height="wrap_content"
-                            android:text="Setujui &amp; Selesai" />
+                            android:text="@string/order_approve_finish" />
                     </LinearLayout>
                     <LinearLayout
                         android:gravity="center"
@@ -636,7 +630,7 @@
                             android:id="@+id/btn_request_revision"
                             android:layout_width="wrap_content"
                             android:layout_height="wrap_content"
-                            android:text="Ajukan Revisi" />
+                            android:text="@string/order_req_revision" />
                     </LinearLayout>
                 </LinearLayout>
                 <LinearLayout
@@ -656,7 +650,7 @@
                         android:id="@+id/btn_give_rating"
                         android:layout_width="wrap_content"
                         android:layout_height="wrap_content"
-                        android:text="Beri Penilaian &amp; Ulasan" />
+                        android:text="@string/order_give_rating" />
                 </LinearLayout>
             </LinearLayout>
         </LinearLayout>

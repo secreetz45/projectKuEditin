@@ -1,7 +1,6 @@
 package com.example.mediamatch;
 
 import android.app.Activity;
-import android.app.AlertDialog;
 import android.content.Intent;
 import android.database.Cursor;
 import android.graphics.Bitmap;
@@ -69,6 +68,10 @@ public class ChatRoomActivity extends androidx.appcompat.app.AppCompatActivity {
 
     private Uri pendingImageUri = null;
     private String pendingFileName = "";
+    private com.google.firebase.firestore.ListenerRegistration messagesListener;
+    private com.google.firebase.database.DatabaseReference presenceRef;
+    private ValueEventListener presenceListener;
+    private String lastMessagesSignature = "";
 
     @Override
     protected void onCreate(Bundle b) {
@@ -113,7 +116,7 @@ public class ChatRoomActivity extends androidx.appcompat.app.AppCompatActivity {
 
         title.setText(getIntent().getStringExtra("otherName") == null ? "Chat" : getIntent().getStringExtra("otherName"));
         status.setText("Offline");
-        status.setTextColor(Color.parseColor("#64748B"));
+        status.setTextColor(getResources().getColor(R.color.textMuted));
         if (onlineDot != null) {
             onlineDot.setBackgroundResource(R.drawable.circle_gray_dot);
         }
@@ -144,12 +147,38 @@ public class ChatRoomActivity extends androidx.appcompat.app.AppCompatActivity {
     protected void onStart() {
         super.onStart();
         PresenceUtil.online();
+        if (messagesListener == null && chatId != null && !chatId.trim().isEmpty()) {
+            loadMessages();
+        }
     }
 
     @Override
     protected void onStop() {
         super.onStop();
         PresenceUtil.offline();
+        if (messagesListener != null) {
+            messagesListener.remove();
+            messagesListener = null;
+        }
+        detachPresenceListener();
+    }
+
+    @Override
+    protected void onDestroy() {
+        super.onDestroy();
+        if (messagesListener != null) {
+            messagesListener.remove();
+            messagesListener = null;
+        }
+        detachPresenceListener();
+    }
+
+    private void detachPresenceListener() {
+        if (presenceRef != null && presenceListener != null) {
+            presenceRef.removeEventListener(presenceListener);
+        }
+        presenceRef = null;
+        presenceListener = null;
     }
 
     private void openDirectChatWithUser(String targetId) {
@@ -224,34 +253,37 @@ public class ChatRoomActivity extends androidx.appcompat.app.AppCompatActivity {
     }
 
     private void listenPresence(String uid) {
+        detachPresenceListener();
         if (uid == null || uid.trim().isEmpty() || uid.equals(myId)) {
             status.setText("Offline");
-            status.setTextColor(Color.parseColor("#64748B"));
+            status.setTextColor(getResources().getColor(R.color.textMuted));
             if (onlineDot != null) onlineDot.setBackgroundResource(R.drawable.circle_gray_dot);
             return;
         }
-        FirebaseDatabase.getInstance().getReference("status").child(uid)
-                .addValueEventListener(new ValueEventListener() {
-                    @Override
-                    public void onDataChange(DataSnapshot snapshot) {
-                        String state = snapshot.child("state").getValue(String.class);
-                        Long last = snapshot.child("lastChanged").getValue(Long.class);
-                        if (PresenceUtil.isFreshOnline(state, last)) {
-                            status.setText("Online");
-                            status.setTextColor(Color.parseColor("#22C55E"));
-                            if (onlineDot != null) onlineDot.setBackgroundResource(R.drawable.circle_green_dot);
-                        } else {
-                            status.setText(PresenceUtil.lastSeenText(last));
-                            status.setTextColor(Color.parseColor("#64748B"));
-                            if (onlineDot != null) onlineDot.setBackgroundResource(R.drawable.circle_gray_dot);
-                        }
-                    }
+        presenceRef = FirebaseDatabase.getInstance().getReference("status").child(uid);
+        presenceListener = new ValueEventListener() {
+            @Override
+            public void onDataChange(DataSnapshot snapshot) {
+                if (isFinishing() || isDestroyed()) return;
+                String state = snapshot.child("state").getValue(String.class);
+                Long last = snapshot.child("lastChanged").getValue(Long.class);
+                if (PresenceUtil.isFreshOnline(state, last)) {
+                    status.setText("Online");
+                    status.setTextColor(Color.parseColor("#22C55E"));
+                    if (onlineDot != null) onlineDot.setBackgroundResource(R.drawable.circle_green_dot);
+                } else {
+                    status.setText(PresenceUtil.lastSeenText(ChatRoomActivity.this, last));
+                    status.setTextColor(getResources().getColor(R.color.textMuted));
+                    if (onlineDot != null) onlineDot.setBackgroundResource(R.drawable.circle_gray_dot);
+                }
+            }
 
-                    @Override
-                    public void onCancelled(DatabaseError error) {
-                        status.setText("Offline");
-                    }
-                });
+            @Override
+            public void onCancelled(DatabaseError error) {
+                if (!isFinishing() && !isDestroyed()) status.setText(getString(R.string.presence_offline));
+            }
+        };
+        presenceRef.addValueEventListener(presenceListener);
     }
 
     private String getOtherId(DocumentSnapshot doc, String clientId, String editorId) {
@@ -275,20 +307,45 @@ public class ChatRoomActivity extends androidx.appcompat.app.AppCompatActivity {
     }
 
     private void loadMessages() {
-        db.collection("chats").document(chatId).collection("messages")
+        if (chatId == null || chatId.trim().isEmpty()) return;
+        if (messagesListener != null) {
+            messagesListener.remove();
+            messagesListener = null;
+        }
+        messagesListener = db.collection("chats").document(chatId).collection("messages")
                 .orderBy("createdAt", Query.Direction.ASCENDING)
                 .addSnapshotListener((snap, e) -> {
-                    messageContainer.removeAllViews();
+                    if (isFinishing() || isDestroyed()) return;
                     if (e != null) {
-                        messageContainer.addView(messageText("Gagal memuat pesan: " + e.getMessage(), false, ""));
+                        messageContainer.removeAllViews();
+                        messageContainer.addView(messageText(getString(R.string.common_load_failed, e.getMessage()), false, ""));
                         return;
                     }
                     if (snap == null || snap.isEmpty()) {
-                        View empty = messageText("Belum ada pesan. Mulai percakapan sekarang.", false, "");
-                        messageContainer.addView(empty);
+                        if (!"EMPTY".equals(lastMessagesSignature)) {
+                            lastMessagesSignature = "EMPTY";
+                            messageContainer.removeAllViews();
+                            View empty = messageText(getString(R.string.chat_room_empty), false, "");
+                            messageContainer.addView(empty);
+                        }
                         return;
                     }
                     markChatRead();
+
+                    StringBuilder sig = new StringBuilder();
+                    sig.append(snap.size());
+                    for (DocumentSnapshot doc : snap.getDocuments()) {
+                        Boolean rObj = doc.getBoolean("isRead");
+                        String imgU = doc.getString("imageUrl");
+                        sig.append('|').append(doc.getId()).append(':').append(rObj != null && rObj).append(':').append(imgU != null && !imgU.isEmpty());
+                    }
+                    String nextSig = sig.toString();
+                    if (nextSig.equals(lastMessagesSignature) && messageContainer.getChildCount() > 0) {
+                        return;
+                    }
+                    lastMessagesSignature = nextSig;
+
+                    messageContainer.removeAllViews();
                     for (DocumentSnapshot doc : snap.getDocuments()) {
                         String text = doc.getString("message");
                         String senderId = doc.getString("senderId");
@@ -364,51 +421,53 @@ public class ChatRoomActivity extends androidx.appcompat.app.AppCompatActivity {
         clearPendingAttachment();
         input.setText("");
 
-        // 1. Instant 0.1s Base64 sending
-        String base64 = imageUriToBase64(uri);
+        new Thread(() -> {
+            String base64 = imageUriToBase64(uri);
+            runOnUiThread(() -> {
+                if (isFinishing() || isDestroyed() || auth.getCurrentUser() == null) return;
 
-        Map<String, Object> data = new HashMap<>();
-        data.put("senderId", myId);
-        data.put("senderEmail", auth.getCurrentUser().getEmail() == null ? "" : auth.getCurrentUser().getEmail());
-        data.put("type", "image");
-        data.put("message", caption.isEmpty() ? "[Gambar]" : caption);
-        data.put("imageBase64", base64);
-        data.put("imageUrl", "");
-        data.put("createdAt", FieldValue.serverTimestamp());
+                Map<String, Object> data = new HashMap<>();
+                data.put("senderId", myId);
+                data.put("senderEmail", auth.getCurrentUser().getEmail() == null ? "" : auth.getCurrentUser().getEmail());
+                data.put("type", "image");
+                data.put("message", caption.isEmpty() ? "[Gambar]" : caption);
+                data.put("imageBase64", base64);
+                data.put("imageUrl", "");
+                data.put("createdAt", FieldValue.serverTimestamp());
 
-        db.collection("chats").document(chatId).collection("messages").add(data).addOnSuccessListener(ref -> {
-            Map<String, Object> upd = new HashMap<>();
-            upd.put("lastMessage", caption.isEmpty() ? "[Gambar]" : "[Gambar] " + caption);
-            upd.put("lastSenderId", myId);
-            upd.put("updatedAt", FieldValue.serverTimestamp());
-            if (otherId != null && !otherId.trim().isEmpty() && !otherId.equals(myId)) {
-                upd.put("unread_" + otherId, FieldValue.increment(1));
-            }
-            upd.put("unread_" + myId, 0);
-            db.collection("chats").document(chatId).set(upd, SetOptions.merge());
-
-            // 2. Cloudinary high-res background upload
-            if (CloudinaryUtil.isConfigured(this)) {
-                CloudinaryUtil.uploadUri(this, uri, "mediamatch/chat", new CloudinaryUtil.Callback() {
-                    @Override
-                    public void onSuccess(String url, String publicId, String name, String mime) {
-                        Map<String, Object> imgUpd = new HashMap<>();
-                        imgUpd.put("imageUrl", url);
-                        ref.update(imgUpd);
+                db.collection("chats").document(chatId).collection("messages").add(data).addOnSuccessListener(ref -> {
+                    Map<String, Object> upd = new HashMap<>();
+                    upd.put("lastMessage", caption.isEmpty() ? "[Gambar]" : "[Gambar] " + caption);
+                    upd.put("lastSenderId", myId);
+                    upd.put("updatedAt", FieldValue.serverTimestamp());
+                    if (otherId != null && !otherId.trim().isEmpty() && !otherId.equals(myId)) {
+                        upd.put("unread_" + otherId, FieldValue.increment(1));
                     }
+                    upd.put("unread_" + myId, 0);
+                    db.collection("chats").document(chatId).set(upd, SetOptions.merge());
 
-                    @Override
-                    public void onError(String message) {}
+                    // 2. Cloudinary high-res background upload
+                    if (CloudinaryUtil.isConfigured(ChatRoomActivity.this)) {
+                        CloudinaryUtil.uploadUri(ChatRoomActivity.this, uri, "mediamatch/chat", new CloudinaryUtil.Callback() {
+                            @Override
+                            public void onSuccess(String url, String publicId, String name, String mime) {
+                                Map<String, Object> imgUpd = new HashMap<>();
+                                imgUpd.put("imageUrl", url);
+                                ref.update(imgUpd);
+                            }
+
+                            @Override
+                            public void onError(String message) {}
+                        });
+                    }
                 });
-            }
-        });
+            });
+        }).start();
     }
 
     private String imageUriToBase64(Uri uri) {
         try {
-            java.io.InputStream input = getContentResolver().openInputStream(uri);
-            Bitmap bitmap = BitmapFactory.decodeStream(input);
-            if (input != null) input.close();
+            Bitmap bitmap = FileBase64Util.decodeSampledBitmapFromUri(this, uri, 420);
             if (bitmap == null) return "";
 
             int maxSize = 420;
@@ -445,7 +504,16 @@ public class ChatRoomActivity extends androidx.appcompat.app.AppCompatActivity {
             pendingFileName = getFileName(pendingImageUri);
 
             if (imgAttachmentThumb != null) {
-                imgAttachmentThumb.setImageURI(pendingImageUri);
+                final Uri thumbUri = pendingImageUri;
+                new Thread(() -> {
+                    Bitmap thumb = FileBase64Util.decodeSampledBitmapFromUri(this, thumbUri, 200);
+                    runOnUiThread(() -> {
+                        if (!isFinishing() && !isDestroyed() && imgAttachmentThumb != null && thumbUri.equals(pendingImageUri)) {
+                            if (thumb != null) imgAttachmentThumb.setImageBitmap(thumb);
+                            else imgAttachmentThumb.setImageURI(thumbUri);
+                        }
+                    });
+                }).start();
             }
             if (txtAttachmentName != null) {
                 txtAttachmentName.setText(pendingFileName);
@@ -557,9 +625,9 @@ public class ChatRoomActivity extends androidx.appcompat.app.AppCompatActivity {
         if (imageUrl != null && !imageUrl.trim().isEmpty()) {
             ImageLoader.load(img, imageUrl.trim());
             card.setOnClickListener(v -> showFullscreenMediaDialog(imageUrl.trim()));
-        } else {
-            Bitmap bmp = FileBase64Util.bitmapFromBase64(base64);
-            if (bmp != null) img.setImageBitmap(bmp);
+        } else if (base64 != null && !base64.trim().isEmpty()) {
+            ImageLoader.load(img, base64.trim());
+            card.setOnClickListener(v -> showFullscreenMediaDialog(base64.trim()));
         }
 
         imgCard.addView(img);
@@ -625,7 +693,7 @@ public class ChatRoomActivity extends androidx.appcompat.app.AppCompatActivity {
         img.setLayoutParams(imgLp);
         img.setScaleType(ImageView.ScaleType.FIT_CENTER);
         img.setPadding(dp(16), dp(80), dp(16), dp(16));
-        ImageLoader.load(img, url.trim());
+        ImageLoader.loadFull(img, url.trim());
         root.addView(img);
 
         // Top Header Bar Overlay

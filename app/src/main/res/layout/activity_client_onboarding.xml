@@ -37,7 +37,7 @@
             android:layout_width="match_parent"
             android:layout_height="wrap_content"
             android:layout_marginTop="16dp"
-            android:text="Langkah 1 dari 4" />
+            android:text="@string/onboarding_step" />
         <TextView
             android:textSize="22sp"
             android:textStyle="bold"
@@ -46,7 +46,7 @@
             android:layout_width="match_parent"
             android:layout_height="wrap_content"
             android:layout_marginTop="16dp"
-            android:text="Pilih gaya visual karya yang Anda butuhkan"
+            android:text="@string/onboarding_title"
             android:lineSpacingExtra="4dp" />
         <TextView
             android:textSize="14sp"
@@ -54,7 +54,7 @@
             android:layout_width="match_parent"
             android:layout_height="wrap_content"
             android:layout_marginTop="6dp"
-            android:text="Pilih minimal satu kategori untuk menyesuaikan rekomendasi editor pada beranda Anda." />
+            android:text="@string/onboarding_sub" />
         <ScrollView
             android:scrollbars="none"
             android:layout_width="match_parent"
@@ -82,7 +82,7 @@
                 android:visibility="invisible"
                 android:layout_width="120dp"
                 android:layout_height="48dp"
-                android:text="Kembali" />
+                android:text="@string/common_back" />
             <View
                 android:layout_width="0dp"
                 android:layout_height="1dp"
@@ -96,7 +96,7 @@
                 android:background="@drawable/bg_btn"
                 android:layout_width="150dp"
                 android:layout_height="48dp"
-                android:text="Lanjut" />
+                android:text="@string/onboarding_next" />
         </LinearLayout>
     </LinearLayout>
 </FrameLayout>

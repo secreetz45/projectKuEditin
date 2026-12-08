@@ -1,4 +1,4 @@
 <?xml version="1.0" encoding="utf-8"?>
 <resources>
-    <string name="gemini_api_key" translatable="false">AQ.Ab8RN6IG4IajPEILi66GhhujePxv7LZGYOObaWbKvQyyjX13og</string>
+    <string name="gemini_api_key" translatable="false"></string>
 </resources>

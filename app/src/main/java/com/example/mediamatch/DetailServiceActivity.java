@@ -120,13 +120,13 @@ public class DetailServiceActivity extends AppCompatActivity {
 
             if (txtRating != null) {
                 if (!isWorking) {
-                    txtRating.setText("Sedang tidak menerima pesanan");
+                    txtRating.setText(getString(R.string.detail_svc_busy));
                     txtRating.setTextColor(getResources().getColor(R.color.error));
                 } else if (ratingNum > 0) {
-                    txtRating.setText(String.format(Locale.US, "%.1f | %d ulasan", ratingNum, reviewCount));
+                    txtRating.setText(getString(R.string.detail_svc_reviews_fmt, ratingNum, reviewCount));
                     txtRating.setTextColor(getResources().getColor(R.color.textPrimary));
                 } else {
-                    txtRating.setText("0.0 | Belum ada ulasan");
+                    txtRating.setText(getString(R.string.detail_svc_no_reviews));
                     txtRating.setTextColor(getResources().getColor(R.color.textMuted));
                 }
             }
@@ -242,7 +242,7 @@ public class DetailServiceActivity extends AppCompatActivity {
 
             if (isSelected) {
                 TextView badge = new TextView(this);
-                badge.setText("Dipilih");
+                badge.setText(getString(R.string.svc_badge_selected));
                 badge.setTextSize(12f);
                 badge.setTypeface(null, android.graphics.Typeface.BOLD);
                 badge.setTextColor(Color.WHITE);
@@ -263,7 +263,7 @@ public class DetailServiceActivity extends AppCompatActivity {
             // Subtitle Description Row
             String descText = pkg.description;
             if (descText == null || descText.trim().isEmpty()) {
-                descText = "Termasuk instruksi pengerjaan & garansi revisi sesuai brief";
+                descText = getString(R.string.svc_default_pkg_desc);
             }
 
             TextView desc = new TextView(this);
@@ -278,9 +278,9 @@ public class DetailServiceActivity extends AppCompatActivity {
             divLp.setMargins(0, dp(12), 0, dp(10));
             box.addView(divider, divLp);
 
-            box.addView(createInclusionRow("Garansi revisi hasil pengerjaan"));
-            box.addView(createInclusionRow("Resolusi video Full HD / 4K master"));
-            box.addView(createInclusionRow("Proteksi pembayaran sistem Escrow"));
+            box.addView(createInclusionRow(getString(R.string.svc_inc_revision)));
+            box.addView(createInclusionRow(getString(R.string.svc_inc_quality)));
+            box.addView(createInclusionRow(getString(R.string.svc_inc_escrow)));
 
             card.setOnClickListener(v -> {
                 selectedPackageIndex = index;
@@ -346,12 +346,12 @@ public class DetailServiceActivity extends AppCompatActivity {
 
     private void openBrief() {
         if (!isWorking) {
-            Toast.makeText(this, "Editor ini sedang sibuk / tidak menerima order saat ini.", Toast.LENGTH_LONG).show();
+            Toast.makeText(this, getString(R.string.detail_ed_busy_msg), Toast.LENGTH_LONG).show();
             return;
         }
 
         if (packageItems.isEmpty()) {
-            Toast.makeText(this, "Editor belum menyediakan paket jasa", Toast.LENGTH_SHORT).show();
+            Toast.makeText(this, getString(R.string.detail_svc_no_pkg), Toast.LENGTH_SHORT).show();
             return;
         }
 

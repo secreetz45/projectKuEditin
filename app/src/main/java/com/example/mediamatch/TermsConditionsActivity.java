@@ -60,19 +60,19 @@ public class TermsConditionsActivity extends AppCompatActivity {
         termsContentBox.removeAllViews();
 
         if ("client".equals(activeTab)) {
-            addSection("1. Keamanan Pembayaran Escrow", "Seluruh pembayaran pesanan Klien ditahan secara 100% aman oleh sistem Rekening Bersama KuEditin. Dana baru diteruskan ke Editor setelah Klien memeriksa dan menyetujui hasil pengerjaan.");
-            addSection("2. Kejelasan Instruksi & Brief Proyek", "Klien wajib memberikan detail instruksi, kebutuhan format video/desain, serta melampirkan file bahan/link cloud (Google Drive/Dropbox) secara jelas sebelum pengerjaan dimulai.");
-            addSection("3. Hak Cipta & Kepemilikan Karya", "Setelah pembayaran dilunasi dan proyek diterima, hak cipta penuh atas file hasil pengerjaan menjadi milik Klien sepenuhnya.");
-            addSection("4. Hak Pengajuan Revisi", "Klien berhak mengajukan revisi pengerjaan sesuai dengan batas jumlah revisi yang tertera pada paket jasa editor yang dipilih.");
+            addSection(getString(R.string.terms_c_t1), getString(R.string.terms_c_d1));
+            addSection(getString(R.string.terms_c_t2), getString(R.string.terms_c_d2));
+            addSection(getString(R.string.terms_c_t3), getString(R.string.terms_c_d3));
+            addSection(getString(R.string.terms_c_t4), getString(R.string.terms_c_d4));
         } else if ("editor".equals(activeTab)) {
-            addSection("1. Biaya Komisi Layanan Sistem 10%", "KuEditin mengenakan biaya komisi layanan sebesar 10% dari setiap transaksi order yang selesai. Editor mengantongi 90% pendapatan bersih yang dapat ditarik kapan saja.");
-            addSection("2. Ketepatan Waktu Pengerjaan", "Editor wajib merespon pesan Klien dan menyelesaikan proyek sesuai dengan target deadline yang telah disepakati pada paket jasa.");
-            addSection("3. Orisinalitas & Bebas Plagiarisme", "Editor menjamin seluruh karya, elemen grafis, musik, dan aset yang digunakan bebas dari pelanggaran hak cipta pihak ketiga.");
-            addSection("4. Verifikasi & Approval Akun HRD", "Akun editor baru akan melalui tahap pemeriksaan verifikasi tim HRD KuEditin sebelum dapat tampil publik dan menerima order Klien.");
+            addSection(getString(R.string.terms_e_t1), getString(R.string.terms_e_d1));
+            addSection(getString(R.string.terms_e_t2), getString(R.string.terms_e_d2));
+            addSection(getString(R.string.terms_e_t3), getString(R.string.terms_e_d3));
+            addSection(getString(R.string.terms_e_t4), getString(R.string.terms_e_d4));
         } else {
-            addSection("1. Kebijakan Penarikan Saldo Dompet", "Penarikan saldo hasil pekerjaan dapat diajukan kapan saja melalui E-Wallet DANA atau Transfer Bank tanpa biaya tersembunyi.");
-            addSection("2. Larangan Konten Ilegal & SARA", "Dilarang keras membuat order atau mengunggah bahan/hasil pengerjaan yang mengandung unsur SARA, pornografi, atau melanggar hukum.");
-            addSection("3. Sistem Penyelesaian Sengketa", "Jika terjadi ketidaksesuaian antara Klien dan Editor, tim Mediasi KuEditin akan meninjau bukti obrolan & brief untuk memberikan keputusan adil.");
+            addSection(getString(R.string.terms_g_t1), getString(R.string.terms_g_d1));
+            addSection(getString(R.string.terms_g_t2), getString(R.string.terms_g_d2));
+            addSection(getString(R.string.terms_g_t3), getString(R.string.terms_g_d3));
         }
     }
 

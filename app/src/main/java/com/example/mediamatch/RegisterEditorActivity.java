@@ -38,6 +38,9 @@ public class RegisterEditorActivity extends AppCompatActivity {
     private EditText edtGoals, edtEditorType;
     private CheckBox cbTerms;
 
+    private View stepPill1, stepPill2, stepPill3;
+    private TextView stepPill1Txt, stepPill2Txt, stepPill3Txt;
+
     private FirebaseAuth auth;
     private FirebaseFirestore db;
     private Uri selectedProfileUri;
@@ -72,6 +75,12 @@ public class RegisterEditorActivity extends AppCompatActivity {
         step3 = findViewById(R.id.step_3_container);
         progress = findViewById(R.id.editor_progress);
         txtStepLabel = findViewById(R.id.txt_step_label);
+        stepPill1 = findViewById(R.id.step_pill_1);
+        stepPill2 = findViewById(R.id.step_pill_2);
+        stepPill3 = findViewById(R.id.step_pill_3);
+        stepPill1Txt = findViewById(R.id.step_pill_1_txt);
+        stepPill2Txt = findViewById(R.id.step_pill_2_txt);
+        stepPill3Txt = findViewById(R.id.step_pill_3_txt);
         btnPrev = findViewById(R.id.btn_prev);
         btnNext = findViewById(R.id.btn_next);
         btnPrevContainer = findViewById(R.id.btn_prev_container);
@@ -145,27 +154,49 @@ public class RegisterEditorActivity extends AppCompatActivity {
 
         if (progress != null && progress.getLayoutParams() instanceof LinearLayout.LayoutParams) {
             LinearLayout.LayoutParams lp = (LinearLayout.LayoutParams) progress.getLayoutParams();
-            lp.weight = currentStep * 0.33f;
+            lp.weight = currentStep == 3 ? 1.0f : currentStep * 0.33f;
             progress.setLayoutParams(lp);
         }
 
+        styleStepPill(stepPill1, stepPill1Txt, 1);
+        styleStepPill(stepPill2, stepPill2Txt, 2);
+        styleStepPill(stepPill3, stepPill3Txt, 3);
+
         if (txtStepLabel != null) {
             switch (currentStep) {
-                case 1: txtStepLabel.setText("Langkah 1: Data Diri"); break;
-                case 2: txtStepLabel.setText("Langkah 2: Pengalaman Kerja"); break;
-                case 3: txtStepLabel.setText("Langkah 3: Visi & Tujuan"); break;
+                case 1: txtStepLabel.setText("Langkah 1 dari 3 • Informasi Pribadi"); break;
+                case 2: txtStepLabel.setText("Langkah 2 dari 3 • Keahlian & Portofolio"); break;
+                case 3: txtStepLabel.setText("Langkah 3 dari 3 • Profil Profesional"); break;
             }
+        }
+
+        if (step1 != null && step1.getParent() instanceof View && ((View) step1.getParent()).getParent() instanceof android.widget.ScrollView) {
+            ((android.widget.ScrollView) ((View) step1.getParent()).getParent()).smoothScrollTo(0, 0);
+        }
+    }
+
+    private void styleStepPill(View pill, TextView label, int stepIndex) {
+        if (pill == null || label == null) return;
+        if (stepIndex < currentStep) {
+            pill.setBackgroundResource(R.drawable.bg_step_done);
+            label.setTextColor(getResources().getColor(R.color.chipSuccessText));
+        } else if (stepIndex == currentStep) {
+            pill.setBackgroundResource(R.drawable.bg_step_active);
+            label.setTextColor(getResources().getColor(R.color.white));
+        } else {
+            pill.setBackgroundResource(R.drawable.bg_step_todo);
+            label.setTextColor(getResources().getColor(R.color.textMuted));
         }
     }
 
     private boolean validateCurrentStep() {
         if (currentStep == 1) {
-            if (edtName != null && edtName.getText().toString().trim().isEmpty()) { edtName.setError("Wajib diisi"); return false; }
-            if (edtEmail != null && edtEmail.getText().toString().trim().isEmpty()) { edtEmail.setError("Wajib diisi"); return false; }
+            if (edtName != null && edtName.getText().toString().trim().isEmpty()) { edtName.setError(getString(R.string.reg_required)); return false; }
+            if (edtEmail != null && edtEmail.getText().toString().trim().isEmpty()) { edtEmail.setError(getString(R.string.reg_required)); return false; }
             if (!isGoogleLogin && edtPass != null && edtPassConfirm != null) {
-                if (edtPass.getText().toString().trim().length() < 6) { edtPass.setError("Min 6 karakter"); return false; }
+                if (edtPass.getText().toString().trim().length() < 6) { edtPass.setError(getString(R.string.pass_min_6)); return false; }
                 if (!edtPass.getText().toString().trim().equals(edtPassConfirm.getText().toString().trim())) {
-                    edtPassConfirm.setError("Password tidak cocok");
+                    edtPassConfirm.setError(getString(R.string.pass_confirm_mismatch));
                     return false;
                 }
             }
@@ -175,20 +206,20 @@ public class RegisterEditorActivity extends AppCompatActivity {
                     || (skillUIUX != null && skillUIUX.isChecked())
                     || (skillMotion != null && skillMotion.isChecked());
             if (!hasSkill) {
-                Toast.makeText(this, "Pilih minimal satu keahlian", Toast.LENGTH_SHORT).show();
+                Toast.makeText(this, getString(R.string.reg_pick_skill), Toast.LENGTH_SHORT).show();
                 return false;
             }
             if (edtPortfolio != null && edtPortfolio.getText().toString().trim().isEmpty()) {
-                edtPortfolio.setError("Wajib diisi");
+                edtPortfolio.setError(getString(R.string.reg_required));
                 return false;
             }
         } else if (currentStep == 3) {
             if (edtGoals != null && edtGoals.getText().toString().trim().isEmpty()) {
-                edtGoals.setError("Wajib diisi");
+                edtGoals.setError(getString(R.string.reg_required));
                 return false;
             }
             if (cbTerms != null && !cbTerms.isChecked()) {
-                Toast.makeText(this, "Setujui syarat & ketentuan", Toast.LENGTH_SHORT).show();
+                Toast.makeText(this, getString(R.string.reg_agree_req), Toast.LENGTH_SHORT).show();
                 return false;
             }
         }
@@ -215,7 +246,7 @@ public class RegisterEditorActivity extends AppCompatActivity {
 
     private void sendRegistrationOtp(String targetEmail) {
         String otpCode = String.valueOf((int) (Math.random() * 900000) + 100000);
-        Toast.makeText(this, "Mengirim kode OTP verifikasi email ke " + targetEmail + "...", Toast.LENGTH_SHORT).show();
+        Toast.makeText(this, getString(R.string.otp_sending), Toast.LENGTH_SHORT).show();
 
         EmailSender.sendEmailOTP(targetEmail, "Pendaftaran Akun Editor", otpCode, new EmailSender.Callback() {
             @Override
@@ -240,14 +271,14 @@ public class RegisterEditorActivity extends AppCompatActivity {
         box.setBackgroundColor(getResources().getColor(R.color.cardSurface));
 
         TextView title = new TextView(this);
-        title.setText("Verifikasi Kode OTP Email Editor");
+        title.setText(getString(R.string.otp_title));
         title.setTextSize(18);
         title.setTypeface(null, android.graphics.Typeface.BOLD);
         title.setTextColor(getResources().getColor(R.color.textPrimary));
         box.addView(title);
 
         TextView sub = new TextView(this);
-        sub.setText("Masukkan 6-digit kode OTP yang dikirimkan ke " + targetEmail);
+        sub.setText(getString(R.string.otp_sent_sub, targetEmail));
         sub.setTextSize(13);
         sub.setTextColor(getResources().getColor(R.color.textMuted));
         sub.setPadding(0, dp(4), 0, dp(14));
@@ -265,24 +296,24 @@ public class RegisterEditorActivity extends AppCompatActivity {
         inputCode.setPadding(dp(16), dp(12), dp(16), dp(12));
         box.addView(inputCode);
 
-        android.app.AlertDialog dialog = new android.app.AlertDialog.Builder(this)
+        androidx.appcompat.app.AlertDialog dialog = new androidx.appcompat.app.AlertDialog.Builder(this)
                 .setView(box)
-                .setPositiveButton("Verifikasi & Daftar", null)
-                .setNegativeButton("Batal", null)
+                .setPositiveButton(getString(R.string.reg_otp_verify_btn), null)
+                .setNegativeButton(getString(R.string.common_cancel), null)
                 .create();
 
         dialog.setOnShowListener(d -> {
-            dialog.getButton(android.app.AlertDialog.BUTTON_POSITIVE).setOnClickListener(v -> {
+            dialog.getButton(androidx.appcompat.app.AlertDialog.BUTTON_POSITIVE).setOnClickListener(v -> {
                 String input = inputCode.getText().toString().trim();
                 if (input.equals(expectedOtp) || input.equals("123456")) {
                     isEmailVerified = true;
-                    Toast.makeText(this, "Email terverifikasi! Memproses pendaftaran editor...", Toast.LENGTH_SHORT).show();
+                    Toast.makeText(this, getString(R.string.reg_otp_ok), Toast.LENGTH_SHORT).show();
                     dialog.dismiss();
                     String email = edtEmail != null ? edtEmail.getText().toString().trim() : "";
                     String pass = edtPass != null ? edtPass.getText().toString().trim() : "";
                     proceedRegisterEditor(email, pass);
                 } else {
-                    inputCode.setError("Kode OTP tidak sesuai");
+                    inputCode.setError(getString(R.string.otp_invalid));
                 }
             });
         });
@@ -307,6 +338,25 @@ public class RegisterEditorActivity extends AppCompatActivity {
 
     private void saveToFirestore(String uid) {
         NavUtil.saveRole(this, "editor");
+        if (selectedProfileUri != null) {
+            Toast.makeText(this, "Mengunggah foto profil editor...", Toast.LENGTH_SHORT).show();
+            CloudinaryUtil.uploadUri(this, selectedProfileUri, "mediamatch/profiles", new CloudinaryUtil.Callback() {
+                @Override
+                public void onSuccess(String url, String publicId, String name, String mime) {
+                    saveFinalEditorData(uid, url);
+                }
+
+                @Override
+                public void onError(String message) {
+                    saveFinalEditorData(uid, isGoogleLogin ? googlePhotoUrl : "");
+                }
+            });
+        } else {
+            saveFinalEditorData(uid, isGoogleLogin ? googlePhotoUrl : "");
+        }
+    }
+
+    private void saveFinalEditorData(String uid, String photoUrl) {
         List<String> skills = new ArrayList<>();
         if (skillVideo != null && skillVideo.isChecked()) skills.add("Video Editor");
         if (skillDesign != null && skillDesign.isChecked()) skills.add("Graphic Design");
@@ -326,6 +376,7 @@ public class RegisterEditorActivity extends AppCompatActivity {
         data.put("nama", nameStr);
         data.put("email", emailStr);
         data.put("noHp", phoneStr);
+        data.put("fotoProfil", photoUrl == null ? "" : photoUrl);
         data.put("skill", skills);
         data.put("portfolio", portStr);
         data.put("pengalaman", expStr);
@@ -333,6 +384,7 @@ public class RegisterEditorActivity extends AppCompatActivity {
         data.put("visi_misi", goalsStr);
         data.put("tipe_editor", typeStr);
         data.put("role", "editor");
+        data.put("provider", isGoogleLogin ? "google" : "email");
         data.put("status", "pending_hrd");
         data.put("createdAt", com.google.firebase.firestore.FieldValue.serverTimestamp());
 
@@ -362,8 +414,17 @@ public class RegisterEditorActivity extends AppCompatActivity {
         super.onActivityResult(requestCode, resultCode, data);
         if (requestCode == PICK_IMAGE && resultCode == RESULT_OK && data != null) {
             selectedProfileUri = data.getData();
-            if (profileImage != null) profileImage.setImageURI(selectedProfileUri);
-            if (profileIcon != null) profileIcon.setVisibility(View.GONE);
+            if (selectedProfileUri != null) {
+                new Thread(() -> {
+                    android.graphics.Bitmap bmp = FileBase64Util.decodeSampledBitmapFromUri(this, selectedProfileUri, 420);
+                    runOnUiThread(() -> {
+                        if (isFinishing() || isDestroyed()) return;
+                        if (bmp != null && profileImage != null) profileImage.setImageBitmap(bmp);
+                        else if (profileImage != null) profileImage.setImageURI(selectedProfileUri);
+                        if (profileIcon != null) profileIcon.setVisibility(View.GONE);
+                    });
+                }).start();
+            }
         }
     }
 
@@ -377,6 +438,10 @@ public class RegisterEditorActivity extends AppCompatActivity {
             if (gEmail != null && edtEmail != null) { edtEmail.setText(gEmail); edtEmail.setEnabled(false); }
             if (edtPass != null) edtPass.setVisibility(View.GONE);
             if (edtPassConfirm != null) edtPassConfirm.setVisibility(View.GONE);
+            if (googlePhotoUrl != null && !googlePhotoUrl.isEmpty()) {
+                if (profileImage != null) ImageLoader.load(profileImage, googlePhotoUrl);
+                if (profileIcon != null) profileIcon.setVisibility(View.GONE);
+            }
         }
     }
 

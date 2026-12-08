@@ -71,10 +71,71 @@ public class FileBase64Util {
     }
 
     public static Bitmap bitmapFromBase64(String base64) {
+        return bitmapFromBase64(base64, 720);
+    }
+
+    public static Bitmap bitmapFromBase64(String base64, int maxDimPx) {
         try {
-            byte[] bytes = Base64.decode(base64, Base64.NO_WRAP);
-            return BitmapFactory.decodeByteArray(bytes, 0, bytes.length);
+            if (base64 == null || base64.trim().isEmpty()) return null;
+            String clean = base64;
+            if (clean.startsWith("data:image")) {
+                int comma = clean.indexOf(',');
+                if (comma >= 0) clean = clean.substring(comma + 1);
+            }
+            byte[] bytes = Base64.decode(clean, Base64.NO_WRAP);
+            BitmapFactory.Options opts = new BitmapFactory.Options();
+            opts.inJustDecodeBounds = true;
+            BitmapFactory.decodeByteArray(bytes, 0, bytes.length, opts);
+            int sample = 1;
+            while (opts.outWidth / (sample * 2) >= maxDimPx && opts.outHeight / (sample * 2) >= maxDimPx) {
+                sample *= 2;
+            }
+            opts.inJustDecodeBounds = false;
+            opts.inSampleSize = sample;
+            return BitmapFactory.decodeByteArray(bytes, 0, bytes.length, opts);
         } catch (Exception e) { return null; }
+    }
+
+    public static Bitmap decodeSampledBitmapFromUri(Context ctx, Uri uri, int maxDimPx) {
+        if (ctx == null || uri == null) return null;
+        try {
+            BitmapFactory.Options opts = new BitmapFactory.Options();
+            opts.inJustDecodeBounds = true;
+            try (InputStream probe = ctx.getContentResolver().openInputStream(uri)) {
+                if (probe == null) return null;
+                BitmapFactory.decodeStream(probe, null, opts);
+            }
+            int sample = 1;
+            while (opts.outWidth / (sample * 2) >= maxDimPx && opts.outHeight / (sample * 2) >= maxDimPx) {
+                sample *= 2;
+            }
+            opts.inJustDecodeBounds = false;
+            opts.inSampleSize = sample;
+            try (InputStream decode = ctx.getContentResolver().openInputStream(uri)) {
+                if (decode == null) return null;
+                return BitmapFactory.decodeStream(decode, null, opts);
+            }
+        } catch (Exception e) {
+            return null;
+        }
+    }
+
+    public static String imageUriToDataUrl(Context ctx, Uri uri, int maxDimPx, int quality) {
+        try {
+            Bitmap bmp = decodeSampledBitmapFromUri(ctx, uri, maxDimPx);
+            if (bmp == null) return "";
+            int w = bmp.getWidth();
+            int h = bmp.getHeight();
+            if (w > maxDimPx || h > maxDimPx) {
+                float ratio = Math.min((float) maxDimPx / w, (float) maxDimPx / h);
+                bmp = Bitmap.createScaledBitmap(bmp, Math.max(1, Math.round(w * ratio)), Math.max(1, Math.round(h * ratio)), true);
+            }
+            ByteArrayOutputStream out = new ByteArrayOutputStream();
+            bmp.compress(Bitmap.CompressFormat.JPEG, quality, out);
+            return "data:image/jpeg;base64," + Base64.encodeToString(out.toByteArray(), Base64.NO_WRAP);
+        } catch (Exception e) {
+            return "";
+        }
     }
 
     public static void openBase64File(Context ctx, String base64, String name, String mime) {

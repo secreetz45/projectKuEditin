@@ -76,7 +76,7 @@ public class HomeClientActivity extends androidx.appcompat.app.AppCompatActivity
                 int nextCols = currentCols == 1 ? 2 : 1;
                 getSharedPreferences("app_settings", MODE_PRIVATE).edit().putInt("feed_grid_mode", nextCols).apply();
                 updateLayoutModeIcon();
-                Toast.makeText(this, nextCols == 1 ? "Mode 1 Kolom (List) Aktif" : "Mode 2 Kolom (Grid) Aktif", Toast.LENGTH_SHORT).show();
+                Toast.makeText(this, nextCols == 1 ? getString(R.string.common_view_list_on) : getString(R.string.common_view_grid_on), Toast.LENGTH_SHORT).show();
                 filterEditors();
             });
         }
@@ -125,6 +125,9 @@ public class HomeClientActivity extends androidx.appcompat.app.AppCompatActivity
         super.onStart();
         PresenceUtil.online();
         AppNotificationUtil.start(this);
+        if (editorListener == null) {
+            loadEditorsFromFirebase();
+        }
     }
 
     @Override
@@ -144,7 +147,6 @@ public class HomeClientActivity extends androidx.appcompat.app.AppCompatActivity
 
     private void loadUserInterests() {
         if (auth.getCurrentUser() == null) {
-            loadEditorsFromFirebase();
             return;
         }
 
@@ -183,10 +185,8 @@ public class HomeClientActivity extends androidx.appcompat.app.AppCompatActivity
         editorListener = db.collection("user")
                 .whereEqualTo("role", "editor")
                 .addSnapshotListener((queryDocumentSnapshots, e) -> {
-                    if (isFinishing()) return;
+                    if (isFinishing() || isDestroyed()) return;
                     if (e != null) {
-                        editorContainer.removeAllViews();
-                        editorContainer.addView(createMessageState("Gagal memuat editor: " + e.getMessage()));
                         if (editors.isEmpty()) {
                             editorContainer.removeAllViews();
                             editorContainer.addView(createMessageState("Gagal memuat editor: " + e.getMessage()));
@@ -197,6 +197,7 @@ public class HomeClientActivity extends androidx.appcompat.app.AppCompatActivity
                     if (queryDocumentSnapshots != null) {
                         editors.clear();
                         for (DocumentSnapshot doc : queryDocumentSnapshots.getDocuments()) {
+                            if (EditorItem.isHiddenFromCatalog(doc)) continue;
                             editors.add(EditorItem.fromFirestore(doc));
                         }
                         cachedEditors.clear();
@@ -249,7 +250,6 @@ public class HomeClientActivity extends androidx.appcompat.app.AppCompatActivity
     }
 
     private void filterEditors() {
-        editorContainer.removeAllViews();
         String keyword = searchEditor.getText().toString().trim().toLowerCase();
         int columns = getSharedPreferences("app_settings", MODE_PRIVATE).getInt("feed_grid_mode", 2);
 
@@ -291,9 +291,9 @@ public class HomeClientActivity extends androidx.appcompat.app.AppCompatActivity
 
         if (filtered.isEmpty()) {
             if (editors.isEmpty()) {
-                editorContainer.addView(createMessageState("Belum ada editor terdaftar"));
+                editorContainer.addView(createMessageState(getString(R.string.common_no_editors)));
             } else {
-                editorContainer.addView(createMessageState("Editor tidak ditemukan"));
+                editorContainer.addView(createMessageState(getString(R.string.common_editors_not_found)));
             }
             return;
         }
@@ -351,7 +351,7 @@ public class HomeClientActivity extends androidx.appcompat.app.AppCompatActivity
         // Pagination "Muat Lebih Banyak" Button
         if (totalItems > maxItemsToShow) {
             TextView btnLoadMore = new TextView(this);
-            btnLoadMore.setText("Muat Lebih Banyak (" + (totalItems - maxItemsToShow) + " lagi)");
+            btnLoadMore.setText(getString(R.string.common_load_more_cnt, totalItems - maxItemsToShow));
             btnLoadMore.setTextColor(getResources().getColor(R.color.colorPrimary));
             btnLoadMore.setTextSize(13);
             btnLoadMore.setTypeface(null, android.graphics.Typeface.BOLD);
@@ -436,8 +436,8 @@ public class HomeClientActivity extends androidx.appcompat.app.AppCompatActivity
     private View createEditorGridCard(EditorItem item) {
         MaterialCardView card = new MaterialCardView(this);
         card.setCardBackgroundColor(getResources().getColor(R.color.cardSurface));
-        card.setRadius(dp(14));
-        card.setCardElevation(dp(1));
+        card.setRadius(dp(12));
+        card.setCardElevation(0);
         card.setStrokeColor(getResources().getColor(R.color.borderLight));
         card.setStrokeWidth(dp(1));
         card.setClickable(true);
@@ -501,7 +501,7 @@ public class HomeClientActivity extends androidx.appcompat.app.AppCompatActivity
         // Verified Badge (Top Right of Image)
         if (item.isVerified) {
             TextView verifiedBadge = new TextView(this);
-            verifiedBadge.setText("Terverifikasi");
+            verifiedBadge.setText(getString(R.string.common_verified));
             verifiedBadge.setTextSize(9.5f);
             verifiedBadge.setTypeface(null, android.graphics.Typeface.BOLD);
             verifiedBadge.setTextColor(Color.parseColor("#059669"));
@@ -534,9 +534,9 @@ public class HomeClientActivity extends androidx.appcompat.app.AppCompatActivity
         // Rating & Sold Count
         boolean hasRating = !("0.0".equals(item.rating) || "0".equals(item.rating));
         TextView ratingSoldTv = new TextView(this);
-        String rsText = hasRating ? item.rating : "Baru";
+        String rsText = hasRating ? item.rating : "5.0";
         if (item.totalOrder > 0) {
-            rsText = rsText + " | " + item.totalOrder + " terjual";
+            rsText = rsText + " • " + getString(R.string.common_order_count, item.totalOrder);
         }
         ratingSoldTv.setText(rsText);
         ratingSoldTv.setTextColor(Color.parseColor("#D97706"));
@@ -593,8 +593,7 @@ public class HomeClientActivity extends androidx.appcompat.app.AppCompatActivity
             priceTv.setTextColor(Color.parseColor("#D97706"));
         } else {
             String basePrice = item.price.equals("Rp0") ? "Hubungi" : item.price;
-            String displayPrice = basePrice.startsWith("Rp") ? ("Mulai " + basePrice) : basePrice;
-            priceTv.setText(displayPrice);
+            priceTv.setText(basePrice);
             priceTv.setTextColor(getResources().getColor(R.color.colorPrimary));
         }
         priceTv.setTextSize(11.5f);
@@ -621,7 +620,7 @@ public class HomeClientActivity extends androidx.appcompat.app.AppCompatActivity
     private View createMessageState(String message) {
         TextView empty = new TextView(this);
         empty.setText(message);
-        empty.setTextColor(Color.parseColor("#64748B"));
+        empty.setTextColor(getResources().getColor(R.color.textMuted));
         empty.setTextSize(15);
         empty.setGravity(Gravity.CENTER);
         empty.setPadding(dp(16), dp(22), dp(16), dp(22));
@@ -632,6 +631,7 @@ public class HomeClientActivity extends androidx.appcompat.app.AppCompatActivity
     @Override
     protected void onResume() {
         super.onResume();
+        if (LocaleUtil.syncLocaleOnResume(this)) return;
         filterEditors();
     }
 
@@ -674,6 +674,24 @@ public class HomeClientActivity extends androidx.appcompat.app.AppCompatActivity
                 return sampleUrl.trim();
             }
             return "";
+        }
+
+        static boolean isHiddenFromCatalog(DocumentSnapshot doc) {
+            if (doc == null || !doc.exists()) return true;
+            String status = doc.getString("status");
+            String s = status == null ? "" : status.toLowerCase().trim();
+            if ("pending_hrd".equals(s) || "pending".equals(s) || "menunggu".equals(s)
+                    || "waiting_approval".equals(s) || "rejected".equals(s) || "ditolak".equals(s)
+                    || "banned".equals(s) || "suspended".equals(s) || "disabled".equals(s) || "nonaktif".equals(s)) {
+                return true;
+            }
+            String acct = doc.getString("account_status");
+            String a = acct == null ? "" : acct.toLowerCase().trim();
+            if ("banned".equals(a) || "suspended".equals(a) || "disabled".equals(a) || "nonaktif".equals(a) || "rejected".equals(a)) {
+                return true;
+            }
+            Boolean approvedObj = doc.getBoolean("isApproved");
+            return Boolean.FALSE.equals(approvedObj) && !"approved".equals(s);
         }
 
         static EditorItem fromFirestore(DocumentSnapshot doc) {

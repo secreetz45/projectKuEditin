@@ -15,19 +15,19 @@
     <string name="google_login">Lanjutkan dengan Google</string>
     <string name="inspiration_karya">Inspirasi Karya</string>
     <string name="language_option">Bahasa Aplikasi</string>
-    <string name="login_sub">Masuk untuk mengelola proyek dan pesanan multimedia Anda</string>
+    <string name="login_sub">Masuk ke akun KuEditin</string>
     <string name="login_title">Selamat Datang</string>
-    <string name="logout">Keluar dari Akun</string>
-    <string name="nav_chat">Pesan</string>
+    <string name="logout">Keluar</string>
+    <string name="nav_chat">Chat</string>
     <string name="nav_home">Beranda</string>
-    <string name="nav_order">Pesanan</string>
+    <string name="nav_order">Order</string>
     <string name="nav_profile">Profil</string>
     <string name="no_account">Belum memiliki akun?</string>
     <string name="password_hint">Kata Sandi</string>
-    <string name="rec_editor">Rekomendasi Editor Profesional</string>
-    <string name="register_now">Daftar Sekarang</string>
+    <string name="rec_editor">Rekomendasi Editor</string>
+    <string name="register_now">Daftar</string>
     <string name="see_all">Lihat Semua</string>
-    <string name="service_category">Kategori Layanan</string>
+    <string name="service_category">Kategori</string>
     <string name="settings_title">Pengaturan</string>
     <string name="terms_link">Syarat &amp; Ketentuan</string>
 </resources>

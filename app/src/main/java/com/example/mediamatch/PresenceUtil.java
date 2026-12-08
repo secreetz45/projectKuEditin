@@ -1,5 +1,6 @@
 package com.example.mediamatch;
 
+import android.content.Context;
 import android.os.Handler;
 import android.os.Looper;
 
@@ -130,24 +131,32 @@ public class PresenceUtil {
     }
 
     public static String lastOnlineText(Long last) {
-        if (last == null || last <= 0) return "Offline";
+        return lastOnlineText(null, last);
+    }
+
+    public static String lastOnlineText(Context ctx, Long last) {
+        if (last == null || last <= 0) return ctx != null ? ctx.getString(R.string.presence_offline) : "Offline";
         long minutes = Math.max(0, System.currentTimeMillis() - last) / 60000;
-        if (minutes < 1) return "Baru saja online";
-        if (minutes < 60) return "Terakhir online " + minutes + " menit lalu";
+        if (minutes < 1) return ctx != null ? ctx.getString(R.string.presence_just_online) : "Baru saja online";
+        if (minutes < 60) return ctx != null ? ctx.getString(R.string.presence_last_min, minutes) : "Terakhir online " + minutes + " menit lalu";
         long hours = minutes / 60;
-        if (hours < 24) return "Terakhir online " + hours + " jam lalu";
-        return "Terakhir online " + (hours / 24) + " hari lalu";
+        if (hours < 24) return ctx != null ? ctx.getString(R.string.presence_last_hour, hours) : "Terakhir online " + hours + " jam lalu";
+        return ctx != null ? ctx.getString(R.string.presence_last_day, hours / 24) : "Terakhir online " + (hours / 24) + " hari lalu";
     }
 
     public static String lastSeenText(Long last) {
-        if (last == null || last <= 0) return "Offline";
+        return lastSeenText(null, last);
+    }
+
+    public static String lastSeenText(Context ctx, Long last) {
+        if (last == null || last <= 0) return ctx != null ? ctx.getString(R.string.presence_offline) : "Offline";
         long diff = Math.max(0, System.currentTimeMillis() - last);
         long min = diff / 60000;
-        if (min < 1) return "Offline";
-        if (min < 60) return "Aktif " + min + " menit lalu";
+        if (min < 1) return ctx != null ? ctx.getString(R.string.presence_offline) : "Offline";
+        if (min < 60) return ctx != null ? ctx.getString(R.string.presence_active_min, min) : "Aktif " + min + " menit lalu";
         long hour = min / 60;
-        if (hour < 24) return "Aktif " + hour + " jam lalu";
+        if (hour < 24) return ctx != null ? ctx.getString(R.string.presence_active_hour, hour) : "Aktif " + hour + " jam lalu";
         long day = hour / 24;
-        return "Aktif " + day + " hari lalu";
+        return ctx != null ? ctx.getString(R.string.presence_active_day, day) : "Aktif " + day + " hari lalu";
     }
 }

@@ -54,6 +54,15 @@ public class NotificationsActivity extends androidx.appcompat.app.AppCompatActiv
 
         notificationContainer = findViewById(R.id.notification_container);
         txtNotificationCount = findViewById(R.id.txt_notification_count);
+        if (txtNotificationCount != null) {
+            txtNotificationCount.setText(getString(R.string.notif_count, 0));
+        }
+    }
+
+    @Override
+    protected void onResume() {
+        super.onResume();
+        if (LocaleUtil.syncLocaleOnResume(this)) return;
     }
 
     @Override
@@ -61,6 +70,18 @@ public class NotificationsActivity extends androidx.appcompat.app.AppCompatActiv
         super.onStart();
         PresenceUtil.online();
         AppNotificationUtil.start(this);
+        if (orderListener == null) {
+            loadNotifications();
+        }
+    }
+
+    @Override
+    protected void onStop() {
+        super.onStop();
+        if (orderListener != null) {
+            orderListener.remove();
+            orderListener = null;
+        }
     }
 
     @Override
@@ -71,7 +92,7 @@ public class NotificationsActivity extends androidx.appcompat.app.AppCompatActiv
 
     private void loadNotifications() {
         if (auth.getCurrentUser() == null) {
-            showEmptyState("Silakan Login Terlebih Dahulu", "Masuk ke akunmu untuk melihat notifikasi dan aktivitas proyek.");
+            showEmptyState(getString(R.string.notif_login_title), getString(R.string.notif_login_desc));
             return;
         }
 
@@ -84,7 +105,7 @@ public class NotificationsActivity extends androidx.appcompat.app.AppCompatActiv
             boolean isEditor = "editor".equalsIgnoreCase(role);
 
             listenOrderUpdates(uid, isEditor);
-        }).addOnFailureListener(e -> showEmptyState("Gagal Memuat Notifikasi", e.getMessage()));
+        }).addOnFailureListener(e -> showEmptyState(getString(R.string.notif_load_err), e.getMessage()));
     }
 
     private void listenOrderUpdates(String uid, boolean isEditor) {
@@ -108,8 +129,16 @@ public class NotificationsActivity extends androidx.appcompat.app.AppCompatActiv
                 db.collection("orders")
                         .whereEqualTo(isEditor ? "editorId" : "clientId", uid)
                         .get()
-                        .addOnSuccessListener(fallbackSnap -> renderOrderNotifications(fallbackSnap.getDocuments(), isEditor))
-                        .addOnFailureListener(err -> showEmptyState("Gagal Memuat Notifikasi", err.getMessage()));
+                        .addOnSuccessListener(fallbackSnap -> {
+                            if (!isFinishing() && !isDestroyed()) {
+                                renderOrderNotifications(fallbackSnap.getDocuments(), isEditor);
+                            }
+                        })
+                        .addOnFailureListener(err -> {
+                            if (!isFinishing() && !isDestroyed()) {
+                                showEmptyState(getString(R.string.notif_load_err), err.getMessage());
+                            }
+                        });
                 return;
             }
 
@@ -125,7 +154,7 @@ public class NotificationsActivity extends androidx.appcompat.app.AppCompatActiv
         notificationCount = 0;
 
         if (docs == null || docs.isEmpty()) {
-            showEmptyState("Belum Ada Notifikasi Baru", "Aktivitas order, pembayaran, dan update status proyek akan tampil di sini.");
+            showEmptyState(getString(R.string.notif_empty_title), getString(R.string.notif_empty_desc));
             return;
         }
 
@@ -136,7 +165,7 @@ public class NotificationsActivity extends androidx.appcompat.app.AppCompatActiv
         }
 
         if (txtNotificationCount != null) {
-            txtNotificationCount.setText(notificationCount + " Notifikasi");
+            txtNotificationCount.setText(getString(R.string.notif_count, notificationCount));
         }
     }
 
@@ -150,7 +179,7 @@ public class NotificationsActivity extends androidx.appcompat.app.AppCompatActiv
         Date updatedAt = doc.getTimestamp("updatedAt") != null ? doc.getTimestamp("updatedAt").toDate() :
                 (doc.getTimestamp("createdAt") != null ? doc.getTimestamp("createdAt").toDate() : new Date());
 
-        String timeStr = new SimpleDateFormat("dd MMM HH:mm", new Locale("id", "ID")).format(updatedAt);
+        String timeStr = new SimpleDateFormat("dd MMM HH:mm", Locale.getDefault()).format(updatedAt);
 
         MaterialCardView card = new MaterialCardView(this);
         card.setCardBackgroundColor(getResources().getColor(R.color.cardSurface));
@@ -176,8 +205,9 @@ public class NotificationsActivity extends androidx.appcompat.app.AppCompatActiv
         topRow.setGravity(Gravity.CENTER_VERTICAL);
         box.addView(topRow);
 
+        String localizedStatus = LocaleUtil.localizeOrderStatus(this, status);
         TextView statusBadge = new TextView(this);
-        statusBadge.setText(status);
+        statusBadge.setText(localizedStatus);
         statusBadge.setTextSize(11);
         statusBadge.setTypeface(null, android.graphics.Typeface.BOLD);
         statusBadge.setPadding(dp(10), dp(4), dp(10), dp(4));
@@ -214,7 +244,7 @@ public class NotificationsActivity extends androidx.appcompat.app.AppCompatActiv
 
         // Title Row
         TextView titleTv = new TextView(this);
-        titleTv.setText(isEditor ? "Order dari " + otherName : "Update Order bersama " + otherName);
+        titleTv.setText(isEditor ? getString(R.string.notif_from_client, otherName) : getString(R.string.notif_update_with, otherName));
         titleTv.setTextColor(getResources().getColor(R.color.textPrimary));
         titleTv.setTextSize(15);
         titleTv.setTypeface(null, android.graphics.Typeface.BOLD);
@@ -223,7 +253,7 @@ public class NotificationsActivity extends androidx.appcompat.app.AppCompatActiv
 
         // Subtitle Message
         TextView msgTv = new TextView(this);
-        msgTv.setText("Proyek \"" + title + "\" berstatus: " + status);
+        msgTv.setText(getString(R.string.notif_proj_prefix, title) + " • " + localizedStatus);
         msgTv.setTextColor(getResources().getColor(R.color.textSecondary));
         msgTv.setTextSize(13);
         msgTv.setPadding(0, dp(4), 0, 0);
@@ -248,7 +278,7 @@ public class NotificationsActivity extends androidx.appcompat.app.AppCompatActiv
         card.setStrokeWidth(dp(1));
 
         TextView tv = new TextView(this);
-        tv.setText("Memuat notifikasi...");
+        tv.setText(getString(R.string.notif_loading));
         tv.setTextColor(getResources().getColor(R.color.colorPrimary));
         tv.setTextSize(14);
         tv.setGravity(Gravity.CENTER);
@@ -262,7 +292,7 @@ public class NotificationsActivity extends androidx.appcompat.app.AppCompatActiv
         notificationContainer.removeAllViews();
 
         if (txtNotificationCount != null) {
-            txtNotificationCount.setText("0 Notifikasi");
+            txtNotificationCount.setText(getString(R.string.notif_count, 0));
         }
 
         MaterialCardView card = new MaterialCardView(this);

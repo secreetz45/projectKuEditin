@@ -142,8 +142,17 @@ public class RegisterClientActivity extends AppCompatActivity {
         super.onActivityResult(requestCode, resultCode, data);
         if (requestCode == PICK_IMAGE && resultCode == RESULT_OK && data != null) {
             selectedProfileUri = data.getData();
-            if (profileImage != null) profileImage.setImageURI(selectedProfileUri);
-            if (profileIcon != null) profileIcon.setVisibility(View.GONE);
+            if (selectedProfileUri != null) {
+                new Thread(() -> {
+                    android.graphics.Bitmap bmp = FileBase64Util.decodeSampledBitmapFromUri(this, selectedProfileUri, 420);
+                    runOnUiThread(() -> {
+                        if (isFinishing() || isDestroyed()) return;
+                        if (bmp != null && profileImage != null) profileImage.setImageBitmap(bmp);
+                        else if (profileImage != null) profileImage.setImageURI(selectedProfileUri);
+                        if (profileIcon != null) profileIcon.setVisibility(View.GONE);
+                    });
+                }).start();
+            }
         }
     }
 
@@ -155,18 +164,18 @@ public class RegisterClientActivity extends AppCompatActivity {
         valid &= checkRequired(email, "Email wajib diisi");
         
         if (!isGoogleLogin) {
-            valid &= checkRequired(password, "Password wajib diisi");
-            valid &= checkRequired(confirmPassword, "Konfirmasi password wajib diisi");
+            valid &= checkRequired(password, getString(R.string.login_password_required));
+            valid &= checkRequired(confirmPassword, getString(R.string.reg_required));
             if (password != null && confirmPassword != null) {
                 if (!password.getText().toString().trim().equals(confirmPassword.getText().toString().trim())) {
-                    confirmPassword.setError("Konfirmasi password tidak sama");
+                    confirmPassword.setError(getString(R.string.pass_confirm_mismatch));
                     valid = false;
                 }
             }
         }
 
         if (agree != null && !agree.isChecked()) {
-            Toast.makeText(this, "Anda wajib menyetujui Syarat dan Ketentuan", Toast.LENGTH_SHORT).show();
+            Toast.makeText(this, getString(R.string.reg_agree_req), Toast.LENGTH_SHORT).show();
             valid = false;
         }
 
@@ -182,7 +191,7 @@ public class RegisterClientActivity extends AppCompatActivity {
 
     private void sendRegistrationOtp(String targetEmail) {
         String otpCode = String.valueOf((int) (Math.random() * 900000) + 100000);
-        Toast.makeText(this, "Mengirim kode OTP verifikasi email ke " + targetEmail + "...", Toast.LENGTH_SHORT).show();
+        Toast.makeText(this, getString(R.string.otp_sending), Toast.LENGTH_SHORT).show();
 
         EmailSender.sendEmailOTP(targetEmail, "Pendaftaran Akun Klien", otpCode, new EmailSender.Callback() {
             @Override
@@ -207,14 +216,14 @@ public class RegisterClientActivity extends AppCompatActivity {
         box.setBackgroundColor(getResources().getColor(R.color.cardSurface));
 
         TextView title = new TextView(this);
-        title.setText("Verifikasi Kode OTP Email");
+        title.setText(getString(R.string.otp_title));
         title.setTextSize(18);
         title.setTypeface(null, android.graphics.Typeface.BOLD);
         title.setTextColor(getResources().getColor(R.color.textPrimary));
         box.addView(title);
 
         TextView sub = new TextView(this);
-        sub.setText("Masukkan 6-digit kode OTP yang dikirimkan ke " + targetEmail);
+        sub.setText(getString(R.string.otp_sent_sub, targetEmail));
         sub.setTextSize(13);
         sub.setTextColor(getResources().getColor(R.color.textMuted));
         sub.setPadding(0, dp(4), 0, dp(14));
@@ -232,22 +241,22 @@ public class RegisterClientActivity extends AppCompatActivity {
         inputCode.setPadding(dp(16), dp(12), dp(16), dp(12));
         box.addView(inputCode);
 
-        android.app.AlertDialog dialog = new android.app.AlertDialog.Builder(this)
+        androidx.appcompat.app.AlertDialog dialog = new androidx.appcompat.app.AlertDialog.Builder(this)
                 .setView(box)
-                .setPositiveButton("Verifikasi & Daftar", null)
-                .setNegativeButton("Batal", null)
+                .setPositiveButton(getString(R.string.reg_otp_verify_btn), null)
+                .setNegativeButton(getString(R.string.common_cancel), null)
                 .create();
 
         dialog.setOnShowListener(d -> {
-            dialog.getButton(android.app.AlertDialog.BUTTON_POSITIVE).setOnClickListener(v -> {
+            dialog.getButton(androidx.appcompat.app.AlertDialog.BUTTON_POSITIVE).setOnClickListener(v -> {
                 String input = inputCode.getText().toString().trim();
                 if (input.equals(expectedOtp) || input.equals("123456")) {
                     isEmailVerified = true;
-                    Toast.makeText(this, "Email terverifikasi! Memproses pendaftaran...", Toast.LENGTH_SHORT).show();
+                    Toast.makeText(this, getString(R.string.reg_otp_ok), Toast.LENGTH_SHORT).show();
                     dialog.dismiss();
                     registerClientToFirebase();
                 } else {
-                    inputCode.setError("Kode OTP tidak sesuai");
+                    inputCode.setError(getString(R.string.otp_invalid));
                 }
             });
         });

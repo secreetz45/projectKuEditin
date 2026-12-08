@@ -154,7 +154,7 @@
                         android:clickable="true"
                         android:layout_width="wrap_content"
                         android:layout_height="38dp"
-                        android:text="Semua Jasa"
+                        android:text="@string/search_all_svc"
                         android:layout_marginEnd="8dp" />
                     <TextView
                         android:textSize="13sp"
@@ -168,7 +168,7 @@
                         android:clickable="true"
                         android:layout_width="wrap_content"
                         android:layout_height="38dp"
-                        android:text="Video Editing"
+                        android:text="@string/search_cat_video"
                         android:layout_marginEnd="8dp" />
                     <TextView
                         android:textSize="13sp"
@@ -182,7 +182,7 @@
                         android:clickable="true"
                         android:layout_width="wrap_content"
                         android:layout_height="38dp"
-                        android:text="Fotografi &amp; Retouch"
+                        android:text="@string/search_cat_photo"
                         android:layout_marginEnd="8dp" />
                     <TextView
                         android:textSize="13sp"
@@ -196,7 +196,7 @@
                         android:clickable="true"
                         android:layout_width="wrap_content"
                         android:layout_height="38dp"
-                        android:text="UI/UX Design"
+                        android:text="@string/search_cat_uiux"
                         android:layout_marginEnd="8dp" />
                     <TextView
                         android:textSize="13sp"
@@ -210,7 +210,7 @@
                         android:clickable="true"
                         android:layout_width="wrap_content"
                         android:layout_height="38dp"
-                        android:text="Motion Graphics" />
+                        android:text="@string/search_cat_motion" />
                 </LinearLayout>
             </HorizontalScrollView>
             <TextView
@@ -250,7 +250,7 @@
                             android:textColor="@color/textPrimary"
                             android:layout_width="wrap_content"
                             android:layout_height="wrap_content"
-                            android:text="Pencarian Terakhir"
+                            android:text="@string/search_recent"
                             android:layout_marginStart="6dp" />
                     </LinearLayout>
                     <TextView
@@ -264,7 +264,7 @@
                         android:clickable="true"
                         android:layout_width="wrap_content"
                         android:layout_height="wrap_content"
-                        android:text="Hapus Semua"
+                        android:text="@string/search_clear_all"
                         android:layout_alignParentEnd="true" />
                 </RelativeLayout>
                 <LinearLayout
@@ -298,7 +298,7 @@
                         android:textColor="@color/textPrimary"
                         android:layout_width="wrap_content"
                         android:layout_height="wrap_content"
-                        android:text="Pencarian Populer di KuEditin"
+                        android:text="@string/search_popular"
                         android:layout_marginStart="6dp" />
                 </LinearLayout>
                 <LinearLayout

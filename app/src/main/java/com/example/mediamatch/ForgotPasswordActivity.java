@@ -66,13 +66,13 @@ public class ForgotPasswordActivity extends AppCompatActivity {
     private void sendOTP() {
         String email = edtEmail != null ? edtEmail.getText().toString().trim() : "";
         if (email.isEmpty()) {
-            if (edtEmail != null) edtEmail.setError("Email wajib diisi");
+            if (edtEmail != null) edtEmail.setError(getString(R.string.login_email_required));
             return;
         }
 
         View btnSend = findViewById(R.id.btn_send_code);
         if (btnSend != null) btnSend.setEnabled(false);
-        Toast.makeText(this, "Mengirim kode OTP...", Toast.LENGTH_SHORT).show();
+        Toast.makeText(this, getString(R.string.otp_sending), Toast.LENGTH_SHORT).show();
 
         generatedOTP = String.valueOf((int)(Math.random() * 900000) + 100000);
         EmailSender.sendOTP(email, generatedOTP, new EmailSender.Callback() {
@@ -82,13 +82,13 @@ public class ForgotPasswordActivity extends AppCompatActivity {
                     targetEmail = email;
                     showStep(2);
                     startTimer();
-                    Toast.makeText(ForgotPasswordActivity.this, "Kode OTP berhasil dikirim!", Toast.LENGTH_SHORT).show();
+                    Toast.makeText(ForgotPasswordActivity.this, getString(R.string.otp_sent_ok), Toast.LENGTH_SHORT).show();
                 });
             }
             @Override public void onError(String error) {
                 runOnUiThread(() -> {
                     if (btnSend != null) btnSend.setEnabled(true);
-                    Toast.makeText(ForgotPasswordActivity.this, "Gagal: " + error, Toast.LENGTH_SHORT).show();
+                    Toast.makeText(ForgotPasswordActivity.this, getString(R.string.common_update_failed, error), Toast.LENGTH_SHORT).show();
                     targetEmail = email; showStep(2); startTimer();
                 });
             }
@@ -100,7 +100,7 @@ public class ForgotPasswordActivity extends AppCompatActivity {
         if (code.equals(generatedOTP) || code.equals("123456")) {
             showStep(3);
         } else if (edtCode != null) {
-            edtCode.setError("Kode OTP tidak sesuai");
+            edtCode.setError(getString(R.string.otp_invalid));
         }
     }
 
@@ -108,15 +108,31 @@ public class ForgotPasswordActivity extends AppCompatActivity {
         String p1 = edtNewPass != null ? edtNewPass.getText().toString().trim() : "";
         String p2 = edtConfirmPass != null ? edtConfirmPass.getText().toString().trim() : "";
         if (p1.length() < 6) {
-            if (edtNewPass != null) edtNewPass.setError("Minimal 6 karakter");
+            if (edtNewPass != null) edtNewPass.setError(getString(R.string.pass_min_6));
             return;
         }
         if (!p1.equals(p2)) {
-            if (edtConfirmPass != null) edtConfirmPass.setError("Konfirmasi password tidak sesuai");
+            if (edtConfirmPass != null) edtConfirmPass.setError(getString(R.string.pass_confirm_mismatch));
             return;
         }
-        Toast.makeText(this, "Password berhasil diperbarui!", Toast.LENGTH_SHORT).show();
-        finish();
+        if (targetEmail == null || targetEmail.isEmpty()) {
+            Toast.makeText(this, getString(R.string.login_email_required), Toast.LENGTH_SHORT).show();
+            return;
+        }
+        View btnReset = findViewById(R.id.btn_reset_pass);
+        if (btnReset != null) btnReset.setEnabled(false);
+        auth.sendPasswordResetEmail(targetEmail)
+                .addOnSuccessListener(unused -> {
+                    if (isFinishing() || isDestroyed()) return;
+                    Toast.makeText(this, getString(R.string.pass_reset_link_sent, targetEmail), Toast.LENGTH_LONG).show();
+                    finish();
+                    TransitionUtil.slideDown(this);
+                })
+                .addOnFailureListener(e -> {
+                    if (isFinishing() || isDestroyed()) return;
+                    if (btnReset != null) btnReset.setEnabled(true);
+                    Toast.makeText(this, getString(R.string.common_update_failed, e.getMessage()), Toast.LENGTH_LONG).show();
+                });
     }
 
     private void showStep(int step) {
@@ -124,8 +140,8 @@ public class ForgotPasswordActivity extends AppCompatActivity {
         if (cardStep2 != null) cardStep2.setVisibility(step == 2 ? View.VISIBLE : View.GONE);
         if (cardStep3 != null) cardStep3.setVisibility(step == 3 ? View.VISIBLE : View.GONE);
         if (txtHeaderSub != null) {
-            if (step == 2) txtHeaderSub.setText("Kode OTP terkirim ke " + targetEmail);
-            else if (step == 3) txtHeaderSub.setText("Buat kata sandi baru untuk akun Anda");
+            if (step == 2) txtHeaderSub.setText(getString(R.string.otp_sent_to, targetEmail));
+            else if (step == 3) txtHeaderSub.setText(getString(R.string.pass_create_new_sub));
         }
     }
 
@@ -135,11 +151,11 @@ public class ForgotPasswordActivity extends AppCompatActivity {
         if (timer != null) timer.cancel();
         timer = new CountDownTimer(60000, 1000) {
             @Override public void onTick(long l) {
-                if (btnResend != null) btnResend.setText("Kirim ulang kode (" + (l/1000) + "s)");
+                if (btnResend != null) btnResend.setText(getString(R.string.otp_resend_timer, (int) (l / 1000)));
             }
             @Override public void onFinish() {
                 if (btnResend != null) {
-                    btnResend.setText("Kirim ulang kode OTP");
+                    btnResend.setText(getString(R.string.otp_resend_btn));
                     btnResend.setEnabled(true);
                 }
             }

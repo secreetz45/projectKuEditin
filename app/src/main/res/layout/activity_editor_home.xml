@@ -69,13 +69,6 @@
                         android:layout_width="wrap_content"
                         android:layout_height="wrap_content"
                         android:text="@string/editor_welcome" />
-                    <TextView
-                        android:textSize="13sp"
-                        android:textColor="@color/textSecondary"
-                        android:layout_width="wrap_content"
-                        android:layout_height="wrap_content"
-                        android:layout_marginTop="3dp"
-                        android:text="@string/editor_welcome_sub" />
                 </LinearLayout>
             </LinearLayout>
             <View
@@ -138,13 +131,6 @@
                             android:layout_height="wrap_content"
                             android:layout_marginTop="8dp"
                             android:text="Rp 0" />
-                        <TextView
-                            android:textSize="12sp"
-                            android:textColor="@color/textMuted"
-                            android:layout_width="wrap_content"
-                            android:layout_height="wrap_content"
-                            android:layout_marginTop="2dp"
-                            android:text="@string/editor_income_note" />
                         <View
                             android:background="@color/borderLight"
                             android:layout_width="match_parent"
@@ -186,7 +172,7 @@
                                     android:layout_width="wrap_content"
                                     android:layout_height="wrap_content"
                                     android:layout_marginTop="1dp"
-                                    android:text="Semua Proyek" />
+                                    android:text="@string/ed_home_all_proj" />
                             </LinearLayout>
                             <LinearLayout
                                 android:gravity="center"
@@ -204,7 +190,7 @@
                                     android:textColor="@color/colorPrimary"
                                     android:layout_width="wrap_content"
                                     android:layout_height="wrap_content"
-                                    android:text="DIKERJAKAN" />
+                                    android:text="@string/ed_home_active_cap" />
                                 <TextView
                                     android:textSize="18sp"
                                     android:textStyle="bold"
@@ -220,7 +206,7 @@
                                     android:layout_width="wrap_content"
                                     android:layout_height="wrap_content"
                                     android:layout_marginTop="1dp"
-                                    android:text="Sedang Aktif" />
+                                    android:text="@string/ed_home_in_progress" />
                             </LinearLayout>
                             <LinearLayout
                                 android:gravity="center"
@@ -237,7 +223,7 @@
                                     android:textColor="@color/success"
                                     android:layout_width="wrap_content"
                                     android:layout_height="wrap_content"
-                                    android:text="SELESAI" />
+                                    android:text="@string/ed_home_done_cap" />
                                 <TextView
                                     android:textSize="18sp"
                                     android:textStyle="bold"
@@ -253,7 +239,7 @@
                                     android:layout_width="wrap_content"
                                     android:layout_height="wrap_content"
                                     android:layout_marginTop="1dp"
-                                    android:text="Order Tuntas" />
+                                    android:text="@string/ed_home_done_sub" />
                             </LinearLayout>
                         </LinearLayout>
                     </LinearLayout>
@@ -295,7 +281,7 @@
                                 android:layout_width="wrap_content"
                                 android:layout_height="wrap_content"
                                 android:layout_marginTop="4dp"
-                                android:text="Katalog Jasa" />
+                                android:text="@string/ed_home_catalog" />
                         </LinearLayout>
                     </com.google.android.material.card.MaterialCardView>
                     <com.google.android.material.card.MaterialCardView
@@ -331,7 +317,7 @@
                                 android:layout_width="wrap_content"
                                 android:layout_height="wrap_content"
                                 android:layout_marginTop="4dp"
-                                android:text="Daftar Pesanan" />
+                                android:text="@string/ed_home_orders" />
                         </LinearLayout>
                     </com.google.android.material.card.MaterialCardView>
                     <com.google.android.material.card.MaterialCardView
@@ -366,7 +352,7 @@
                                 android:layout_width="wrap_content"
                                 android:layout_height="wrap_content"
                                 android:layout_marginTop="4dp"
-                                android:text="Chat Klien" />
+                                android:text="@string/ed_home_chat" />
                         </LinearLayout>
                     </com.google.android.material.card.MaterialCardView>
                 </LinearLayout>
@@ -380,7 +366,7 @@
                         android:textColor="@color/textPrimary"
                         android:layout_width="wrap_content"
                         android:layout_height="wrap_content"
-                        android:text="Pesanan Aktif Perlu Dikerjakan"
+                        android:text="@string/ed_home_active_orders"
                         android:layout_centerVertical="true"
                         android:layout_alignParentStart="true" />
                     <TextView
@@ -391,7 +377,7 @@
                         android:padding="4dp"
                         android:layout_width="wrap_content"
                         android:layout_height="wrap_content"
-                        android:text="Lihat Semua"
+                        android:text="@string/see_all"
                         android:layout_centerVertical="true"
                         android:layout_alignParentEnd="true" />
                 </RelativeLayout>

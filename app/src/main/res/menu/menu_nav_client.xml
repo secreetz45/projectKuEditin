@@ -11,11 +11,11 @@
     <item
         android:icon="@drawable/ic_nav_order"
         android:id="@+id/nav_orders_client"
-        android:title="Pesanan" />
+        android:title="@string/nav_order" />
     <item
         android:icon="@drawable/ic_nav_chat"
         android:id="@+id/nav_chat_client"
-        android:title="Pesan" />
+        android:title="@string/nav_chat" />
     <item
         android:icon="@drawable/ic_nav_profile"
         android:id="@+id/nav_profile_client"

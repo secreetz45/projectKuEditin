@@ -28,7 +28,7 @@
             android:textColor="@color/textPrimary"
             android:layout_width="wrap_content"
             android:layout_height="wrap_content"
-            android:text="Syarat &amp; Ketentuan"
+            android:text="@string/terms_title"
             android:layout_centerInParent="true" />
     </RelativeLayout>
     <View
@@ -55,9 +55,8 @@
                 android:textColor="@color/textSecondary"
                 android:layout_width="match_parent"
                 android:layout_height="wrap_content"
-                android:layout_marginBottom="18dp"
-                android:text="Panduan resmi transparansi, keamanan escrow, dan ketentuan platform KuEditin."
-                android:lineSpacingExtra="2dp" />
+                android:layout_marginBottom="14dp"
+                android:text="@string/terms_sub" />
             <LinearLayout
                 android:orientation="horizontal"
                 android:background="@drawable/bg_input"
@@ -75,7 +74,7 @@
                     android:clickable="true"
                     android:layout_width="0dp"
                     android:layout_height="match_parent"
-                    android:text="Untuk Klien"
+                    android:text="@string/terms_tab_client"
                     android:layout_weight="1" />
                 <TextView
                     android:textSize="13sp"
@@ -87,7 +86,7 @@
                     android:clickable="true"
                     android:layout_width="0dp"
                     android:layout_height="match_parent"
-                    android:text="Untuk Editor"
+                    android:text="@string/terms_tab_editor"
                     android:layout_weight="1" />
                 <TextView
                     android:textSize="13sp"
@@ -99,7 +98,7 @@
                     android:clickable="true"
                     android:layout_width="0dp"
                     android:layout_height="match_parent"
-                    android:text="Umum &amp; Escrow"
+                    android:text="@string/terms_tab_escrow"
                     android:layout_weight="1" />
             </LinearLayout>
             <LinearLayout
@@ -127,6 +126,6 @@
             android:clickable="true"
             android:layout_width="match_parent"
             android:layout_height="50dp"
-            android:text="Saya Mengerti &amp; Setuju" />
+            android:text="@string/terms_accept" />
     </LinearLayout>
 </LinearLayout>

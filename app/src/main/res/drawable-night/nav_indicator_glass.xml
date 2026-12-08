@@ -1,33 +1,10 @@
 <?xml version="1.0" encoding="utf-8"?>
-<layer-list xmlns:android="http://schemas.android.com/apk/res/android">
-    <!-- Neon Accent Glow Shadow -->
-    <item
-        android:left="0dp"
-        android:top="2dp"
-        android:right="0dp"
-        android:bottom="0dp">
-        <shape>
-            <corners android:radius="22dp" />
-            <gradient
-                android:startColor="#4DF43F5E"
-                android:endColor="#18F43F5E"
-                android:angle="270" />
-        </shape>
-    </item>
-
-    <!-- Electric Rose & Crimson Gradient Capsule -->
-    <item
-        android:left="0dp"
-        android:top="0dp"
-        android:right="0dp"
-        android:bottom="2dp">
-        <shape>
-            <corners android:radius="22dp" />
-            <gradient
-                android:angle="135"
-                android:startColor="#FFF43F5E"
-                android:centerColor="#FFE11D48"
-                android:endColor="#FF9F1239" />
-        </shape>
-    </item>
-</layer-list>
+<shape xmlns:android="http://schemas.android.com/apk/res/android"
+    android:shape="rectangle">
+    <corners android:radius="26dp" />
+    <gradient
+        android:angle="135"
+        android:startColor="#FFE11D48"
+        android:centerColor="#FFBE123C"
+        android:endColor="#FF881337" />
+</shape>

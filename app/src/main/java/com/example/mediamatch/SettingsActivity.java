@@ -1,6 +1,6 @@
 package com.example.mediamatch;
 
-import android.app.AlertDialog;
+import androidx.appcompat.app.AlertDialog;
 import android.content.Intent;
 import android.graphics.Color;
 import android.os.Bundle;
@@ -130,7 +130,7 @@ public class SettingsActivity extends AppCompatActivity {
         if (dialog != null) dialog.dismiss();
         LocaleUtil.setLanguage(this, langCode);
         Toast.makeText(this, getString(R.string.settings_lang_changed, displayName), Toast.LENGTH_SHORT).show();
-        recreate();
+        androidx.core.app.ActivityCompat.recreate(this);
     }
 
     private void showThemeDialog() {

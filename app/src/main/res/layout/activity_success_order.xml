@@ -70,7 +70,7 @@
                 android:layout_width="wrap_content"
                 android:layout_height="wrap_content"
                 android:layout_marginTop="20dp"
-                android:text="Pesanan Berhasil Masuk Antrean!" />
+                android:text="@string/succ_title" />
             <TextView
                 android:textSize="13sp"
                 android:textColor="@color/textSecondary"
@@ -78,7 +78,7 @@
                 android:layout_width="wrap_content"
                 android:layout_height="wrap_content"
                 android:layout_marginTop="6dp"
-                android:text="Dana telah diamankan di Rekening Escrow KuEditin &amp; editor telah diberitahu untuk memulai pengerjaan."
+                android:text="@string/succ_sub"
                 android:lineSpacingExtra="2dp" />
             <LinearLayout
                 android:orientation="vertical"
@@ -96,7 +96,7 @@
                         android:textColor="@color/colorPrimary"
                         android:layout_width="wrap_content"
                         android:layout_height="wrap_content"
-                        android:text="BUKTI TRANSAKSI"
+                        android:text="@string/succ_receipt_cap"
                         android:layout_centerVertical="true"
                         android:layout_alignParentStart="true" />
                     <TextView
@@ -110,7 +110,7 @@
                         android:paddingBottom="3dp"
                         android:layout_width="wrap_content"
                         android:layout_height="wrap_content"
-                        android:text="LUNAS (ESCROW)"
+                        android:text="@string/succ_paid_badge"
                         android:layout_centerVertical="true"
                         android:layout_alignParentEnd="true" />
                 </RelativeLayout>
@@ -128,7 +128,7 @@
                         android:textColor="@color/textMuted"
                         android:layout_width="wrap_content"
                         android:layout_height="wrap_content"
-                        android:text="Kode Transaksi"
+                        android:text="@string/order_tx_code"
                         android:layout_alignParentStart="true" />
                     <TextView
                         android:textSize="13sp"
@@ -149,7 +149,7 @@
                         android:textColor="@color/textMuted"
                         android:layout_width="wrap_content"
                         android:layout_height="wrap_content"
-                        android:text="Waktu Pembayaran"
+                        android:text="@string/succ_pay_time"
                         android:layout_alignParentStart="true" />
                     <TextView
                         android:textSize="13sp"
@@ -157,7 +157,7 @@
                         android:id="@+id/txt_success_date"
                         android:layout_width="wrap_content"
                         android:layout_height="wrap_content"
-                        android:text="Hari Ini"
+                        android:text="@string/succ_today"
                         android:layout_alignParentEnd="true" />
                 </RelativeLayout>
                 <RelativeLayout
@@ -169,7 +169,7 @@
                         android:textColor="@color/textMuted"
                         android:layout_width="wrap_content"
                         android:layout_height="wrap_content"
-                        android:text="Judul Proyek"
+                        android:text="@string/order_proj_title"
                         android:layout_alignParentStart="true" />
                     <TextView
                         android:textSize="13sp"
@@ -193,7 +193,7 @@
                         android:textColor="@color/textMuted"
                         android:layout_width="wrap_content"
                         android:layout_height="wrap_content"
-                        android:text="Editor Rekanan"
+                        android:text="@string/succ_editor"
                         android:layout_alignParentStart="true" />
                     <TextView
                         android:textSize="13sp"
@@ -214,7 +214,7 @@
                         android:textColor="@color/textMuted"
                         android:layout_width="wrap_content"
                         android:layout_height="wrap_content"
-                        android:text="Paket Dipilih"
+                        android:text="@string/svc_selected_pkg"
                         android:layout_alignParentStart="true" />
                     <TextView
                         android:textSize="13sp"
@@ -234,7 +234,7 @@
                         android:textColor="@color/textMuted"
                         android:layout_width="wrap_content"
                         android:layout_height="wrap_content"
-                        android:text="Metode Pembayaran"
+                        android:text="@string/order_pay_method"
                         android:layout_alignParentStart="true" />
                     <TextView
                         android:textSize="13sp"
@@ -264,14 +264,14 @@
                             android:textColor="@color/textSecondary"
                             android:layout_width="wrap_content"
                             android:layout_height="wrap_content"
-                            android:text="Total Dana Escrow" />
+                            android:text="@string/order_total_cost" />
                         <TextView
                             android:textSize="11sp"
                             android:textStyle="bold"
                             android:textColor="@color/statusSuccessText"
                             android:layout_width="wrap_content"
                             android:layout_height="wrap_content"
-                            android:text="Bebas Biaya Admin" />
+                            android:text="@string/form_free_escrow" />
                     </LinearLayout>
                     <TextView
                         android:textSize="22sp"
@@ -298,7 +298,7 @@
                     android:textColor="@color/textPrimary"
                     android:layout_width="wrap_content"
                     android:layout_height="wrap_content"
-                    android:text="ALUR PENGERJAAN SELANJUTNYA" />
+                    android:text="@string/succ_next_cap" />
                 <LinearLayout
                     android:gravity="center_vertical"
                     android:orientation="horizontal"
@@ -319,7 +319,7 @@
                         android:textColor="@color/textSecondary"
                         android:layout_width="0dp"
                         android:layout_height="wrap_content"
-                        android:text="Editor menerima notifikasi dan mengunduh bahan/footage."
+                        android:text="@string/succ_step1"
                         android:layout_weight="1"
                         android:layout_marginStart="10dp" />
                 </LinearLayout>
@@ -343,7 +343,7 @@
                         android:textColor="@color/textSecondary"
                         android:layout_width="0dp"
                         android:layout_height="wrap_content"
-                        android:text="Proses editing, cutting, subtitle, dan audio mixing berjalan."
+                        android:text="@string/succ_step2"
                         android:layout_weight="1"
                         android:layout_marginStart="10dp" />
                 </LinearLayout>
@@ -367,7 +367,7 @@
                         android:textColor="@color/textSecondary"
                         android:layout_width="0dp"
                         android:layout_height="wrap_content"
-                        android:text="Anda menerima link preview video dan berhak mengajukan revisi."
+                        android:text="@string/succ_step3"
                         android:layout_weight="1"
                         android:layout_marginStart="10dp" />
                 </LinearLayout>
@@ -384,7 +384,7 @@
                 android:layout_width="match_parent"
                 android:layout_height="52dp"
                 android:layout_marginTop="24dp"
-                android:text="Pantau Status Pesanan Saya" />
+                android:text="@string/succ_track_btn" />
             <TextView
                 android:textSize="14sp"
                 android:textStyle="bold"
@@ -397,7 +397,7 @@
                 android:layout_width="match_parent"
                 android:layout_height="48dp"
                 android:layout_marginTop="10dp"
-                android:text="Chat Editor Proyek" />
+                android:text="@string/succ_chat_btn" />
         </LinearLayout>
     </ScrollView>
 </FrameLayout>
